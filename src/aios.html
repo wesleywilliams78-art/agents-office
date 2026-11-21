@@ -802,6 +802,18 @@
   .tkv .cv td { padding: 7px 8px; border-top: 1px solid var(--line); } .tkv .cv td small { color: var(--faint); margin-left: 3px; } .tkv .cv td b { font-weight: 600; }
   .tkv .cvf { display: inline-block; margin: 1px 4px 1px 0; padding: 2px 8px; border-radius: 99px; font-size: 10.5px; color: var(--grey); border: 1px solid var(--line); white-space: nowrap; }
   .tkv .cvf.hot { color: var(--red, #C8553D); border-color: color-mix(in srgb, var(--red, #C8553D) 45%, transparent); } .tkv .cvf.warn { color: #C98A12; border-color: color-mix(in srgb, #E0A526 50%, transparent); }
+  /* Search and go (21 Nov 2026): Ctrl+K */
+  #kx[hidden] { display: none; } #kx { position: fixed; inset: 0; z-index: 400; }
+  #kx .kx-dim { position: absolute; inset: 0; background: rgba(10,9,9,.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  #kx .kx-box { position: relative; width: min(640px, calc(100vw - 32px)); margin: 12vh auto 0; border-radius: 18px; border: 1px solid var(--line-strong, var(--line)); background: var(--panel); box-shadow: 0 24px 60px rgba(0,0,0,.35); overflow: hidden; }
+  #kx input { width: 100%; box-sizing: border-box; padding: 18px 20px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font: 400 17px/1.3 var(--ui, inherit); outline: none; }
+  #kx .kx-list { max-height: min(56vh, 460px); overflow-y: auto; padding: 6px; }
+  #kx .kx-i { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: center; padding: 9px 12px; border-radius: 10px; cursor: pointer; } #kx .kx-i.on { background: var(--soft); box-shadow: inset 3px 0 0 var(--red, #EC3013); }
+  #kx .kx-k { font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+  #kx .kx-t b { display: block; font-weight: 600; font-size: 13.5px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #kx .kx-t small { display: block; font-size: 11.5px; color: var(--grey); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #kx .kx-msg { margin: 4px 6px 8px; padding: 9px 12px; border-radius: 10px; background: color-mix(in srgb, var(--ok) 14%, transparent); font-size: 12.5px; color: var(--ink); }
+  #kx .kx-none { padding: 18px 14px; font-size: 13px; color: var(--grey); } #kx .kx-foot { padding: 8px 16px; border-top: 1px solid var(--line); font-size: 10.5px; color: var(--faint); letter-spacing: .04em; }
+  @media (max-width: 480px) { #kx .kx-box { margin-top: 8vh; } #kx .kx-i { grid-template-columns: 70px minmax(0, 1fr); } }
   .hxd-cost { margin: -2px 0 8px; font-size: 12px; color: var(--grey); } .hxd-cost b { color: var(--ink); font-weight: 600; }
   .tkv h3 { margin: 0 0 4px; font-size: 11px; letter-spacing: .08em; } .tkv .sub { font-size: 11.5px; color: var(--meta, var(--grey)); margin-bottom: 10px; } .tkv .sub b { color: var(--ink); } .tkv .none { font-size: 12px; color: var(--grey); }
   .tkv .bars { display: flex; align-items: flex-end; gap: 14px; height: 150px; padding-top: 6px; } .tkv .tkb { flex: 1; min-width: 0; max-width: 90px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 3px; }
@@ -5408,6 +5420,74 @@ function openReview(id) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-review]'); if (!b) return; e.preventDefault(); if (b.classList.contains('sent')) return; openReview(b.dataset.review); });
 setInterval(() => { for (const sid of rv.ids()) if (!S.tasks.some(x => x.id === sid && x.state === 'waiting')) rv.drop(sid); paintPill(); }, 2000); // decided in the office or the chat meanwhile
+
+// Search and go (21 Nov 2026): Ctrl+K (⌘K) finds a page, a desk, a task or its result, a routine, a Brain note or a skill, and goes there.
+// The one action is RUN NOW on a routine, which starts it exactly as the office's own button does; nothing is approved, sent or posted from here.
+(() => {
+  const box = document.createElement('div'); box.id = 'kx'; box.hidden = true;
+  box.innerHTML = `<div class="kx-dim"></div><div class="kx-box" role="dialog" aria-modal="true" aria-label="Search the office"><input id="kxQ" type="search" placeholder="Search desks, tasks, results, routines, Brain notes, skills…" autocomplete="off" aria-label="Search"><div class="kx-list" id="kxL" role="listbox"></div><div class="kx-foot">↑ ↓ to move · Enter to go · Esc to close</div></div>`;
+  document.body.appendChild(box);
+  const q = box.querySelector('#kxQ'), L = box.querySelector('#kxL');
+  let brain = null, skills = null, items = [], sel = 0, msg = '';
+  const go = h => { location.hash = h; };
+  const later = f => setTimeout(f, 350);
+  function pages() {
+    const p = [['Overview', 'The CEO’s week', '#overview'], ['Office', 'Every department and desk', '#office'], ['Workstreams', 'Clients and projects', '#clients'], ['The matrix', 'What to do now, plan, delegate, drop', '#matrix'],
+      ['Brain', 'The map of notes', '#brain'], ['Six weeks ahead', 'The content board under Marketing', '#office/marketing', () => later(() => document.getElementById('soBoard')?.scrollIntoView({ block: 'start' }))]];
+    for (const [k, d] of Object.entries(DEPTS)) if (k !== 'brain' && d && d.name) p.push([tcase(d.name), 'Department', '#office/' + k]);
+    return p.map(([label, sub, h, then]) => ({ kind: 'Page', label, sub, run: () => { go(h); then && then(); } }));
+  }
+  function all() {
+    const out = pages();
+    for (const a of S.agents) out.push({ kind: 'Desk', label: a.person ? `${a.person} · ${tcase(a.name)}` : tcase(a.name), sub: `${tcase(DEPTS[a.department]?.name || '')} · ${a.does || ''}`, run: () => go(`#office/${a.department}/${a.id}`) });
+    for (const t of S.tasks.slice(-600).reverse()) out.push({ kind: t.state === 'waiting' ? 'Waiting' : 'Task', label: t.title, sub: `${agentBy(t.agent)?.person || t.agent} · ${t.state === 'waiting' ? 'waiting for your OK' : t.state}${t.doneAt ? ' · ' + ago(t.doneAt) : ''}`, body: String(t.result || t.draft || '').slice(0, 3000), run: () => openReview(t.id) });
+    for (const r of S.routines || []) out.push({ kind: 'Routine', label: r.title, sub: `${r.paused ? 'paused · ' : ''}${r.desc ? r.desc + ' · ' : ''}Enter twice runs it now`, run: async () => { msg = `Starting "${r.title}"…`; draw(); try { await api(`/routines/${encodeURIComponent(r.id)}/run`, { method: 'POST', body: {} }); msg = `Started "${r.title}". It is on the board and comes back for your review.`; poll(); } catch (e) { msg = 'Could not start it: ' + e.message; } draw(); return true; } });
+    for (const n of brain || []) out.push({ kind: 'Brain note', label: n.id, sub: n.g || '', run: () => { go('#brain'); later(() => { const i = document.getElementById('bmQ'); if (!i) return; i.value = n.id; i.dispatchEvent(new Event('input')); i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); }); } });
+    for (const s of skills || []) out.push({ kind: 'Skill', label: s.name, sub: s.description || '', run: () => { go('#office'); later(() => window.skillSheet ? window.skillSheet(true) : typeof skillSheet === 'function' && skillSheet(true)); } });
+    return out;
+  }
+  function search() {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) { items = pages().concat(all().filter(x => x.kind === 'Waiting')); return; }
+    const scored = [];
+    for (const x of all()) {
+      const l = x.label.toLowerCase(), s = (x.sub || '').toLowerCase(), b = x.body ? x.body.toLowerCase() : '';
+      if (!words.every(w => l.includes(w) || s.includes(w) || b.includes(w))) continue;
+      const sc = words.reduce((n, w) => n + (l.startsWith(w) ? 6 : l.includes(w) ? 4 : s.includes(w) ? 2 : 1), 0) + (x.kind === 'Page' || x.kind === 'Desk' ? 1 : 0);
+      scored.push([sc, x]);
+    }
+    items = scored.sort((a, b) => b[0] - a[0]).slice(0, 40).map(s => s[1]);
+  }
+  function draw() {
+    sel = Math.min(sel, Math.max(0, items.length - 1));
+    L.innerHTML = (msg ? `<div class="kx-msg">${esc(msg)}</div>` : '') + (items.map((x, i) => `<div class="kx-i${i === sel ? ' on' : ''}" role="option" data-i="${i}"><span class="kx-k">${esc(x.kind)}</span><span class="kx-t"><b>${esc(x.label)}</b><small>${esc(x.sub || '')}</small></span></div>`).join('') || '<div class="kx-none">Nothing found.</div>');
+    L.querySelector('.kx-i.on')?.scrollIntoView({ block: 'nearest' });
+  }
+  function open() {
+    box.hidden = false; q.value = ''; msg = ''; sel = 0; search(); draw(); q.focus();
+    if (!brain) api('/brain').then(b => { brain = b.nodes || []; if (!box.hidden) { search(); draw(); } }).catch(() => {});
+    if (!skills) api('/skills').then(s => { skills = s.skills || []; if (!box.hidden) { search(); draw(); } }).catch(() => {});
+  }
+  const close = () => { box.hidden = true; };
+  let armed = null; // a routine runs on a second Enter, so a stray one never starts it
+  async function pick(i) {
+    const x = items[i]; if (!x) return;
+    if (x.kind === 'Routine' && armed !== x) { armed = x; msg = `Press Enter again to run "${x.label}" now.`; draw(); return; }
+    armed = null; const stay = await x.run(); if (!stay) close();
+  }
+  q.addEventListener('input', () => { msg = ''; armed = null; sel = 0; search(); draw(); });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); armed = null; msg = ''; sel = Math.min(items.length - 1, sel + 1); draw(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); armed = null; msg = ''; sel = Math.max(0, sel - 1); draw(); }
+    else if (e.key === 'Enter') { e.preventDefault(); pick(sel); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+  });
+  L.addEventListener('click', e => { const r = e.target.closest('[data-i]'); if (r) pick(+r.dataset.i); });
+  box.querySelector('.kx-dim').addEventListener('click', close);
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') { e.preventDefault(); e.stopPropagation(); box.hidden ? open() : close(); }
+  }, true);
+})();
 </script>
 </body>
 </html>

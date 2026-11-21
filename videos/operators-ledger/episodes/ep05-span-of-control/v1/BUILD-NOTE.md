@@ -1,6 +1,6 @@
 # Episode 05 (Span of control) v1: build note (20 Nov 2026)
 Ledger-fresh look (Motion Studio, 3D blocks, no Athena). Built from `../episode-05-brief.md`.
-Video `../renders/operators-ledger-ep05-span-of-control-v1.mp4` (1080 × 1350, 30 fps, 89.5 s incl. end card, {{LUFS}}). Captions `…-v1.srt`, thumbnail `…-v1-thumbnail.png` (frame 0), contact sheets `ep05-v1-contact-sheet-1/2.jpg`. Render: `node run.mjs <stills|draft|final>`. Used: stills, one draft, then the final.
+Video `../renders/operators-ledger-ep05-span-of-control-v1.mp4` (1080 × 1350, 30 fps, 89.5 s incl. end card, −15.0 LUFS integrated, −1.3 dBTP true peak, LRA 3.0 LU, no clipped samples, measured with Earshot on the final). Captions `…-v1.srt`, thumbnail `…-v1-thumbnail.png` (frame 0), contact sheets `ep05-v1-contact-sheet-1/2.jpg`. Render: `node run.mjs <stills|draft|final>`. Used: stills, one draft, then the final.
 
 ## Voice
 `ep05v1` is Wesley's VoiceStudio clone (`narrate.mjs`), the brief's lines word for word. Numbers are spelled out and "P&L" is voiced as "P and L". No author is named for span of control, because the source is unverified.
@@ -65,10 +65,30 @@ Total 89.5 s, so nothing was cut. The lesson waits 0.6 s longer than the other s
 - Every figure is in the numbers check and voiced. "ILLUSTRATIVE FIGURES, WEEKLY" sits top right on the hours, sites and trouble scenes.
 
 ## Checks passed (engine, final)
-{{CHECKS}}
+The final render returned no errors and no warnings.
+- No text overlaps anywhere (checked every quarter second).
+- Frame 0 is a finished, held picture (the LinkedIn thumbnail), and the page paints the same picture for the same moment.
+- Every change of colour scheme is a managed transition: no hard colour cuts.
+- Every frame scanned: no dead stretches.
+- No off-beat hard cuts.
+- 2,685 frames, 89.50 s at 30 fps. The narration is mixed over the score with the music ducked under the voice, finished to −15 LUFS.
+
+The draft had failed two of these, and both were fixed before the final:
+- **Dead frames** at 28.8–29.7 s and 51.8–52.3 s. Fixed by adding a slow drift to the held camera poses.
+- **Off-beat hard cuts** at 23.9, 24.4 and 24.8 s, where the dolly jumped one row at a time. It is now one eased glide.
+
+Earshot on the draft:
+- 100 bpm read back, matching the grid.
+- The voice and impact cues land near their marks.
 
 ## Not verified
-{{NOTVERIFIED}}
+- **Nobody has listened to the mix.** Earshot measures levels and timing, but it is not ears.
+- **The "and" in "P and L"** (stakes) was not heard by Whisper. It is probably elided.
+- **The phone buzz lands about 0.17 to 0.18 s after its cue** at 48.4 s ("goes wrong"). Earshot found no onset within 100 ms of the cue mark.
+- **A 0.5 s dip in level at about 2.05 s** (−41 LUFS momentary), between the first hook lines. The cause was not checked; it may simply be the gap before "Six sites".
+- **I looked only at the 24 engine stills and my own peeks**, not every frame.
+- **The phone read at 50% zoom was not checked.** The "?" on the Monday card and the "SPARE" tag are small.
+- **Earshot's genre and instrument tags** ("funk", "music box") are weak model guesses, not checks.
 
 ## Suggested changes (not made)
 - Look note and skill: add the stepped week stand, falling hours, the voxel numeral, the slab, and the second stand for the hire as ledger-fresh devices if Wesley approves v1.
