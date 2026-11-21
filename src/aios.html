@@ -794,7 +794,15 @@
   /* Finance token visuals (8 Nov 2026): the colours are the six tokens below, one block to reskin; chats use --tk-chat */
   .tkv { --tk-1: #EC3013; --tk-2: #4C8DF6; --tk-3: #2FB5A0; --tk-4: #E0A526; --tk-5: #9B6BDF; --tk-6: #8A8F98; --tk-7: #E0679A; --tk-8: #8BC34A; --tk-chat: var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
   .tkv .c1 { background: var(--tk-1); } .tkv .c2 { background: var(--tk-2); } .tkv .c3 { background: var(--tk-3); } .tkv .c4 { background: var(--tk-4); } .tkv .c5 { background: var(--tk-5); } .tkv .c6 { background: var(--tk-6); } .tkv .c7 { background: var(--tk-7); } .tkv .c8 { background: var(--tk-8); } .tkv .cchat { background: var(--tk-chat); opacity: .55; }
-  .tkv .tkp { padding: 14px 18px; border-radius: 18px; } 
+  .tkv .tkp { padding: 14px 18px; border-radius: 18px; }
+  /* Cost and value tables (21 Nov 2026): full width under the token charts, scroll sideways on a phone */
+  .tkv .cv { grid-column: 1 / -1; } .tkv .cvw { overflow-x: auto; }
+  .tkv .cv table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .tkv .cv th { text-align: left; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); font-weight: 700; padding: 6px 8px; }
+  .tkv .cv td { padding: 7px 8px; border-top: 1px solid var(--line); } .tkv .cv td small { color: var(--faint); margin-left: 3px; } .tkv .cv td b { font-weight: 600; }
+  .tkv .cvf { display: inline-block; margin: 1px 4px 1px 0; padding: 2px 8px; border-radius: 99px; font-size: 10.5px; color: var(--grey); border: 1px solid var(--line); white-space: nowrap; }
+  .tkv .cvf.hot { color: var(--red, #C8553D); border-color: color-mix(in srgb, var(--red, #C8553D) 45%, transparent); } .tkv .cvf.warn { color: #C98A12; border-color: color-mix(in srgb, #E0A526 50%, transparent); }
+  .hxd-cost { margin: -2px 0 8px; font-size: 12px; color: var(--grey); } .hxd-cost b { color: var(--ink); font-weight: 600; }
   .tkv h3 { margin: 0 0 4px; font-size: 11px; letter-spacing: .08em; } .tkv .sub { font-size: 11.5px; color: var(--meta, var(--grey)); margin-bottom: 10px; } .tkv .sub b { color: var(--ink); } .tkv .none { font-size: 12px; color: var(--grey); }
   .tkv .bars { display: flex; align-items: flex-end; gap: 14px; height: 150px; padding-top: 6px; } .tkv .tkb { flex: 1; min-width: 0; max-width: 90px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 3px; }
   .tkv .tkb .stk { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column-reverse; justify-content: flex-start; gap: 1px; } .tkv .tkb .stk i { display: block; border-radius: 2px; flex: 0 0 auto; }
@@ -4950,7 +4958,9 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
       return `<div class="hxd-row"><div><div class="t">${esc(x.title)}</div><div class="m">${esc(m)}</div></div><button type="button"${kk === 'ok' ? ' class="hxd-rv"' : ''} data-review="${esc(x.id)}">${kk === 'ok' ? 'REVIEW' : 'OPEN'}</button></div>`; };
     const waiting = `<section class="hxd-card${fy.length ? ' need' : ''}"><div class="hxd-sh"><h4>Waiting for you from ${n}</h4>${fy.length ? `<span class="hxo-badge">${fy.length}</span>` : ''}</div>${fy.map(fyRow).join('') || `<div class="hxd-e">Nothing else waiting on you from ${n}.</div>`}</section>`;
     const dl = S.tasks.filter(x => x.state === 'done' && (x.agent === a.id || pieces(x).some(p => p.agent === a.id))).sort((x, y) => (y.doneAt || 0) - (x.doneAt || 0)).slice(0, 3);
-    const recent = `<section><div class="hxd-sh"><h4>Done lately</h4><span class="r">${st.done} in total</span></div>${dl.map(x => `<button type="button" class="hxd-dl" data-review="${esc(x.id)}" title="Open the result"><span>${esc(x.title)}</span><em>${[x.closed ? 'Rejected' : x.error ? 'Failed' : x.approvedAt ? 'Approved' : 'Done', x.revisions ? `revised ${x.revisions === 1 ? 'once' : x.revisions + ' times'}` : '', ago(x.doneAt)].filter(Boolean).join(' · ')}</em></button>`).join('') || '<div class="hxd-e">Nothing finished yet.</div>'}</section>`;
+    finLoad(); const cj = finTok && ((finTok.jobs && finTok.jobs.desk) || []).find(x => x.key === a.name); // its cost and value, from the Finance readings (21 Nov 2026)
+    const cost = cj && cj.tasks ? `<div class="hxd-cost">${cj.tasks} task${cj.tasks > 1 ? 's' : ''} costed · <b>${cj.approved}</b> approved${cj.revised ? ` · ${cj.revised} sent back` : ''} · ${usd(cj.cost)} at API prices · <b>${usd(cj.perApproved)}</b> per approved result</div>` : '';
+    const recent = `<section><div class="hxd-sh"><h4>Done lately</h4><span class="r">${st.done} in total</span></div>${cost}${dl.map(x => `<button type="button" class="hxd-dl" data-review="${esc(x.id)}" title="Open the result"><span>${esc(x.title)}</span><em>${[x.closed ? 'Rejected' : x.error ? 'Failed' : x.approvedAt ? 'Approved' : 'Done', x.revisions ? `revised ${x.revisions === 1 ? 'once' : x.revisions + ' times'}` : '', ago(x.doneAt)].filter(Boolean).join(' · ')}</em></button>`).join('') || '<div class="hxd-e">Nothing finished yet.</div>'}</section>`;
     const crumb = `<div class="hxo-crumb"><button type="button" data-hxoffice><img src="/people/chief.png" alt="">Office · Nora</button><span class="sep">›</span><button type="button" data-hxclose>${ld && ld.portrait ? `<img src="${esc(ld.portrait)}" alt="">` : ''}${esc(deptName(a.department))}${ld && ld.person ? ' · ' + esc(ld.person) : ''}</button><span class="sep">›</span><span class="here">${a.portrait ? `<img src="${esc(a.portrait)}" alt="">` : ''}${n}</span></div>`;
     return `<div class="hxd-dim" data-hxclose></div><aside class="hxd" role="dialog" aria-modal="true" aria-label="${n}, ${esc(a.person ? tc(a.name) : a.role)}"><div class="hxd-top">${crumb}<button type="button" class="hxd-x" data-hxclose aria-label="Close (Esc)" title="Close (Esc)">✕</button></div><div class="hxd-sc">${head}${visits}${more}${now}${waiting}${recent}</div></aside>`;
   }
@@ -5005,15 +5015,36 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
     if (rw) flags.push(`<b>Rework:</b> ${esc(deskLabel(rw.desk))} had ${rw.revised} of ${rw.tasks} tasks sent back (${pc(rw.rate)}).`);
     if (big.length) flags.push(`<b>Big chats:</b> ${big.length} Claude Code chat${big.length === 1 ? '' : 's'} active today carrying over 300k of context.`);
     const p5 = `<div class="panel tkp"><h3>FLAGGED</h3>${flags.length ? flags.map(f => `<div class="fl">${f}</div>`).join('') : '<div class="sub">Nothing flagged.</div>'}<div class="sub">Toki’s daily note turns these into yes/no changes.</div></div>`;
-    return `<div class="tkv">${p1}${p2}${p3}${p4}${p5}</div>`;
+    return `<div class="tkv">${p1}${p2}${p3}${p4}${p5}${valuePanels(t)}</div>`;
+  }
+  // Cost and value (21 Nov 2026): what each desk costs against what you approved, and what each kind of deliverable costs. Same /api/tokens
+  // (jobs.desk, roi.perDeliverable); dollars are at API prices, which the plan does not charge, so they compare desks rather than bill them.
+  function valuePanels(t) {
+    const D = ((t.jobs && t.jobs.desk) || []).filter(x => x.key && x.tasks > 0), since = t.since ? new Date(t.since).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+    const per = D.filter(x => x.approved >= 3 && x.perApproved != null).map(x => x.perApproved).sort((a, b) => a - b), mid = per.length ? per[Math.floor(per.length / 2)] : null;
+    const flag = x => [mid && x.approved >= 3 && x.perApproved >= 2 * mid ? ['hot', `Costly per result (${(x.perApproved / mid).toFixed(1)}× the middle desk)`] : null,
+      x.tasks >= 4 && x.revised / x.tasks >= 0.3 ? ['hot', `Often sent back (${pc(x.revised / x.tasks)})`] : null,
+      x.cost >= 5 && x.opus / x.cost >= 0.5 ? ['warn', `Mostly Opus (${pc(x.opus / x.cost)} of its cost): try Sonnet`] : null].filter(Boolean);
+    const rows = D.sort((a, b) => b.cost - a.cost).map(x => { const f = flag(x);
+      return `<tr><td>${esc(deskLabel(x.key))}</td><td>${x.tasks}</td><td>${x.approved} <small>${pc(x.approved / x.tasks)}</small></td><td>${x.revised || '—'}</td><td>${usd(x.cost)}</td><td><b>${usd(x.perApproved)}</b></td><td>${x.opus ? usd(x.opus) : '—'}</td><td>${f.map(([c, s]) => `<span class="cvf ${c}">${esc(s)}</span>`).join('') || '<span class="cvf">Fine</span>'}</td></tr>`; }).join('');
+    const pd = ((t.roi && t.roi.perDeliverable) || []).filter(x => x.tasks);
+    const prow = pd.map(x => `<tr><td>${esc(x.kind)}</td><td>${x.tasks}</td><td>${x.approved} <small>${pc(x.approved / x.tasks)}</small></td><td>${usd(x.cost)}</td><td><b>${usd(x.perApproved)}</b></td><td>${x.cost ? pc(x.reviseCost / x.cost) : '—'}</td></tr>`).join('');
+    const nr = ((t.jobs && t.jobs.desk) || []).filter(x => x.key && !x.tasks && x.cost >= 1).map(x => `${esc(deskLabel(x.key))} ${usd(x.cost)}`).join(' · ');
+    return `<div class="panel tkp cv"><h3>COST AND VALUE BY DESK${since ? ' · SINCE ' + esc(since.toUpperCase()) : ''}</h3><div class="sub">Each desk’s spend against what you approved. <b>Per approved result</b> counts every run on those tasks, rework included. Dollars are at API prices: your plan does not charge them, so read them as a comparison between desks.${mid ? ` The middle desk costs <b>${usd(mid)}</b> per approved result.` : ''}</div>
+      <div class="cvw"><table><thead><tr><th>Desk</th><th>Tasks</th><th>Approved</th><th>Sent back</th><th>Cost</th><th>Per approved</th><th>On Opus</th><th>Read</th></tr></thead><tbody>${rows || '<tr><td colspan="8">No desk tasks costed yet.</td></tr>'}</tbody></table></div>${nr ? `<div class="sub" style="margin-top:8px">Runs with no task of their own (chats, the Claude box): ${nr}.</div>` : ''}</div>
+      <div class="panel tkp cv"><h3>COST PER DELIVERABLE</h3><div class="sub">What one approved piece of each kind costs, and how much of that went on rework.</div>
+      <div class="cvw"><table><thead><tr><th>Kind</th><th>Tasks</th><th>Approved</th><th>Cost</th><th>Per approved</th><th>On rework</th></tr></thead><tbody>${prow || '<tr><td colspan="6">No deliverables costed yet.</td></tr>'}</tbody></table></div></div>`;
   }
   let finTok = null, finUse = null, finAt = 0, finHtml = ''; // the Finance card's readings (8 Nov 2026, Toki): /api/tokens is heavy, so at most every 90 s; /api/usage beside it
   window.finRefresh = () => { finAt = 0; renderHierarchy(); };
-  function finCard() {
+  function finLoad() { // shared by the Finance card and a desk's drawer (its cost line): at most every 90 s
     if (Date.now() - finAt > 90000 && !finCard.busy) {
       finCard.busy = true;
-      Promise.all([api('/tokens').catch(() => null), fetch('/api/usage').then(r => r.json()).catch(() => null)]).then(([t, u]) => { finTok = t; finUse = u; finAt = Date.now(); finCard.busy = false;  if (view === 'fin') renderHierarchy(); });
+      Promise.all([api('/tokens').catch(() => null), fetch('/api/usage').then(r => r.json()).catch(() => null)]).then(([t, u]) => { finTok = t; finUse = u; finAt = Date.now(); finCard.busy = false;  if (view === 'fin' || drFor) renderHierarchy(); });
     }
+  }
+  function finCard() {
+    finLoad();
     const t = finTok; if (!t || !t.headline) return '<div class="hxo-tk"><div><div class="k">Tokens</div><span class="s">Reading this week…</span></div></div>';
     const w = t.headline.d7 || {}, top = ((t.jobs && t.jobs.desk) || []).filter(x => x.key).sort((a, b) => b.total - a.total).slice(0, 3);
     const note = S.tasks.filter(x => x.agent === 'toki').sort((a, b) => (b.doneAt || b.addedAt || 0) - (a.doneAt || a.addedAt || 0))[0];
