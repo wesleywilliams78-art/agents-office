@@ -42,7 +42,7 @@ export function buildMap({ vault, agents }) {
 
   // the notes written by hand (the real Brain) …
   const real = [];
-  for (const [name, n] of notes) { const { body } = front(n.text); const nd = add({ id: 'n:' + name, kind: 'note', label: name, group: n.group, strands: classify(name, body), excerpt: excerpt(body), name }); real.push([name, n.text, nd]); }
+  for (const [name, n] of notes) { const { fm, body } = front(n.text); const nd = add({ id: 'n:' + name, kind: 'note', label: name, group: n.group, strands: classify(name, body), excerpt: excerpt(body), name, ...(fm.manual ? { manual: fm.manual, mtype: fm.type || '', title: fm.title || '', status: fm.status || '', parent: fm.parent || '', file: fm.file || '', url: fm.url || '' } : {}) }); real.push([name, n.text, nd]); }
   // … and the notes the office wrote: one per task
   const tally = new Map(); // agent id → strand → count
   const tasks = [];

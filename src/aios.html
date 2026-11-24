@@ -1795,12 +1795,13 @@
         <input id="bmQ" class="bm-q" type="search" placeholder="Find a note…" aria-label="Find a note">
         <div class="seg" id="bmColour"><button data-v="strand" class="on">BY STRAND</button><button data-v="cluster">BY CLUSTER</button></div>
         <div class="seg" id="bmShow"><button data-v="orphan" class="on">UNLINKED</button><button data-v="strand">STRANDS</button><button data-v="agent">DESKS</button><button data-v="task">TASK NOTES</button><button data-v="local">LOCAL GRAPH</button></div>
+        <div class="seg" id="bmManual" title="An operations manual as a map: starts at its hub; click a note to open what it points to, click again to fold it. Green is done, amber is built and waiting, red is not done."><button data-mx="qus">QAMARIA US</button><button data-mx="creamy">CREAMY</button><button data-mx="imrans">IMRAN'S DINER</button></div>
         <button id="bmFit" type="button">FIT</button>
       </div>
     </div>
     <div class="msg" id="bmMsg"></div>
     <div class="bm-grid">
-      <div class="panel bm-stage"><canvas id="bmCanvas" aria-label="Map of the notes in the Brain"></canvas><div class="bm-legend" id="bmLegend"></div><div class="bm-hint">Drag a note · drag the background to pan · scroll to zoom · click a note to read it</div></div>
+      <div class="panel bm-stage"><canvas id="bmCanvas" aria-label="Map of the notes in the Brain"></canvas><div class="bm-legend" id="bmLegend"></div><div class="bm-hint">Drag a note · drag the background to pan · scroll to zoom · click a note to read it · QAMARIA MANUAL: click to open or fold what a note points to</div></div>
       <div class="bm-side">
         <div class="panel bm-card" id="bmSel"></div>
         <div class="panel bm-card bm-ins" id="bmIns"></div>
@@ -5135,7 +5136,7 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
   const REST = { wiki: 70, task: 55, belongs: 150, serves: 170 }, PULL = { wiki: 0.05, task: 0.03, belongs: 0.012, serves: 0.02 };
   const B = { d: null, an: null, nodes: [], links: [], adj: [], open: false, running: false, alpha: 1, k: 0.9, tx: 0, ty: 0, frame: 0, fitted: false,
     hover: null, sel: null, drag: null, pan: null, match: null, colour: 'strand', show: { orphan: true, strand: false, agent: false, task: false, local: false },
-    local: null, hlLink: null, hlCluster: null, more: {}, timer: null, theme: {} };
+    local: null, hlLink: null, hlCluster: null, more: {}, timer: null, theme: {}, mx: null };
   const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const readTheme = () => { B.theme = { ink: css('--ink') || '#ECEAE3', faint: css('--faint') || '#74736e', bg: css('--card') || css('--panel') || '#1B1C21', bad: css('--bad') || '#E27A63' }; };
   const strandName = id => (B.d.strands.find(s => s.id === id) || {}).label || id;
@@ -5156,12 +5157,78 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
     for (const n of B.nodes) { n.r = n.kind === 'strand' ? 16 : n.kind === 'agent' ? 5 : n.kind === 'note' ? 3.2 + Math.min(9, Math.sqrt(n.deg) * 2) : 2.2; n.mass = 1 + n.deg * 0.15 + (n.kind === 'strand' ? 6 : 0); }
     if (B.sel) B.sel = B.nodes.find(n => n.id === B.sel.id) || null;
     if (B.hover) B.hover = null;
-    setLocal(); B.alpha = keep ? Math.max(B.alpha, 0.2) : 1; paneSel(); paneIns(); legend();
+    mxRoll(); setLocal(); B.alpha = keep ? Math.max(B.alpha, 0.2) : 1; paneSel(); paneIns(); legend();
   }
 
   /* ---------- what is on the map ---------- */
   const kindOn = n => n.kind === 'note' ? (B.show.orphan || n.deg > 0) : n.kind === 'strand' ? B.show.strand : n.kind === 'agent' ? B.show.agent : B.show.task;
-  const vis = n => kindOn(n) && (!B.local || B.local.has(n.i));
+  const vis = n => B.mx ? B.mx.shown.has(n.i) : kindOn(n) && (!B.local || B.local.has(n.i));
+  /* QAMARIA MANUAL (24 Nov 2026): the notes marked `manual: qus` in their front matter, shown from the hub outward. Click a note to open the notes it
+     links to (they appear beside it); click it again to fold what it opened. A link between two notes on screen is always drawn, so a resource
+     that several others point to shows every one of them once they are open. `file:` / `url:` in the note give the OPEN FILE button. */
+  const ST = { done: '#4FBF7A', waiting: '#E3B341', todo: '#E2584D' }, STM = { done: '✓', waiting: '◐', todo: '✗' }, STT = { done: 'Done', waiting: 'Built, waiting on the client', todo: 'Not done' };
+  const TYPEPAL = { 'To do': '#8E94A8', Hub: '#F0B849', Chapter: '#C9A2F0', Section: '#B7B0A4', SOP: '#7FB28F', Deck: '#E27A63', Handout: '#E69393', Log: '#D9C35A', 'Brand resource': '#6FB7DA', Register: '#98A5EF', Framework: '#5ADEB7', Map: '#8FD3F4' };
+  const kidsOf = n => B.nodes.filter(o => o.manual && o.parent && o.parent === n.name); // a note's children are the notes whose front matter names it as parent; every other link is a cross-link
+  function descendants(n) { const out = [], q = [n]; while (q.length) { const p = q.shift(); for (const o of kidsOf(p)) { out.push(o); q.push(o); } } return out; }
+  function mxRoll() { // what is done, waiting and not done under each manual note, itself included
+    const by = new Map(B.nodes.filter(n => n.manual).map(n => [n.name, n]));
+    for (const n of by.values()) n.roll = { done: 0, waiting: 0, todo: 0 };
+    for (const n of by.values()) if (n.status && n.roll[n.status] != null) { let p = n, g = 0; while (p && g++ < 12) { p.roll[n.status]++; p = by.get(p.parent); } }
+  }
+  function mxLayout() { // a left-to-right tree like a mind map: one column per level, one row per leaf, each parent level with the middle of its children
+    const hub = B.nodes.find(n => n.manual === (B.mx && B.mx.key) && n.mtype === 'Hub'); if (!hub || !B.mx) return;
+    const kids = n => kidsOf(n).filter(o => B.mx.shown.has(o.i)), COL = 340, ROW = 36; let row = 0;
+    const place = (n, d) => {
+      n.tx = d * COL; n.sk = 0; const ks = kids(n);
+      if (!ks.length) { n.ty = row++ * ROW; return; }
+      n.sk = ks.length; for (const o of ks) place(o, d + 1);
+      n.ty = (ks[0].ty + ks[ks.length - 1].ty) / 2;
+    };
+    place(hub, 0);
+    const mid = hub.ty; for (const n of B.nodes) if (B.mx.shown.has(n.i) && n.ty != null) n.ty -= mid; // the hub sits at the vertical middle
+  }
+  function mxPath(n) { // open every note on the way down to n
+    const by = new Map(B.nodes.filter(o => o.manual).map(o => [o.name, o])), chain = []; let p = n, g = 0; while (p && g++ < 12) { chain.unshift(p); p = by.get(p.parent); }
+    for (const a of chain.slice(0, -1)) if (!B.mx.exp.has(a.i)) { B.mx.exp.add(a.i); for (const o of kidsOf(a)) mxReveal(o, a); }
+    mxLayout(); B.alpha = Math.max(B.alpha, 0.6); setTimeout(() => { if (B.mx) fit(); }, 900);
+  }
+  function mxStatusHtml(n) {
+    if (!B.mx || !n.manual) return '';
+    const Rl = n.roll || { done: 0, waiting: 0, todo: 0 }, left = descendants(n).filter(o => o.status && o.status !== 'done');
+    const own = n.status ? '<div class="bm-pills"><span class="bm-pill"><i class="bm-dot" style="background:' + ST[n.status] + '"></i>' + STM[n.status] + ' ' + STT[n.status] + '</span></div>' : '';
+    const sum = '<div class="bm-stats">' + Rl.done + ' done · ' + Rl.waiting + ' waiting on the client · ' + Rl.todo + ' not done</div>';
+    const list = left.length ? '<div class="bm-h">WHAT IS LEFT · ' + left.length + '</div><div class="bm-conn">' + left.slice(0, 30).map(o => '<button class="bm-it" data-i="' + o.i + '"><span><i class="bm-dot" style="background:' + ST[o.status] + '"></i>' + esc(o.title || o.label) + '</span><small>' + STM[o.status] + '</small></button>').join('') + '</div>' : '';
+    return own + sum + list;
+  }
+  function mxOverview() {
+    const hub = B.nodes.find(n => n.manual === (B.mx && B.mx.key) && n.mtype === 'Hub'); if (!hub) return '';
+    const Rl = hub.roll || { done: 0, waiting: 0, todo: 0 };
+    let h = sec('WHAT IS LEFT TO BUILD', Rl.done + ' done · ' + Rl.waiting + ' built and waiting on the client · ' + Rl.todo + ' not done. Green ✓ is done, amber ◐ is built and waiting for the client, red ✗ is not done. A ring that is part green, amber and red adds up everything under that note. Click an item to open the map down to it.', '<span></span>');
+    for (const c of kidsOf(hub).filter(o => o.mtype === 'Chapter')) {
+      const left = descendants(c).filter(o => o.status && o.status !== 'done');
+      h += sec(esc(c.title || c.label) + ' · ' + c.roll.todo + ' not done', '', left.length ? left.slice(0, 40).map(o => it(o.i, o.title || o.label, STM[o.status])).join('') + (left.length > 40 ? '<div class="bm-none">and ' + (left.length - 40) + ' more</div>' : '') : '<span></span>');
+    }
+    return h;
+  }
+  const hiddenKids = n => kidsOf(n).filter(o => !B.mx.shown.has(o.i)).length;
+  function mxReveal(n, from) { if (B.mx.shown.has(n.i)) return; B.mx.shown.add(n.i); B.mx.parent.set(n.i, from.i); n.x = from.x + (Math.random() - .5) * 60; n.y = from.y + (Math.random() - .5) * 60; n.vx = n.vy = 0; }
+  function mxToggle(n) {
+    if (!B.mx || !n.manual) return;
+    if (B.mx.exp.has(n.i)) { // fold: everything that was opened from this note, and from those
+      B.mx.exp.delete(n.i); const gone = new Set(); let more = true;
+      while (more) { more = false; for (const [c, p] of B.mx.parent) if ((p === n.i || gone.has(p)) && !gone.has(c)) { gone.add(c); more = true; } }
+      for (const c of gone) { B.mx.shown.delete(c); B.mx.parent.delete(c); B.mx.exp.delete(c); }
+    } else { B.mx.exp.add(n.i); for (const o of kidsOf(n)) mxReveal(o, n); }
+    mxLayout(); B.alpha = Math.max(B.alpha, 0.6); setTimeout(() => { if (B.mx) fit(); }, 900);
+  }
+  function mxSet(on, key) {
+    for (const b of document.querySelectorAll('#bmManual button')) b.classList.toggle('on', on && b.dataset.mx === key);
+    if (!on) { B.mx = null; B.sel = null; setLocal(); B.alpha = 1; legend(); paneSel(); paneIns(); setTimeout(fit, 600); return; }
+    const hub = B.nodes.find(n => n.manual === key && n.mtype === 'Hub'); if (!hub) { $('bmMsg').className = 'msg err'; $('bmMsg').textContent = 'The Brain has no notes for that manual yet.'; for (const b of document.querySelectorAll('#bmManual button')) b.classList.remove('on'); return; }
+    B.mx = { key, shown: new Set([hub.i]), parent: new Map(), exp: new Set() }; hub.x = hub.y = 0; B.hlLink = null; B.hlCluster = null; B.match = null; B.local = null;
+    B.mx.exp.add(hub.i); for (const o of kidsOf(hub)) mxReveal(o, hub); // the first view: the six chapters, the framework and the map; Chapter 1 opens to its SOPs, an SOP to its resources
+    B.sel = hub; B.k = 1.1; B.tx = B.ty = 0; mxLayout(); setTimeout(() => { if (B.mx) fit(); }, 900); legend(); paneSel(); paneIns();
+  }
   function setLocal() { // LOCAL GRAPH: the selected note and what sits within two links of it, through what is shown
     if (!B.show.local || !B.sel) { B.local = null; return; }
     const out = new Set([B.sel.i]); let edge = [B.sel.i];
@@ -5171,18 +5238,19 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
 
   /* ---------- physics: repulsion, springs, a gentle pull to the middle; nothing pinned to the strands ---------- */
   function step() {
+    if (B.mx) { for (const n of B.nodes) if (B.mx.shown.has(n.i) && !n.pin && n.tx != null) { n.x += (n.tx - n.x) * 0.16; n.y += (n.ty - n.y) * 0.16; } return; }
     const V = B.nodes.filter(vis), a = B.alpha;
     for (let x = 0; x < V.length; x++) {
       const p = V[x];
       for (let y = x + 1; y < V.length; y++) {
-        const q = V[y]; let dx = q.x - p.x, dy = q.y - p.y, d2 = dx * dx + dy * dy; if (d2 > 250000) continue; if (d2 < 1) { dx = Math.random() - .5; dy = Math.random() - .5; d2 = 1; }
-        const d = Math.sqrt(d2), f = 900 / (d2 + 40) * a, fx = dx / d * f, fy = dy / d * f;
+        const q = V[y]; let dx = q.x - p.x, dy = q.y - p.y, d2 = dx * dx + dy * dy; if (d2 > (B.mx ? 640000 : 250000)) continue; if (d2 < 1) { dx = Math.random() - .5; dy = Math.random() - .5; d2 = 1; }
+        const d = Math.sqrt(d2), f = 900 * (B.mx ? 5 : 1) / (d2 + 40) * a, fx = dx / d * f, fy = dy / d * f;
         if (!p.pin) { p.vx -= fx / p.mass; p.vy -= fy / p.mass; } if (!q.pin) { q.vx += fx / q.mass; q.vy += fy / q.mass; }
       }
     }
     for (const l of B.links) {
       const p = B.nodes[l.a], q = B.nodes[l.b]; if (!vis(p) || !vis(q)) continue;
-      const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, f = (d - REST[l.kind]) * PULL[l.kind] * Math.min(1.5, l.w || 1) * a, fx = dx / d * f, fy = dy / d * f;
+      const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, f = (d - REST[l.kind] * (B.mx ? 1.7 : 1)) * PULL[l.kind] * Math.min(1.5, l.w || 1) * a, fx = dx / d * f, fy = dy / d * f;
       if (!p.pin) { p.vx += fx / p.mass; p.vy += fy / p.mass; } if (!q.pin) { q.vx -= fx / q.mass; q.vy -= fy / q.mass; }
     }
     for (const n of V) {
@@ -5200,6 +5268,7 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
   const sx = n => W() / 2 + B.tx + n.x * B.k, sy = n => H() / 2 + B.ty + n.y * B.k;
   const wx = px => (px - W() / 2 - B.tx) / B.k, wy = py => (py - H() / 2 - B.ty) / B.k;
   function fill(n) {
+    if (B.mx) return TYPEPAL[n.mtype] || B.theme.faint;
     if (n.kind === 'strand') return B.sc[n.strands[0]];
     if (n.kind === 'task' || n.kind === 'upload') return B.theme.faint;
     if (B.colour === 'cluster') return n.cl >= 0 ? PAL[n.cl % PAL.length] : B.theme.faint;
@@ -5224,16 +5293,24 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
     ctx.textBaseline = 'middle';
     for (const n of V) {
       const x = sx(n), y = sy(n); if (x < -60 || y < -60 || x > w + 60 || y > h + 60) continue;
-      const dim = dimmed(n), r = n.r * sk; ctx.globalAlpha = dim ? 0.13 : (n.kind === 'task' || n.kind === 'upload') ? 0.5 : 1; ctx.fillStyle = fill(n);
+      const dim = dimmed(n), r = n.r * sk * (B.mx ? 1.9 : 1); ctx.globalAlpha = dim ? 0.13 : (n.kind === 'task' || n.kind === 'upload') ? 0.5 : 1; ctx.fillStyle = fill(n);
       ctx.beginPath();
       if (n.kind === 'agent') { ctx.moveTo(x, y - r - 1); ctx.lineTo(x + r + 1, y); ctx.lineTo(x, y + r + 1); ctx.lineTo(x - r - 1, y); ctx.closePath(); } else ctx.arc(x, y, r, 0, 6.2832);
       ctx.fill();
+      if (B.mx && n.roll) {
+        const Rl = n.roll, tot = Rl.done + Rl.waiting + Rl.todo, rr = r + 3.5, multi = tot > (n.status ? 1 : 0);
+        ctx.globalAlpha = dim ? 0.25 : 1; ctx.lineWidth = Math.max(2.4, 3 * sk);
+        if (multi) { let a = -1.5708; for (const q of ['done', 'waiting', 'todo']) { if (!Rl[q]) continue; const e = a + Rl[q] / tot * 6.2832; ctx.strokeStyle = ST[q]; ctx.beginPath(); ctx.arc(x, y, rr, a, e - (tot > Rl[q] ? 0.07 : 0)); ctx.stroke(); a = e; } }
+        else if (n.status) { ctx.strokeStyle = ST[n.status]; ctx.beginPath(); ctx.arc(x, y, rr, 0, 6.2832); ctx.stroke(); }
+        if (n.status) { const bx = x + r * 0.8, by = y + r * 0.8, br = Math.max(6, 6.5 * sk); ctx.fillStyle = ST[n.status]; ctx.beginPath(); ctx.arc(bx, by, br, 0, 6.2832); ctx.fill(); ctx.fillStyle = '#16171b'; ctx.font = '700 ' + Math.round(br * 1.4) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(STM[n.status], bx, by + 0.5); ctx.textAlign = 'start'; }
+        if (hiddenKids(n)) { ctx.globalAlpha = dim ? 0.2 : 0.9; ctx.setLineDash([3, 3]); ctx.strokeStyle = T.ink; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, rr + 5, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]); }
+      }
       if (B.sel === n) { ctx.globalAlpha = 1; ctx.strokeStyle = T.ink; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, r + 4, 0, 6.2832); ctx.stroke(); }
-      const label = n.kind === 'strand' || focus === n || (near && near.has(n.i) && n.kind !== 'task' && n.kind !== 'upload') || (B.match && B.match.has(n.i)) || (n.kind === 'note' && !dim && (n.deg >= 6 || B.k > 1.6)) || (B.hlCluster != null && n.cl === B.hlCluster && n.deg >= 2);
+      const label = B.mx || n.kind === 'strand' || focus === n || (near && near.has(n.i) && n.kind !== 'task' && n.kind !== 'upload') || (B.match && B.match.has(n.i)) || (n.kind === 'note' && !dim && (n.deg >= 6 || B.k > 1.6)) || (B.hlCluster != null && n.cl === B.hlCluster && n.deg >= 2);
       if (label) {
-        const t = n.label.length > 36 ? n.label.slice(0, 35) + '…' : n.label, big = n.kind === 'strand';
+        const left = B.mx && n.roll && n.roll.todo > (n.status === 'todo' ? 1 : 0) ? ' · ' + n.roll.todo + ' to do' : '', tl = (B.mx && n.title ? n.title : n.label), lim = B.mx ? (n.mtype === 'To do' ? 32 : 44) : 36, t = (tl.length > lim ? tl.slice(0, lim - 1) + '…' : tl) + left, big = n.kind === 'strand';
         ctx.font = `${big ? 600 : 500} ${big ? 13 : Math.max(10, 10.5 * sk)}px Inter, -apple-system, "Segoe UI", sans-serif`; ctx.globalAlpha = dim ? 0.35 : 1;
-        ctx.lineWidth = 3; ctx.strokeStyle = T.bg; ctx.strokeText(t, x + r + 4, y); ctx.fillStyle = T.ink; ctx.fillText(t, x + r + 4, y);
+        ctx.lineWidth = 3; ctx.strokeStyle = T.bg; const lx = B.mx && n.sk ? (n.mtype === 'Hub' ? x : x - r - 9) : x + r + 4, ly = B.mx && n.mtype === 'Hub' ? y - r - 14 : y; ctx.textAlign = B.mx && n.sk ? (n.mtype === 'Hub' ? 'center' : 'right') : 'start'; ctx.strokeText(t, lx, ly); ctx.fillStyle = T.ink; ctx.fillText(t, lx, ly); ctx.textAlign = 'start'; // a note with open children labels itself on its left, so the text never sits on its own branches
       }
     }
     ctx.globalAlpha = 1;
@@ -5260,7 +5337,7 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
   cv.addEventListener('mouseleave', () => { B.hover = null; });
   cv.addEventListener('mousedown', e => { const n = pick(e); if (n) { B.drag = { n, moved: false }; n.pin = true; } else B.pan = { x: e.clientX, y: e.clientY, moved: false }; });
   addEventListener('mouseup', () => {
-    if (B.drag) { B.drag.n.pin = false; if (!B.drag.moved) select(B.drag.n); B.drag = null; }
+    if (B.drag) { B.drag.n.pin = false; if (!B.drag.moved) { select(B.drag.n); mxToggle(B.drag.n); } B.drag = null; }
     if (B.pan) { if (!B.pan.moved) { B.sel = null; B.hlLink = null; B.hlCluster = null; setLocal(); paneSel(); markIns(); } B.pan = null; }
   });
   cv.addEventListener('wheel', e => {
@@ -5279,18 +5356,19 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
       return;
     }
     const kind = { strand: 'Strand', agent: 'Desk', note: 'Note', task: 'Task note', upload: 'Upload' }[n.kind];
-    const pills = (n.strands || []).map(s => `<span class="bm-pill"><i class="bm-dot" style="background:${B.sc[s]}"></i>${esc(strandName(s))}</span>`).join('') + (n.cl >= 0 && an.clusters[n.cl] ? `<span class="bm-pill"><i class="bm-dot" style="background:${PAL[n.cl % PAL.length]}"></i>cluster: ${esc(an.clusters[n.cl].label)}</span>` : '');
+    const pills = B.mx && n.manual ? '' : (n.strands || []).map(s => `<span class="bm-pill"><i class="bm-dot" style="background:${B.sc[s]}"></i>${esc(strandName(s))}</span>`).join('') + (n.cl >= 0 && an.clusters[n.cl] ? `<span class="bm-pill"><i class="bm-dot" style="background:${PAL[n.cl % PAL.length]}"></i>cluster: ${esc(an.clusters[n.cl].label)}</span>` : '');
     const nb = [...B.adj[n.i]].map(i => B.nodes[i]).filter(o => o.kind !== 'strand').sort((p, q) => ({ note: 0, agent: 1, task: 2, upload: 3 })[p.kind] - ({ note: 0, agent: 1, task: 2, upload: 3 })[q.kind] || q.deg - p.deg);
     const meta = [kind, n.kind === 'note' ? groupName(n.group) : '', n.date || '', n.kind === 'note' ? `${n.deg} link${n.deg === 1 ? '' : 's'} to notes` : ''].filter(Boolean).map(esc).join(' · ');
-    el.innerHTML = `<div class="bm-t">${esc(n.label)}</div><div class="bm-meta">${meta}</div>${pills ? `<div class="bm-pills">${pills}</div>` : ''}` +
-      (n.excerpt ? `<p class="bm-ex">${esc(n.excerpt)}</p>` : '') +
-      `<div class="bm-h">CONNECTED TO · ${nb.length}</div><div class="bm-conn">` + (nb.length ? nb.slice(0, 40).map(o => `<button class="bm-it" data-i="${o.i}"><span>${esc(o.label)}</span><small>${({ note: 'note', agent: 'desk', task: 'task', upload: 'upload' })[o.kind]}</small></button>`).join('') + (nb.length > 40 ? `<div class="bm-note">+${nb.length - 40} more</div>` : '') : '<div class="bm-none">No links. In Obsidian this note would sit on the rim.</div>') + '</div>';
+    el.innerHTML = `<div class="bm-t">${esc(B.mx && n.title ? n.title : n.label)}</div><div class="bm-meta">${meta}</div>${pills ? `<div class="bm-pills">${pills}</div>` : ''}` +
+      (n.excerpt ? `<p class="bm-ex">${esc(n.excerpt)}</p>` : '') + (n.file || n.url ? `<div class="bm-pills"><button class="bm-it" data-bmfile="${n.i}"><span>OPEN FILE</span><small>${esc(n.file ? (n.file.split('\\').pop()) : 'Google Sheet')}</small></button></div>` : '') +
+      mxStatusHtml(n) + `<div class="bm-h">CONNECTED TO · ${nb.length}</div><div class="bm-conn">` + (nb.length ? nb.slice(0, 40).map(o => `<button class="bm-it" data-i="${o.i}"><span>${esc(o.label)}</span><small>${({ note: 'note', agent: 'desk', task: 'task', upload: 'upload' })[o.kind]}</small></button>`).join('') + (nb.length > 40 ? `<div class="bm-note">+${nb.length - 40} more</div>` : '') : '<div class="bm-none">No links. In Obsidian this note would sit on the rim.</div>') + '</div>';
   }
   const it = (i, main, sub, extra = '') => `<button class="bm-it" data-i="${i}"${extra}><span>${esc(main)}</span><small>${esc(sub)}</small></button>`;
   function list(key, rows, cap, fn) { const all = B.more[key], body = (all ? rows : rows.slice(0, cap)).map(fn).join(''); return body + (rows.length > cap ? `<button class="bm-more" data-more="${key}">${all ? 'SHOW FEWER' : 'SHOW ALL ' + rows.length}</button>` : ''); }
   function sec(title, note, body) { return `<div class="bm-sec"><div class="bm-h">${title}</div><div class="bm-note">${note}</div>${body || '<div class="bm-none">None.</div>'}</div>`; }
   function paneIns() {
     const an = B.an; if (!an) return;
+    if (B.mx) { $('bmIns').innerHTML = mxOverview(); return; }
     $('bmIns').innerHTML =
       sec('HUBS', 'The notes the most other notes link to.', an.hubs.map(h => it(h.i, h.label, `${h.links} links`)).join('')) +
       sec('BOTTLENECKS', 'Notes the most paths between other notes run through. If one is wrong or out of date, it misleads everything behind it.', an.bridges.slice(0, 8).map(b => it(b.i, b.label, `${b.share}% of paths${b.joins ? ` · joins ${b.joins} cluster${b.joins === 1 ? '' : 's'}` : ''}`)).join('')) +
@@ -5303,15 +5381,18 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
   }
   function markIns() { for (const b of document.querySelectorAll('#bmIns .bm-it')) b.classList.toggle('on', b.dataset.c != null ? +b.dataset.c === B.hlCluster : !!B.sel && +b.dataset.i === B.sel.i && (b.dataset.j == null || (B.hlLink && +b.dataset.j === B.hlLink[1]))); }
   function legend() {
+    if (B.mx) { $('bmLegend').innerHTML = Object.keys(ST).map(q => `<span><i class="bm-dot" style="background:${ST[q]}"></i>${STM[q]} ${STT[q]}</span>`).join('') + '<span>|</span>' + Object.entries(TYPEPAL).map(([t, c]) => `<span><i class="bm-dot" style="background:${c}"></i>${esc(t)}</span>`).join(''); return; }
     const L = B.colour === 'cluster' ? B.an.clusters.slice(0, 8).map(c => [PAL[c.id % PAL.length], c.label]) : B.d.strands.map(s => [s.colour, s.label]);
     $('bmLegend').innerHTML = L.map(([c, t]) => `<span><i class="bm-dot" style="background:${c}"></i>${esc(t)}</span>`).join('') + `<span><i class="bm-dot" style="background:${B.theme.faint || '#888'}"></i>${B.colour === 'cluster' ? 'no cluster' : 'no strand'}</span>`;
   }
   function onPick(e) {
+    const f = e.target.closest('[data-bmfile]'); if (f) { const m = B.nodes[+f.dataset.bmfile]; if (m.file) api('/open', { method: 'POST', body: { path: m.file } }).catch(er => { $('bmMsg').className = 'msg err'; $('bmMsg').textContent = 'Could not open it: ' + er.message; }); else window.open(m.url, '_blank', 'noopener'); return; }
     const m = e.target.closest('[data-more]'); if (m) { B.more[m.dataset.more] = !B.more[m.dataset.more]; paneIns(); return; }
     const b = e.target.closest('.bm-it'); if (!b) return;
     if (b.dataset.c != null) { const c = +b.dataset.c; B.hlCluster = B.hlCluster === c ? null : c; if (B.hlCluster != null && B.colour !== 'cluster') setColour('cluster'); B.sel = null; B.hlLink = null; setLocal(); paneSel(); markIns(); return; }
     const n = B.nodes[+b.dataset.i]; if (!n) return;
-    if (!kindOn(n)) { B.show[n.kind === 'note' ? 'orphan' : n.kind === 'agent' ? 'agent' : 'task'] = true; syncShow(); }
+    if (B.mx) { if (n.manual) mxPath(n); }
+    else if (!kindOn(n)) { B.show[n.kind === 'note' ? 'orphan' : n.kind === 'agent' ? 'agent' : 'task'] = true; syncShow(); }
     select(n, true); B.hlLink = b.dataset.j != null ? [n.i, +b.dataset.j] : null; B.hlCluster = null; markIns(); centre(n);
   }
   $('bmIns').addEventListener('click', onPick); $('bmSel').addEventListener('click', onPick);
@@ -5320,6 +5401,7 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
   $('bmColour').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) setColour(b.dataset.v); });
   $('bmShow').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; B.show[b.dataset.v] = !B.show[b.dataset.v]; if (b.dataset.v === 'local' && B.show.local && !B.sel) $('bmMsg').textContent = 'Click a note first: LOCAL GRAPH shows what sits within two links of it.'; else $('bmMsg').textContent = ''; syncShow(); if (b.dataset.v !== 'local') B.fitted = false, B.frame = 60; });
   $('bmFit').addEventListener('click', fit);
+  $('bmManual').addEventListener('click', e => { const b = e.target.closest('button[data-mx]'); if (!b || !B.d) return; mxSet(!(B.mx && B.mx.key === b.dataset.mx), b.dataset.mx); });
   $('bmQ').addEventListener('input', () => { const q = $('bmQ').value.trim().toLowerCase(); B.match = q && B.d ? new Set(B.nodes.filter(n => vis(n) && (n.label.toLowerCase().includes(q) || (n.excerpt || '').toLowerCase().includes(q))).map(n => n.i)) : null; });
   $('bmQ').addEventListener('keydown', e => { if (e.key !== 'Enter' || !B.match || !B.match.size) return; const n = [...B.match].map(i => B.nodes[i]).sort((p, q) => q.deg - p.deg)[0]; select(n); centre(n); });
 
