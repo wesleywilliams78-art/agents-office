@@ -983,15 +983,9 @@
   .ovChip i, .ovSt i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex: none; } .ovChip:hover { background: var(--ox-need-glow); }
   .ovNone { font-size: 11px; color: var(--meta, var(--faint)); }
   .cwQ { margin: 10px 2px 0; font-size: 11.5px; color: var(--meta, var(--faint)); }
-  /* what needs you (above the week), the live projects (under it, side by side) */
+  /* the live projects (under the week, side by side) */
   .ovCard { padding: 18px 20px; margin-bottom: 18px; }
   .ovProj { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 12px; align-items: start; } .ovProj > .ovH { grid-column: 1 / -1; margin-bottom: 0; }
-  .ovSegs { display: flex; flex-wrap: wrap; gap: 6px; margin: -2px 0 10px; }
-  .ovSeg { font: inherit; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--ox-edge2); background: transparent; color: var(--grey); cursor: pointer; }
-  .ovSeg b { font-weight: 600; color: var(--ink); margin-left: 4px; } .ovSeg.hot b { color: var(--red); } .ovSeg.on { border-color: var(--ink); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-  .needs .nList { margin: 0; border: 0; border-radius: 14px; background: transparent; }
-  .needs .nRow { grid-template-columns: 96px minmax(0, 1fr) auto auto; padding: 10px 6px; border-top-color: var(--ox-edge); }
-  .ovAll { display: block; width: 100%; margin-top: 6px; }
   .ovP { padding: 14px 16px 12px; border: 1px solid var(--ox-edge); border-radius: 16px; background: var(--ox-inset); }
   .ovPh { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .ovPn { font: 300 22px/1.1 var(--serif); }
@@ -1019,16 +1013,6 @@
     .cwT > .dy:empty { display: none; } .cwT > .dy::before { content: attr(data-d); grid-row: 1 / span 9; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--meta, var(--faint)); padding-top: 5px; }
     .cwT > .dy > * { grid-column: 2; }
   }
-  .nList { margin-top: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-  .nRow { display: grid; grid-template-columns: 128px 1fr auto auto; gap: 12px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 12.5px; }
-  .nRow:first-child { border-top: 0; } a.nRow:hover { background: var(--soft); }
-  .nMain { display: grid; gap: 2px; min-width: 0; } .nMain b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nMain .z { font-size: 11px; }
-  .nLast { font-size: 11px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .nChip { font-size: 9.5px; letter-spacing: .1em; font-weight: 700; padding: 3px 8px; border-radius: 999px; justify-self: start; }
-  .nChip.off { background: var(--soft); color: var(--ink); } .nChip.cc { background: #D97757; color: #fff; } .nChip.perm { background: var(--red, #C8553D); color: #fff; }
-  .nAgo { font-size: 11px; color: var(--faint); white-space: nowrap; } .nGo { font-size: 11px; font-weight: 600; white-space: nowrap; }
-  .nBtns { display: flex; gap: 6px; } .nBtns button { font: inherit; font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
-  @media (max-width: 860px) { .nRow, .needs .nRow { grid-template-columns: 1fr auto; } .nRow .nChip { grid-column: 1 / -1; } .nRow .nGo, .nRow .nBtns { grid-column: 1 / -1; } }
   .hero { position: relative; overflow: hidden; background: var(--hero-bg); color: var(--hero-fg); border-radius: 30px; padding: 40px 44px 96px; margin-bottom: 22px; }
   .hero .ridge { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 150px; pointer-events: none; }
   .hero .ridge path { fill: var(--hero-ridge); }
@@ -1635,7 +1619,7 @@
 </div>
 <div class="wrap">
   <div class="main">
-  <!-- Overview, the CEO's week (16 Nov 2026): the red hero (kept at Wesley's ask), then what needs you, the week by client, the live projects. Office health folds away at the foot. -->
+  <!-- Overview, the CEO's week (16 Nov 2026): the red hero (kept at Wesley's ask), then the week by client, the live projects. Office health folds away at the foot. -->
   <div class="hero" id="hero" data-cat="overview">
     <div class="eyebrow" id="hEye"></div>
     <h2 id="hHead"></h2>
@@ -1654,7 +1638,6 @@
     <div class="per"><button type="button" id="peClip" title="Attach files: a drawing, PDF, photo or document. Each is read into the Brain and travels with your request. You can also drop or paste them here.">📎</button><input type="file" id="peFile" multiple hidden><button type="button" class="go" id="peGo">CHECK AND SEND</button><span class="st" id="peSt">Ctrl+Enter sends.</span></div>
     <div id="peOut"></div>
   </div>
-  <div class="ovCard needs" id="needs" data-cat="overview"></div>
   <a class="ovCard ovGauge" id="ovGauge" data-cat="overview" href="#office/marketing"></a>
   <div class="cw" id="week" data-cat="overview"></div>
   <div class="ovCard ovProj" id="ovProj" data-cat="overview"></div>
@@ -1860,41 +1843,6 @@ const sendWhenBack = async (go, say) => {
 };
 const apiSafe = (p, o, say) => sendWhenBack(() => api(p, o), say);
 
-// Needs you (V3.12, 2 Nov): everything waiting on Wesley in one place, so many streams can run at once. Office tasks waiting for his OK
-// (a click opens that review card in the office), and Claude Code sessions on this PC that finished or want a permission, from the
-// hooks in his user settings (scripts/attention-hook.mjs → /api/attention). Claude Chat has no signal this PC can read, so it is not here.
-function renderNeeds() {
-  const el = $('needs'); if (!el) return;
-  const office = S.tasks.filter(t => t.state === 'waiting').sort((a, b) => (a.waitingAt || 0) - (b.waitingAt || 0));
-  const sess = (S.attention || []).filter(x => !x.dismissed), code = sess.filter(x => x.state === 'waiting' || x.state === 'needs'), working = sess.filter(x => x.state === 'working');
-  const doing = S.tasks.filter(t => t.state === 'doing'), show = S.needShow || 'all', who = id => agentBy(id)?.name || id;
-  const folder = p => String(p || '').split(/[\\/]/).filter(Boolean).pop() || '';
-  const tile = (k, n, l, sub) => `<button type="button" class="ovSeg${show === k ? ' on' : ''}${n && k !== 'work' ? ' hot' : ''}" data-need="${k}" title="${sub}">${l}<b>${n}</b></button>`; // 16 Nov 2026: pills on the CEO Overview, once tiles
-  const rows = [];
-  if (show !== 'work') {
-    if (show !== 'code') for (const t of office) rows.push({ at: t.waitingAt || t.addedAt || 0, html: `<a class="nRow" href="#" data-review="${esc(t.id)}"><span class="nChip off">OFFICE</span><span class="nMain"><b>${esc(t.title)}</b><span class="z">${esc(who(t.agent))}${t.channel === 'email' ? ' · email ready for your OK' : ' · ready for your review'}</span></span><span class="nAgo">${ago(t.waitingAt || t.addedAt)}</span><span class="nGo">Review →</span></a>` });
-    if (show !== 'office') for (const x of code) rows.push({ at: x.at, html: `<div class="nRow"><span class="nChip ${x.state === 'needs' ? 'perm' : 'cc'}">${x.state === 'needs' ? 'NEEDS PERMISSION' : 'CLAUDE CODE'}</span><span class="nMain"><b>${esc(x.title || x.first.slice(0, 90) || 'Untitled session')}</b><span class="z">${esc(folder(x.cwd))}${x.entry === 'claude-desktop' ? ' · desktop app' : x.entry ? ' · ' + esc(x.entry) : ''}${x.state === 'needs' && x.message ? ' · ' + esc(x.message) : ''}</span>${x.last ? `<span class="nLast">${esc(x.last.replace(/\s+/g, ' ').slice(-220))}</span>` : ''}</span><span class="nAgo">${ago(x.at)}</span>
-      <span class="nBtns">${x.entry && x.entry !== 'claude-desktop' ? `<button type="button" data-ncopy="claude --resume ${esc(x.id)}" title="Copy the command that resumes this session in a terminal">Copy resume</button>` : ''}<button type="button" data-ndone="${esc(x.id)}" title="Take it off the list until the session says something new">Seen</button></span></div>` });
-  } else {
-    for (const x of working) rows.push({ at: x.at, html: `<div class="nRow"><span class="nChip cc">WORKING</span><span class="nMain"><b>${esc(x.title || x.first.slice(0, 90) || 'Untitled session')}</b><span class="z">${esc(folder(x.cwd))} · Claude Code, started ${ago(x.at)}</span></span><span class="nAgo">${ago(x.at)}</span></div>` });
-    for (const t of doing) rows.push({ at: t.startedAt || t.addedAt || 0, html: `<div class="nRow"><span class="nChip off">OFFICE</span><span class="nMain"><b>${esc(t.title)}</b><span class="z">${esc(who(t.agent))} · working</span></span><span class="nAgo">${ago(t.startedAt || t.addedAt)}</span></div>` });
-  }
-  rows.sort((a, b) => a.at - b.at);
-  const total = office.length + code.length;
-  const NEED_MAX = 6, all = S.needAll, list = all ? rows : rows.slice(0, NEED_MAX);
-  el.innerHTML = `<div class="ovH"><span class="ovK">Needs you</span><span class="ovZ">${total ? `${total} waiting · oldest first` : 'Nothing is waiting on you'}</span></div>
-    <div class="ovSegs">${tile('all', total, 'Everything', 'everything waiting on you')}${tile('office', office.length, 'Office', 'tasks to review')}${tile('code', code.length, 'Claude Code', 'sessions finished or asking')}${tile('work', working.length + doing.length, 'Working', 'running, nothing needed yet')}</div>
-    ${rows.length ? `<div class="nList">${list.map(r => r.html).join('')}</div>${rows.length > NEED_MAX ? `<button type="button" class="cmMore ovAll" data-needall>${all ? 'show fewer' : 'show all ' + rows.length}</button>` : ''}` : `<div class="ovZ">${show === 'work' ? 'Nothing running.' : 'All clear.'}</div>`}`;
-}
-if (!window.__needsBound) { window.__needsBound = true;
-  document.addEventListener('click', async e => {
-    const t = e.target.closest('[data-need]'), d = e.target.closest('[data-ndone]'), c = e.target.closest('[data-ncopy]');
-    if (t) { S.needShow = S.needShow === t.dataset.need && t.dataset.need !== 'all' ? 'all' : t.dataset.need; renderNeeds(); }
-    if (e.target.closest('[data-needall]')) { S.needAll = !S.needAll; renderNeeds(); }
-    if (d) { const x = (S.attention || []).find(y => y.id === d.dataset.ndone); if (x) x.dismissed = true; renderNeeds(); try { await api('/attention/' + d.dataset.ndone + '/dismiss', { method: 'POST' }); } catch {} }
-    if (c) { try { await navigator.clipboard.writeText(c.dataset.ncopy); c.textContent = 'Copied'; } catch { c.textContent = c.dataset.ncopy; } }
-  });
-}
 // This week by client (16 Nov 2026, the CEO's Overview): one row per client, seven days across from today, an Overdue column first.
 // Built in the page from what the office already reads: Google Calendar (an event joins a client when the client's name is in its title),
 // the project trackers (actions due, grouped per day), the project plans (milestones, tasks ending), the matrix (items due) and, on the
@@ -2040,8 +1988,7 @@ function renderProjects() {
 }
 async function poll() {
   try {
-    const [h, t, r, m, sa, at] = await Promise.all([api('/health'), api('/tasks'), api('/routines').catch(() => ({ routines: [] })), api('/matrix'), api('/skill-audit').catch(() => null), api('/attention').catch(() => null)]);
-    if (at) S.attention = at.sessions || [];
+    const [h, t, r, m, sa] = await Promise.all([api('/health'), api('/tasks'), api('/routines').catch(() => ({ routines: [] })), api('/matrix'), api('/skill-audit').catch(() => null)]);
     if (sa) S.skillAudit = sa;
     S.health = h; S.agents = h.agents || []; S.tasks = Array.isArray(t) ? t : []; S.routines = r.routines || []; S.matrix = m;
     $('live').classList.add('on'); $('liveTxt').textContent = $('livePill').title = `live · v${h.version} · ${MODEL[h.model] || h.model} by default`;
@@ -2066,7 +2013,7 @@ const readiness = a => [!!a.does, !!a.brief, roleSkills(a).length > 0];
 
 // 9 Nov 2026: once APPROVE or REJECT is sent the server marks the task queued; every REVIEW button for it greys out until the run starts, so a second click cannot queue a duplicate
 function markQueued() { const q = new Set(S.tasks.filter(t => t.state === 'waiting' && t.queuedAt).map(t => t.id)); document.querySelectorAll('[data-review]').forEach(el => { const on = q.has(el.dataset.review); el.classList.toggle('sent', on); if (el.tagName === 'BUTTON') el.disabled = on; if (on) { el.title = 'Sent: it is queued and starts by itself'; if (el.tagName === 'BUTTON' && /^review$/i.test(el.textContent.trim())) { el.dataset.was = el.textContent; el.textContent = 'SENT'; } } else if (el.dataset.was) { el.textContent = el.dataset.was; delete el.dataset.was; } }); }
-function render() { renderNeeds(); renderWeek(); renderNav(); renderKpis(); renderClients(); renderMatrix(); window.renderHierarchy?.(); renderSkills(); renderNews(); renderActivity(); renderBudget(); markQueued(); }
+function render() { renderWeek(); renderNav(); renderKpis(); renderClients(); renderMatrix(); window.renderHierarchy?.(); renderSkills(); renderNews(); renderActivity(); renderBudget(); markQueued(); }
 
 // categories: the left-hand list shows one category at a time; the choice is remembered and can be linked to (#budget)
 const CAT_IDS = ['overview', 'matrix', 'clients', 'hierarchy'];
