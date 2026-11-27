@@ -76,7 +76,7 @@ const ALIASES = {
   higgsfield: ['higgsfield', 'higgfield'], territool: ['territool'],
   chrome: ['claudeinchrome', 'chrome', 'claudechrome', 'browser'],
   telegram: ['telegram', 'plugintelegramtelegram', 'telegramsend'], // telegramsend: the desks' send-only connector (connectors/telegram-send)
-  whatsapp: ['whatsapp', 'openwa'], // OpenWA, the self-hosted WhatsApp gateway (read-only MCP)
+  whatsapp: ['whatsapp', 'openbotwhatsapp'], // openbotwhatsapp: one fixed summary request into OpenBot (connectors/openbot-whatsapp)
 };
 // which pods a known brand feeds (mirrors the demo's MCP_BY_DEPT)
 const DEPTS_BY_KEY = {
@@ -90,7 +90,7 @@ const DEPTS_BY_KEY = {
   googledocs: DEPT_KEYS, googlesheets: DEPT_KEYS, territool: ['sales'],
   chrome: DEPT_KEYS, // the owner's browser: every desk may need a web app
   telegram: ['emails'], // the Executive Assistant's channel — wired to the emails pod it leads
-  whatsapp: ['emails'], // read-only; the Emails desks review unread chats and draft replies
+  whatsapp: ['emails'], // a summary only; the Emails desks review it and draft replies
 };
 
 export const norm = s => String(s).toLowerCase().replace(/^claude\.ai\s+/, '').replace(/\s+mcp$/, '').replace(/[^a-z0-9]/g, '');

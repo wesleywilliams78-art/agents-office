@@ -21,7 +21,7 @@ const WORDS = [
   ['Higgsfield', /higgsfield/i, s => s.key === 'higgsfield'],
   ['OpusClip', /opusclip/i, s => /opusclip/i.test(s.name)],
   ['Chrome', /\bchrome\b/i, s => s.key === 'chrome'],
-  ['WhatsApp', /whatsapp|openwa/i, s => s.key === 'whatsapp' || s.id === 'openwa'],
+  ['WhatsApp', /whatsapp/i, s => s.key === 'whatsapp'],
 ];
 
 const hasTool = (agent, server) => (agent.tools || []).some(t => [server.key, server.name, server.id].some(x => x && norm(x) === norm(t)));
