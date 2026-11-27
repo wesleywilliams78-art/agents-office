@@ -5,9 +5,9 @@ import { spawn } from 'node:child_process';
 export const AGENT = 'Wilhemina (WhatsApp)'; // the agent's name in OpenBot (renamed from "WhatsApp Orchestrator"); it needs "Local scripts" on
 export const CLI = process.env.OPENBOT_CLI || path.join(process.env.LOCALAPPDATA || '', 'Programs', 'OpenBot', 'resources', 'cli', 'openbot-cli.mjs');
 
-export function openbot(request, id, wait) {
+export function openbot(request, id, wait, agent = AGENT) { // agent: connectors/openbot-telegram passes "Teddy (Telegram)"
   return new Promise(resolve => {
-    const p = spawn(process.execPath, [CLI, 'run', AGENT, '-', '--wait', '--timeout', wait, '--id', id, '--json'], { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
+    const p = spawn(process.execPath, [CLI, 'run', agent, '-', '--wait', '--timeout', wait, '--id', id, '--json'], { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
     let out = '', err = '';
     p.stdout.on('data', d => { out += d; }); p.stderr.on('data', d => { err += d; });
     p.on('error', e => resolve({ error: e.message }));

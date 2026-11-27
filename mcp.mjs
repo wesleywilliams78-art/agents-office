@@ -75,7 +75,7 @@ const ALIASES = {
   ltx: ['ltxlocal', 'ltx'], // the local video generator (connectors/ltx-local)
   higgsfield: ['higgsfield', 'higgfield'], territool: ['territool'],
   chrome: ['claudeinchrome', 'chrome', 'claudechrome', 'browser'],
-  telegram: ['telegram', 'plugintelegramtelegram', 'telegramsend', 'telegramchats'], // telegramsend: the desks' send-only connector (connectors/telegram-send) · telegramchats: Wesley's chats, read and draft only (connectors/telegram-chats, 27 Nov 2026)
+  telegram: ['telegram', 'plugintelegramtelegram', 'telegramsend', 'telegramchats', 'openbottelegram'], // telegramsend: the desks' send-only connector (connectors/telegram-send) · telegramchats: Wesley's chats, read and draft only (connectors/telegram-chats, 27 Nov 2026) · openbottelegram: one fixed Telegram Web summary request into OpenBot (connectors/openbot-telegram, 27 Nov 2026)
   whatsapp: ['whatsapp', 'openbotwhatsapp'], // openbotwhatsapp: one fixed summary request into OpenBot (connectors/openbot-whatsapp)
   outlook: ['outlook'], // connectors/outlook: classic Outlook, read and save drafts only (27 Nov 2026)
 };

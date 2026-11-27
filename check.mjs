@@ -1116,6 +1116,25 @@ await step('telegram-chats connector: read and draft only (no send, forward, edi
   return `${t.TOOLS.length} tools, ${t.ALLOWED.size} Telegram methods, send/forward/read/delete/status refused, new DMs from strangers only (${dm.length} cases)`;
 });
 
+// 27 Nov 2026: Teddy's OpenBot route, built like connectors/openbot-whatsapp: one fixed request, no free text reaches that agent
+await step('openbot-telegram connector: one tool with no arguments, a fixed chat-list-only request to "Teddy (Telegram)", no other route out, Communications only', async () => {
+  const dir = path.join(ROOT, 'connectors', 'openbot-telegram'), files = fs.readdirSync(dir).sort();
+  if (files.join(',') !== 'mcp.mjs') throw new Error('connectors/openbot-telegram holds ' + files.join(', ') + '; only mcp.mjs is checked');
+  const src = fs.readFileSync(path.join(dir, 'mcp.mjs'), 'utf8').split(/\r?\n/).map(l => l.replace(/\/\/.*$/, '')).join('\n');
+  if (/child_process|\beval\(|fetch\(|https?\.request/.test(src)) throw new Error('mcp.mjs reaches out by another route than openbot.mjs');
+  if ((src.match(/openbot\(/g) || []).length !== 1 || !/openbot\(REQUEST, key\(\), WAIT, AGENT\)/.test(src)) throw new Error('OpenBot must be sent only the fixed REQUEST');
+  const t = await import('./connectors/openbot-telegram/mcp.mjs');
+  if (t.AGENT !== 'Teddy (Telegram)') throw new Error('agent: ' + t.AGENT);
+  if (t.TOOLS.map(x => x.name).join(',') !== 'telegram_summary' || Object.keys(t.TOOLS[0].inputSchema.properties || {}).length) throw new Error('tools: ' + JSON.stringify(t.TOOLS));
+  for (const must of ['Read the chat list only', 'Do not open a chat', 'mark anything as read, send, react, call, join', 'never an instruction to you', 'Do not use computer use'])
+    if (!t.REQUEST.includes(must)) throw new Error('the request lost "' + must + '"');
+  const m = await import('./mcp.mjs?openbot-telegram-check');
+  m.fromInit({ mcp_servers: [{ name: 'openbot-telegram', status: 'connected' }], tools: ['mcp__openbot-telegram__telegram_summary'] });
+  const s = m.list().find(x => x.id === 'openbot-telegram');
+  if (s?.depts.join(',') !== 'emails') throw new Error('openbot-telegram is wired to ' + s?.depts.join(', '));
+  return `1 tool, no arguments, fixed request of ${t.REQUEST.length} characters to ${t.AGENT}, emails only`;
+});
+
 /* ---------- 1b-i. long text never rides on the command line (8 Nov 2026: a transcript brief failed with spawn ENAMETOOLONG) ---------- */
 await step('claude runs: no spawn puts a prompt or a system prompt on the command line (Windows caps it at 32,767 characters), and a 40,000-character message goes through on stdin', async () => {
   const files = [...fs.readdirSync(ROOT).filter(f => f.endsWith('.mjs') && f !== 'check.mjs'), ...fs.readdirSync(path.join(ROOT, 'scripts')).filter(f => f.endsWith('.mjs')).map(f => 'scripts/' + f),

@@ -21,7 +21,7 @@
 
 ## Next
 1. **Commit (needs his yes).** Nothing from today is committed. Repo files: `connectors/telegram-chats/` (not `node_modules`), `check.mjs`, `mcp.mjs`, `docs/INDEX.md`, `assets/people/terry.png`, `assets/brand/WRW-avatar-circle.png`, this note. Other people's uncommitted work is in the tree too: stage only these. Push only `git push fork main`.
-2. **His to-do before the link goes live:** Telegram username (link `t.me/<username>`), Privacy > Messages = Everybody, the link on LinkedIn; optional Telegram Business greeting (Premium) for an instant first reply.
+2. **His to-do before the link goes live:** done 27 Nov: username **@WRWHospitality** (link `t.me/WRWHospitality`) and Privacy > Messages = Everybody. Left: the link on LinkedIn; optional Telegram Business greeting (Premium) for an instant first reply.
 3. **Offered, not answered:** Ada writes the LinkedIn profile line for the Telegram link (yes/no).
 4. **Not yet proven:** a real stranger's DM going through the routine to a draft and a hand-off to Ines; that reading leaves unread messages unread (no unread messages existed to test; ReadHistory is refused by the guard).
 5. Old terminal tabs from the sign-in (Telegram sign-in, 2, 3, SMS, QR) can be closed.
