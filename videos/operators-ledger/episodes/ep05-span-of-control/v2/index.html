@@ -162,7 +162,7 @@ function fallCube(t,ta,x0,z0,xf,zf,look,h,seed,fog,rowFade){if(t<ta-0.05)return;
  else{x=xf;z=zf;y=0;const r0=spin*ul,tg=Math.round(r0/(Math.PI/2))*(Math.PI/2);rz=M.spring(t,ta+ul,r0,tg,{stiffness:260,damping:16});}
  const red=sm(t,ta+0.05,0.25);blk(x,Math.max(0,y),z,mixL(look,LK.red,red),{h,rz,fog:clamp(fog+(rowFade||0)+(1-sm(t,ta-0.05,0.1)),0,1)});}
 // where the fallen land: rows of four in front of Friday's end, one row a site
-const pile=(row,j)=>[290+52*j+(hh(row*7+j)-0.5)*6,ZR(4)-70-54*row+(hh(row*3+j*5)-0.5)*8]; // v2: at least 2 between neighbours (the v1 scatter let cubes sit inside each other)
+const pile=(row,j)=>[290+52*j+(hh(row*7+j)-0.5)*6,ZR(4)-10-54*row+(hh(row*3+j*5)-0.5)*8]; // v2: at least 2 between neighbours (the v1 scatter let cubes sit inside each other); rows start beside Friday's end, not in front of it, so the pile stays above the caption
 function spillPiece(t,ta,row,jFrom,fog,fade,lab){for(let j=jFrom;j<4;j++){const[xf,zf]=pile(row,j);fallCube(t,ta,XC(8)+60+j*PT,ZR(4),xf,zf,j<3?LK.site:LK.road,j===3?16:CS,row*4+j+ta*3,fog,fade);}}
 // a site piece resting on the stand: three hours on site, one on the road; its number on its first cube
 function piece(t,q,s0,ta,o){o=o||{};const ink=!!o.ink,L=ink?LV:LK;const n=o.n||4;
@@ -178,10 +178,10 @@ const WIDE={tx:110,ty:100,tz:-80,dist:1250,pitch:0.5,yaw:-0.32,cy:760,rate:0.002
 const END4={tx:280,ty:70,tz:-260,dist:1150,pitch:0.44,yaw:-0.5,cy:820,rate:0.004,push:8};
 const LOW={tx:400,ty:30,tz:-400,dist:760,pitch:0.2,yaw:-0.78,cy:880,f:1100,push:8};
 const CAFES={tx:540,ty:60,tz:-40,dist:900,pitch:0.42,yaw:-0.62,cy:780,rate:0.005,push:10};
-const NUM={tx:40,ty:250,tz:-230,dist:1350,pitch:0.32,yaw:NYAW,cy:740,push:10};
-const ADM={tx:-70,ty:200,tz:-40,dist:960,pitch:0.58,yaw:-0.24,cy:720,rate:0.012,push:14};
+const NUM={tx:40,ty:250,tz:-230,dist:1350,pitch:0.32,yaw:NYAW,cy:715,push:10}; // v2: a little higher (v1 740), clear of the headline above
+const ADM={tx:-70,ty:200,tz:-40,dist:1100,pitch:0.58,yaw:-0.24,cy:590,rate:0.012,push:10}; // v2: clear of the caption band
 const TOP={tx:40,ty:150,tz:-150,dist:1150,pitch:1.1,yaw:-0.14,cy:760,push:6};
-const TOPC={tx:-30,ty:200,tz:-70,dist:900,pitch:1.05,yaw:-0.2,cy:720,rate:0.006,push:10};
+const TOPC={tx:-30,ty:200,tz:-70,dist:1000,pitch:1.05,yaw:-0.2,cy:630,rate:0.006,push:5}; // v2: clear of the caption band
 const FRI={tx:40,ty:80,tz:-280,dist:1150,pitch:0.6,yaw:-0.36,cy:830,rate:0.012,push:14};
 const POSES=[
  Object.assign({t:0.6},WIDE),
@@ -207,7 +207,7 @@ const POSES=[
 function mainWorld(t){
  pose(t,POSES);
  // clue 1: the dolly rides the wave of cubes as they land, Monday to Friday
- { const a=C.hours4-0.2,b=DN4(44)+0.4,w=sm(t,a-0.3,0.4)*(1-sm(t,b,0.6));if(w>0){const k=M.p(t,a,b-a,'sine.inOut'),r=4*k;const tx=-70+140*k,ty=RY(0)-38*r+20,tz=ZR(0)-72*r; /* one smooth glide down the week, Mon to Fri */cam.tx+=(tx-cam.tx)*w;cam.ty+=(ty-cam.ty)*w;cam.tz+=(tz-cam.tz)*w;cam.dist+=(820-cam.dist)*w;cam.pitch+=(0.48-cam.pitch)*w;} }
+ { const a=C.hours4-0.2,b=DN4(44)+0.4,w=sm(t,a-0.3,0.4)*(1-sm(t,b,0.6));if(w>0){const k=M.p(t,a,b-a,'sine.inOut'),r=4*k;const tx=-70+140*k,ty=RY(0)-38*r+20,tz=ZR(0)-72*r; /* one smooth glide down the week, Mon to Fri */cam.tx+=(tx-cam.tx)*w;cam.ty+=(ty-cam.ty)*w;cam.tz+=(tz-cam.tz)*w;cam.dist+=(900-cam.dist)*w;cam.pitch+=(0.48-cam.pitch)*w;cam.cy+=(470+130*k-cam.cy)*w; /* v2: higher and a little wider, so the week stays above the caption; Friday, nearest, starts lowest */} }
  { const k=M.p(t,WIPE1[0]-0.3,WIPE1[1]-WIPE1[0]+0.3,'power2.in');cam.dist*=1-0.30*k;cam.pitch+=0.06*k; }
  // the sites: they rise as their pieces land; the unvisited one slips; trouble flashes; the unvisited turn red
  const cfog=sm(t,C.called3,0.5)*0.35*(1-sm(t,SC.s5-0.4,0.6))+sm(t,SC.s4-0.4,0.6)*0.45*(1-sm(t,SC.s6-0.3,0.5));

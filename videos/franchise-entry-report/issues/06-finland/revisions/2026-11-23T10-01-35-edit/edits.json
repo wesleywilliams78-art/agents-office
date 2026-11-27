@@ -1,0 +1,108 @@
+{
+ "issue": "06-finland",
+ "base": "videos/franchise-entry-report/issues/06-finland/issue.json",
+ "at": "2026-11-23T10:01:35.770Z",
+ "edits": [
+  {
+   "path": "cover.stats.0.label",
+   "value": "franchisees run 67 of McDonald's 89 Finnish restaurants (1 Sep 2026, S13)"
+  },
+  {
+   "path": "market.eats.1.big",
+   "value": "75%"
+  },
+  {
+   "path": "market.eats.1.body",
+   "value": "67 of McDonald's 89 restaurants (1 Sep 2026) are run by 12 local franchisees. S-Group runs 106 Hesburgers under a franchise held since 1999, renewed for 10 years on 16 Jun 2026. Restel runs Burger King and Taco Bell. The operator is the market."
+  },
+  {
+   "path": "market.eats.1.src",
+   "value": "S13, S41, S19"
+  },
+  {
+   "path": "rising.rows.3.evidence",
+   "value": "Hesburger runs Doner HeseKebab & Gyros: 5 in Finland and 6 in the Baltics on 7 Oct 2026 (the 13 May release calls a Turku opening the tenth, which fits a count across both regions). Better Kebab lists 5 Helsinki outlets on Wolt. Against that, S-Group's Babista closed Oulu (25 Feb 2025), and Eepee reports closing a Babista restaurant by Jun 2026."
+  },
+  {
+   "path": "rising.rows.3.src",
+   "value": "S5, S18, S38, S39, S52"
+  },
+  {
+   "path": "rising.rows.8.dir",
+   "value": "Not found"
+  },
+  {
+   "path": "rising.rows.8.evidence",
+   "value": "Not found as a chain market. Searched: Wolt Helsinki, trade press, Barometri, company releases. Nearest proxy: McDonald's launched fully vegan Veggie Nuggets in Finland in 2025 (S13). The category lives inside big menus, not as its own brand."
+  },
+  {
+   "path": "rising.rows.8.src",
+   "value": "S13"
+  },
+  {
+   "path": "rising.rows.9.evidence",
+   "value": "Kotipizza is at over 90 fuel stations and planned over ten more beside Huili stops from Mar 2026. Restel opened Huili break-stops at about one a week on Neste stations from Nov 2025 to Feb 2026. Friends & Brgrs now has four drive-through sites, the newest on Neste land in Lahti."
+  },
+  {
+   "path": "rising.chart.items.3.sub",
+   "value": "about 80 to 90 restaurants, 2025 to Mar 2026 (Estimate)"
+  },
+  {
+   "path": "rising.chart.items.3.delta",
+   "value": "+13%"
+  },
+  {
+   "path": "rising.chart.items.4.sub",
+   "value": "about €50.0m to €50.3m sales, 2024 to 2025"
+  },
+  {
+   "path": "rising.chart.note",
+   "value": "Start to end counts from dated company statements. KFC's start is Estimate (8 less 3 opened). McDonald's start is Estimate (90 less 10 opened in 2025, closures not known). Espresso House's 2024 sales are derived from its reported +0.7%. Fazer is sales, not units."
+  },
+  {
+   "path": "white.gaps.3.evidence",
+   "value": "Hesburger runs 5 Doner HeseKebab sites in Finland by its 7 Oct release and opened a FoodStation in Tallinn on 5 Nov 2026 (S5, S21). Babista closed in Oulu in Feb 2025, and Eepee reports closing another by Jun 2026 (S39, S52). Better Kebab lists 5 Helsinki outlets on Wolt (S38)."
+  },
+  {
+   "path": "route.fits.2.body",
+   "value": "Use a joint venture with a food group. Two Babista restaurants closed in about 18 months, while funded groups kept testing."
+  },
+  {
+   "path": "route.routes.2.seen",
+   "value": "McDonald's has 12 franchisees on 67 sites. Kotipizza is all franchised. Typical fees: joining a few thousand euro, service 5 to 10% of turnover, marketing 1 to 5% (S13, S22, S33)."
+  },
+  {
+   "path": "regulation.rows.6.text",
+   "value": "A private limited company (Oy) needs no minimum share capital. The Trade Register founding notice costs €400, or €300 through the guided package in the YTJ service (VAT 0%). The guided package needs a Finnish personal ID for every person involved."
+  },
+  {
+   "path": "regulation.rows.6.src",
+   "value": "S58, S59"
+  },
+  {
+   "path": "days.moves.0",
+   "value": "Days 1 to 7: write the partner list. Start with Restel, S-Group, Apollo, Nordic Bites Group, NoHo Partners and the Kotipizza and McDonald's franchisees (S19, S41, S4, S2, S16, S13)."
+  },
+  {
+   "path": "days.moves.3",
+   "value": "Days 14 to 30: build the unit model on the all-in wage of £12.27 an hour, then test it at about £16.24 with supplements (S10, S7, S13)."
+  },
+  {
+   "path": "days.method",
+   "find": "Hesburger Doner HeseKebab (5 against 10) and McDonald's (89 against 90)",
+   "replace": "McDonald's (89 against 90) and the Oy founding fee (€400 at PRH against about €240 on a law-advice site, S57). Hesburger's May 'tenth' Doner HeseKebab counts Finland and the Baltics together, so it does not conflict with 5 in Finland"
+  },
+  {
+   "path": "days.sources.51",
+   "value": "S52 Etela-Pohjanmaan Osuuskauppa (Eepee), half-year release, 17 Aug 2026"
+  },
+  {
+   "path": "days.sources",
+   "append": "S58 PRH, Kaupparekisteriin tehtavien perustamisilmoitusten hinnat, updated 1 Jan 2026"
+  },
+  {
+   "path": "days.sources",
+   "append": "S59 PRH, Osakeyhtion ohjattu perustamispaketti YTJ-palvelussa, updated 13 Aug 2026"
+  }
+ ]
+}

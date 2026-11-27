@@ -34,6 +34,7 @@ A LinkedIn explainer series (10 episodes planned) under **WRW Hospitality**, Wes
 | 02 | `episodes/ep02-five-forces/` | **Modern version approved 26 Oct 2026, replacing the original:** `renders/operators-ledger-ep02-five-forces-modern.mp4` (+ `.srt`, thumbnail), made in the Motion Studio; source and notes in `modern/`. For Monday 2 Nov. The original (24 Oct 2026) stays beside it in `renders/`, cued from word timings by `.vo/build.py`. |
 | 03 | `episodes/ep03-littles-law/` | **Modern version approved 26 Oct 2026, replacing the original:** `renders/operators-ledger-ep03-littles-law-modern.mp4` (+ `.srt`, thumbnail), made in the Motion Studio; source and notes in `modern/`. For Monday 9 Nov. The original (24 Oct 2026) stays beside it in `renders/`. |
 | 04 | `episodes/ep04-stp/` | Rendered 24 Oct 2026, for Monday 16 Nov. Closes SITE 10's arc: positioning takes it past break-even. |
+| 05 | `episodes/ep05-span-of-control/` | **v3 approved 21 Nov 2026:** `renders/operators-ledger-ep05-span-of-control-v3.mp4` (+ `.srt`, thumbnail), 109 s, made in the Motion Studio and told as a story (Sam, an operations manager, heard and never drawn); source and notes in `v3/`, the approved script in `script-v3-story.md`. For Monday 23 Nov. v1 and v2 stay beside it in `renders/`. |
 
 ### Starting the next episode
 1. Copy the Episode 01 brief's shape: script table, numbers check, acceptance checks.

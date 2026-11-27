@@ -1,0 +1,65 @@
+[
+ {
+  "key": "s7-0",
+  "text": "So the limit was never a number of sites.",
+  "words": 9,
+  "takes": [
+   "214",
+   "211",
+   "179",
+   "210",
+   "200",
+   "225",
+   "181",
+   "188",
+   "229",
+   "169",
+   "181",
+   "190",
+   "163",
+   "196",
+   "151"
+  ],
+  "kept": 14,
+  "wpm": 151,
+  "inBand": true
+ },
+ {
+  "key": "s7-1",
+  "text": "It's the hours left, after the bad week.",
+  "words": 8,
+  "takes": [
+   "200",
+   "182",
+   "164",
+   "197",
+   "161",
+   "156",
+   "193",
+   "170",
+   "172",
+   "183",
+   "190",
+   "191",
+   "198",
+   "183",
+   "213",
+   "186"
+  ],
+  "kept": 5,
+  "wpm": 156,
+  "inBand": false
+ },
+ {
+  "key": "s7-2",
+  "text": "For Sam, that's six sites, with room for the day that goes wrong.",
+  "words": 13,
+  "takes": [
+   "181",
+   "152"
+  ],
+  "kept": 1,
+  "wpm": 152,
+  "inBand": true
+ }
+]

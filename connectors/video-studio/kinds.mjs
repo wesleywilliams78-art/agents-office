@@ -25,15 +25,17 @@ export function ridges(id, g, F, start, dur) {
   return { html, js };
 }
 
+const noSplit = t => esc(t).replace(/[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+/gu, '<span style="white-space:nowrap">$&</span>'); // readable option: a hyphenated word is never split across two lines
+
 /** A stat card: one number counts up while it grows into place, a rule fills under it, the label arrives first. */
-export function stat(id, c, g, F, t0, dur, accent, scale = 1, capSpace = 0) {
-  const v = +c.value, dp = Number.isInteger(v) ? 0 : (c.decimals ?? 1), size = Math.round(F.w * 0.3 * scale);
+export function stat(id, c, g, F, t0, dur, accent, scale = 1, capSpace = 0, ro = null) {
+  const v = +c.value, dp = Number.isInteger(v) ? 0 : (c.decimals ?? 1), size = Math.round(F.w * (ro ? 0.4 : 0.3) * scale), top = ro ? ro.top : F.top; // ro: the readable option (small text 4.5:1, lower block, bigger figure)
   const html = `
-        <div class="stat" style="left:${F.side}px;top:${F.top}px;width:${F.w - 2 * F.side}px;height:${F.h - F.top - F.bottom - capSpace}px">
-          <div class="statlabel" style="color:${accent}">${esc(plain(c.text))}</div>
+        <div class="stat" style="left:${F.side}px;top:${top}px;width:${F.w - 2 * F.side}px;height:${F.h - top - F.bottom - capSpace}px">
+          <div class="statlabel" style="color:${ro ? ro.small : accent}">${ro ? noSplit(plain(c.text)) : esc(plain(c.text))}</div>
           <div class="statnum" style="font-size:${size}px${g.figure ? `;color:${g.figure}` : ''}"><span class="num">${money(0, c.prefix, c.suffix, dp)}</span></div>
           <div class="statrule"><i style="background:${accent}"></i></div>
-          ${c.sub ? `<div class="sub">${esc(c.sub)}</div>` : ''}
+          ${c.sub ? `<div class="sub"${ro ? ` style="color:${ro.subInk};opacity:1;font-size:${Math.round(F.w * 0.032)}px"` : ''}>${esc(c.sub)}</div>` : ''}
         </div>`;
   const cd = Math.min(1.6, Math.max(0.9, dur * 0.45));
   const js = `

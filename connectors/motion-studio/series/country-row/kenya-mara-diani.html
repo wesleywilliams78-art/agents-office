@@ -1,0 +1,132 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Kenya compare reel: Maasai Mara or Diani</title>
+<style>
+@font-face { font-family: 'Archivo'; font-weight: 500; src: url(kit/fonts/archivo-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Pen'; src: url('file:///C:/Windows/Fonts/PRISTINA.TTF') format('truetype'); }
+html, body { margin: 0; background: #201E1D; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #201E1D; }
+canvas { display: block; }
+</style>
+<script src="kit/motion-kit.js"></script>
+<script src="kit/sound-kit.js"></script>
+</head>
+<body>
+<div id="stage"><canvas id="c" width="1080" height="1920"></canvas></div>
+<script>
+// Kenya video 2 (27 Nov 2026), from city-template.html: "Maasai Mara or Diani?" over two shots of the Mara (0-4, 4-8 s) and one of
+// Diani (8-15 s), then a 2 s end card on the report's Kenya colour. Rendered by kenya-mara-diani-run.mjs.
+const REEL = __REEL__;   // { root, shots: [{ dir, n }] x3, ground, groundType }
+const W = 1080, H = 1920, B = n => n * .5, END = 34, FPS = 30, CY = 960;
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const [WH, K] = ['#F3F2F2', '#201E1D'].map(rgb);
+const [GROUND, GTYPE] = [REEL.ground, REEL.groundType].map(rgb);
+const css = (c, a = 1) => `rgba(${c.map(v => Math.round(v)).join(',')},${a})`;
+const SP = { m: { stiffness: 160, damping: 26 }, s: { stiffness: 210, damping: 27 } };
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'), LOGO = new Image();
+
+const cache = new Map();
+async function frame(s, i) {
+  i = Math.max(1, Math.min(s.n, i)); const key = s.dir + i; if (cache.has(key)) return cache.get(key);
+  const img = new Image(); img.src = `${REEL.root}/${s.dir}/f_${String(i).padStart(4, '0')}.jpg`; await img.decode();
+  cache.set(key, img); if (cache.size > 10) cache.delete(cache.keys().next().value); return img;
+}
+const START = [B(1), B(8), B(16)], CARD = B(30);               // shot 1 plays from half a second (frame 0 held: it is the cover)
+const idx = (k, t) => Math.floor(Math.max(0, t - START[k]) * FPS + 1e-6) + 1;
+
+const A = 'Maasai Mara', Bn = 'Diani';
+let SIZE = 170, CAP;
+function layout() {
+  const text = `${A} or ${Bn}?`;
+  ctx.letterSpacing = '0px'; ctx.font = '100px Pen';
+  SIZE = Math.min(170, 940 / (ctx.measureText(text).width / 100));
+  ctx.font = `${SIZE}px Pen`;
+  const total = ctx.measureText(text).width, x0 = W / 2 - total / 2;
+  const wa = ctx.measureText(A).width, pre = ctx.measureText(`${A} or `).width, wb = ctx.measureText(Bn).width;
+  const sl = SIZE * .06;
+  CAP = { text, x0, a: [x0 + sl, x0 + wa + sl * .3], b: [x0 + pre + sl, x0 + pre + wb + sl * .3] };
+}
+function caption() {
+  ctx.font = `${SIZE}px Pen`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.save(); ctx.shadowColor = css(K, .55); ctx.shadowBlur = 26; ctx.shadowOffsetY = 4;
+  ctx.fillStyle = css(WH); ctx.fillText(CAP.text, CAP.x0, CY + SIZE * .28); ctx.restore();
+}
+function nib(x0, x1, y, col = WH) {
+  if (x1 - x0 < 2) return;
+  const N = 48, top = [], bot = [];
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, x = x0 + (x1 - x0) * u, yy = y + Math.sin(u * Math.PI) * 7 - u * 6;
+    const w = 1.2 + 6.5 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.15)), .7);
+    top.push([x, yy - w / 2]); bot.push([x, yy + w / 2]);
+  }
+  ctx.beginPath(); top.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); bot.reverse().forEach(([x, y]) => ctx.lineTo(x, y)); ctx.closePath();
+  ctx.save(); ctx.shadowColor = css(K, .5); ctx.shadowBlur = 18; ctx.fillStyle = css(col); ctx.fill(); ctx.restore();
+}
+function underline(t) {
+  const head = M.spring(t, B(16), 0, 1, SP.s), tail = M.spring(t, B(16) + .14, 0, 1, SP.s);
+  const x1 = CAP.a[1] + (CAP.b[1] - CAP.a[1]) * head, x0 = CAP.a[0] + (CAP.b[0] - CAP.a[0]) * tail;
+  nib(x0, x1, CY + SIZE * .28 + 34);
+}
+
+const LW = 230, LH = LW * 218 / 804, FOOT_Y = 1450;
+function lockup(pool) {
+  // a soft ink pool behind the mark, so it reads over the white jet ski that crosses it in the beach shot
+  ctx.save(); ctx.translate(W / 2, FOOT_Y + 55); ctx.scale(1.7, 1);
+  const p = ctx.createRadialGradient(0, 0, 0, 0, 0, 170); p.addColorStop(0, css(K, .5 * pool)); p.addColorStop(.55, css(K, .3 * pool)); p.addColorStop(1, css(K, 0));
+  ctx.fillStyle = p; ctx.fillRect(-170, -170, 340, 340); ctx.restore();
+  ctx.drawImage(LOGO, 64, 64, 804, 218, W / 2 - LW / 2, FOOT_Y, LW, LH);
+  ctx.font = '500 26px Archivo'; ctx.letterSpacing = '9px'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = css(WH);
+  ctx.fillText('HOSPITALITY', W / 2 + 4.5, FOOT_Y + LH + 48);
+}
+
+// the end card: the Kenya green opens out of the same band, the line settles on a spring, the pen signs under KENYA
+function card(t) {
+  ctx.fillStyle = css(GROUND); ctx.fillRect(0, 0, W, H);
+  const rise = (at, d) => (1 - M.spring(t, at, 0, 1, SP.m)) * d, grow = 1 + .035 * Math.max(0, t - CARD) / 2;
+  ctx.save(); ctx.translate(W / 2, CY); ctx.scale(grow, grow);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = css(GTYPE);
+  ctx.font = '500 84px Archivo'; ctx.letterSpacing = '2px'; ctx.fillText('DM us', 0, -120 + rise(CARD + .05, 90));
+  ctx.font = '500 188px Archivo'; ctx.letterSpacing = '4px'; ctx.fillText('\u201CKENYA\u201D', 0, 90 + rise(CARD + .15, 130));
+  const w = ctx.measureText('\u201CKENYA\u201D').width;
+  ctx.letterSpacing = '0px';
+  nib(-w / 2 + 20, -w / 2 + 20 + (w - 40) * M.spring(t, CARD + .5, 0, 1, SP.m), 155, GTYPE);
+  ctx.restore();
+}
+
+M.scene({
+  width: W, height: H, fps: FPS, duration: END * .5, bpm: 120, cuts: [8, 16, 30],
+  async setup() {
+    LOGO.src = 'kit/logos/wrw-mark-white.png'; await LOGO.decode();
+    await Promise.all([document.fonts.load('500 40px Archivo'), document.fonts.load(`${SIZE}px Pen`)]);
+    layout();
+    await frame(REEL.shots[0], 1);
+  },
+  async render(t) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
+    let k = 0; while (k < 2 && t >= START[k + 1]) k++;
+    const open = k ? M.spring(t, START[k], 0, 1, SP.m) : 1;
+    if (open < 1) ctx.drawImage(await frame(REEL.shots[k - 1], idx(k - 1, t)), 0, 0, W, H);
+    const band = (o, paint) => {
+      const top = CY - CY * o, bot = CY + (H - CY) * o;
+      ctx.save(); ctx.beginPath(); ctx.rect(0, top, W, bot - top); ctx.clip(); paint(); ctx.restore();
+      if (o > .001 && o < .985) { ctx.fillStyle = css(WH); ctx.fillRect(0, top - 2, W, 4); ctx.fillRect(0, bot - 2, W, 4); }
+    };
+    const img = await frame(REEL.shots[k], idx(k, t));
+    band(open, () => ctx.drawImage(img, 0, 0, W, H));
+    let g = ctx.createLinearGradient(0, CY - 260, 0, CY + 260);
+    g.addColorStop(0, css(K, 0)); g.addColorStop(.5, css(K, .34)); g.addColorStop(1, css(K, 0)); ctx.fillStyle = g; ctx.fillRect(0, CY - 260, W, 520);
+    g = ctx.createLinearGradient(0, 1240, 0, H); g.addColorStop(0, css(K, 0)); g.addColorStop(1, css(K, .45)); ctx.fillStyle = g; ctx.fillRect(0, 1240, W, H - 1240);
+    caption(); underline(t);
+    const over = t >= CARD ? M.spring(t, CARD, 0, 1, SP.s) : 0;
+    if (t >= CARD) band(over, () => card(t));
+    // the pool is only up while the ski is behind the mark (about 10 to 12.5 s)
+    const step = (a, b) => { const u = Math.max(0, Math.min(1, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
+    lockup(step(9.4, 10.4) * (1 - step(12.2, 13.2)));
+  },
+  // the engine insists on a score; the run script drops it (this reel ships silent, music is added in Instagram)
+  score(S) {
+    for (let n = 1; n < END; n++) S.kick(S.beat(n), { gain: .6 });
+  },
+});
+</script>
+</body></html>

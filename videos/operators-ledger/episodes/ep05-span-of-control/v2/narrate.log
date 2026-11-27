@@ -12,3 +12,64 @@
 · timing the words of line 2
 · timing the words of line 3
 · timing the words of line 4
+· timing the words of line 5
+· timing the words of line 6
+· timing the words of line 7
+· timing the words of line 8
+· timing the words of line 9
+{
+ "id": "ep05v2",
+ "source": "clone",
+ "standIn": false,
+ "voice": "Wesley (VoiceStudio voxcpm2, profile ca7acc09)",
+ "lines": [
+  {
+   "id": "s1",
+   "duration": 8.29,
+   "wpm": 130
+  },
+  {
+   "id": "s2",
+   "duration": 6.82,
+   "wpm": 150
+  },
+  {
+   "id": "s3",
+   "duration": 10.64,
+   "wpm": 124
+  },
+  {
+   "id": "s4",
+   "duration": 8.63,
+   "wpm": 118
+  },
+  {
+   "id": "s5",
+   "duration": 12.71,
+   "wpm": 123
+  },
+  {
+   "id": "s6",
+   "duration": 11.79,
+   "wpm": 127
+  },
+  {
+   "id": "s7",
+   "duration": 15.43,
+   "wpm": 128
+  },
+  {
+   "id": "s8",
+   "duration": 9.88,
+   "wpm": 152
+  },
+  {
+   "id": "s9",
+   "duration": 2.21,
+   "wpm": 136
+  }
+ ],
+ "warnings": [
+  "line s2: Whisper did not hear \"and\": retake that line"
+ ]
+}

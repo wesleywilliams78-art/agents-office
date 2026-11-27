@@ -314,7 +314,7 @@ function sceneCustomer(t) {
   if (CAP2) hand(CAP2, p.x + 30 * U, p.y + p.h - 34 * U, 76 * U, BONE, t, 17.2, 24.7);
   const x = L.tx; let y = L.ty;
   kicker('02   THE NEW CUSTOMER', x, y, BONE, t, 16.15, 24.6);
-  const bigPx = Math.min(L.big * 1.15, (L.tw - 56 * U) / 3.6), base = y + L.big * 1.25; font('ArchM', bigPx); const colW = X.measureText('+14%').width + 56 * U;
+  const bigPx = Math.min(L.big * 1.15, (L.tw - 56 * U) / 4.2), base = y + L.big * 1.25; font('ArchM', bigPx); const colW = X.measureText('+14%').width + 56 * U;
   counter(14, 0, '%', x, base, { px: bigPx, fam: 'ArchM', c: BONE }, t, 16.5, 24.55, '+');
   line('−3%', x + colW, base, { px: bigPx * .62, fam: 'ArchM', c: BONE, a: .8 }, t, 17.0, 24.55);
   const sq11 = MODE === 'sq' && H / W < 1.1, cpx = 14 * U * (MODE === 'port' ? 1.4 : MODE === 'land' ? 1.15 : sq11 ? 1 : 1.08), cyy = base + 20 * U + cpx;

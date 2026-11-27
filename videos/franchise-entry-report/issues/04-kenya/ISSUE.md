@@ -38,3 +38,17 @@ The office's 2 Nov review produced a patch it couldn't apply: desks have no file
   - Zishan's surname, role, approved quote and disclosure;
   - ~~the 20 Nov clash with Denmark~~ **done 3 Nov:** Wesley set Fri 13 Nov. The live PDF is re-dated 13 NOV 2026 (the 20 NOV version is in `revisions/2026-11-03T12-45-10-replaced/`);
   - Wesley to confirm coffee in the headline.
+
+## Instagram city-by-city, pair 1 (21 Nov 2026)
+- **Built and approved:** "Nairobi or Mombasa?", 17 s, in `output/library/video/kenya-nairobi-mombasa/` (Reel, `(no audio)` copy, `LICENCE.md`). Figures: Nairobi 30.5%, Mombasa 11.1% (IEA, 2015), from `issue.json`.
+- **Set aside:** "Nairobi or the Maasai Mara?" (`output/library/video/kenya-city-compare/`): a reserve, not a launch city.
+- **Pair 2 (Kisumu or Nakuru):** not buildable. No real city footage for Kisumu, Nakuru or Eldoret on Pexels, Pixabay or Wikimedia Commons. Needs footage Wesley shoots, or skip.
+- **Footage clean-up:** not done. Ask Wesley once the Reel is live, then clear `footage/` in both folders.
+
+## Instagram video 2: "Maasai Mara or Diani?" (27 Nov 2026)
+- **Built, approved by Wesley and caption sent on Telegram (27 Nov); not posted.** `output/library/video/kenya-mara-diani/` (Reel, no-audio copy, `LICENCE.md`, `README.md` with caption and poll).
+
+## En Route recap (21 Nov 2026)
+- **Approved by Wesley 21 Nov.** Four 1440p finals and effects-only copies in `en-route/out1440/` (D: junction); licence record `output/library/video/kenya-en-route/LICENCE.md`. 60 s, -13.7 LUFS, -1.4 dBFS.
+- **Kept on purpose:** fuel clip shows a fuel brand's uniform colours (price board cropped); Nairobi time-lapse captioned on Wesley's say-so; pizza cropped from the chicken clip.
+- **Not done:** not posted or scheduled; Drive not updated; footage clean-up waits for Wesley's word once live.

@@ -1,0 +1,113 @@
+{
+ "issue": "06-finland",
+ "why": "Re-date Issue 06 to Fri 27 Nov 2026, print Wesley's approved page 4 words without draft labels, and correct date-dependent lines (tax cut passed 6 Nov, Taco Bell 21 expected, dated price and demand lines).",
+ "base": "videos/franchise-entry-report/issues/06-finland/issue.json",
+ "at": "2026-11-26T08:18:02.438Z",
+ "edits": [
+  {
+   "path": "dateLong",
+   "value": "27 NOV 2026"
+  },
+  {
+   "path": "accessed",
+   "value": "26 Nov 2026"
+  },
+  {
+   "path": "white.position.quote",
+   "value": "If I had a brand, I would not start with a category. I would find the operator who already holds the fuel-station and mall sites, and sign with them first."
+  },
+  {
+   "path": "white.position.paras.0",
+   "value": "In Finland, KFC has nine restaurants after five years, while McDonald's franchisees and S-Group keep adding sites. The brand was never the gap. The operator was. Everything else comes after that."
+  },
+  {
+   "path": "white.position.paras.1",
+   "value": "Chicken still looks like the opening, and I would still look at it. But I would look at the partner list before the menu. If I could not name the operator, I would wait."
+  },
+  {
+   "path": "regulation.headline",
+   "find": "a 20% company tax that may fall to 18%",
+   "replace": "a 20% company tax that falls to 18% in 2027"
+  },
+  {
+   "path": "regulation.rows.5.text",
+   "find": "A draft of 28 Apr 2026 cuts it to 18% from tax year 2027. It is not law.",
+   "replace": "Parliament approved a cut to 18% from tax year 2027 on 6 Nov 2026."
+  },
+  {
+   "path": "regulation.rows.5.src",
+   "value": "S32, S8, S60, S61, S3"
+  },
+  {
+   "path": "regulation.tiles.0.body",
+   "value": "Rate for 2026. Parliament approved 18% from tax year 2027 on 6 Nov 2026. Withholding on royalties to non-residents also falls to 18%, where no lower treaty rate applies."
+  },
+  {
+   "path": "regulation.tiles.0.src",
+   "value": "S8, S60, S61"
+  },
+  {
+   "path": "regulation.advice",
+   "value": "Check the 2027 tax cut and any treaty rate with a Finnish adviser before signing."
+  },
+  {
+   "path": "route.risks.4.body",
+   "value": "Parliament approved 18% from tax year 2027 on 6 Nov 2026. Plan on 20% for 2026 profits."
+  },
+  {
+   "path": "route.risks.4.src",
+   "value": "S8, S60, S61"
+  },
+  {
+   "path": "route.risks.2.body",
+   "find": "Restaurant demand was subdued in 2026.",
+   "replace": "Restaurant demand was subdued in the first half of 2026."
+  },
+  {
+   "path": "route.risks.3.body",
+   "find": "Restaurant prices are 27% above the EU average",
+   "replace": "Restaurant prices were 27% above the EU average in 2024"
+  },
+  {
+   "path": "route.fits.2.body",
+   "find": "Two Babista restaurants closed in about 18 months",
+   "replace": "Two Babista restaurants have closed since Feb 2025"
+  },
+  {
+   "path": "route.routes.3.seen",
+   "find": "Hesburger's FoodStation is a company test",
+   "replace": "Hesburger's FoodStation in Tallinn is a company test"
+  },
+  {
+   "path": "days.moves.4",
+   "value": "Days 21 to 35: run the base case at 20% for 2026 and 18% from 2027, as passed on 6 Nov 2026 (S8, S60)."
+  },
+  {
+   "path": "market.sowhat",
+   "find": "restaurant prices already sit 27% above the EU average.",
+   "replace": "restaurant prices sat 27% above the EU average in 2024."
+  },
+  {
+   "path": "rising.rows.7.evidence",
+   "find": "Taco Bell reached 21 restaurants in Aug 2026.",
+   "replace": "Taco Bell expected 21 restaurants once Seinajoki opens in autumn 2026 (5 Aug 2026)."
+  },
+  {
+   "path": "rising.rows.1.evidence",
+   "find": "has opened three since (Ali-Kerava, Ala-Tikkurila, Seppala due)",
+   "replace": "has announced more openings since, including Ali-Kerava and Ala-Tikkurila in 2026 (Seppala due)"
+  },
+  {
+   "path": "days.sources",
+   "append": "S60 Svalner Atlas, Finland's corporate income tax rate to decrease to 18% in 2027, 10 Nov 2026"
+  },
+  {
+   "path": "days.sources",
+   "append": "S61 PwC Finland newsroom, Yhteisoverokantaa alennetaan 20 prosentista 18 prosenttiin, 10 Nov 2026"
+  },
+  {
+   "path": "days.sources",
+   "append": "S62 Edilex, Finance Committee report VaVM 22/2026 on HE 151/2026, 16 Oct 2026"
+  }
+ ]
+}

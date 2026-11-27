@@ -1,0 +1,276 @@
+[
+ {
+  "key": "s2-0",
+  "text": "Nobody noticed at first.",
+  "words": 4,
+  "takes": [
+   "138"
+  ],
+  "kept": 0,
+  "wpm": 138,
+  "inBand": true
+ },
+ {
+  "key": "s2-1",
+  "text": "The café Sam couldn't reach slipped quietly: a late delivery, a short shift.",
+  "words": 13,
+  "takes": [
+   "125"
+  ],
+  "kept": 0,
+  "wpm": 125,
+  "inBand": true
+ },
+ {
+  "key": "s2-2",
+  "text": "The owner found out a month later.",
+  "words": 7,
+  "takes": [
+   "199",
+   "165",
+   "147"
+  ],
+  "kept": 2,
+  "wpm": 147,
+  "inBand": true
+ },
+ {
+  "key": "s2-3",
+  "text": "In the P and L.",
+  "words": 5,
+  "takes": [
+   "342",
+   "408",
+   "375",
+   "297",
+   "243",
+   "321",
+   "243",
+   "348",
+   "353",
+   "304"
+  ],
+  "kept": 4,
+  "wpm": 243,
+  "inBand": false
+ },
+ {
+  "key": "s3-0",
+  "text": "There's a name for this: span of control.",
+  "words": 8,
+  "takes": [
+   "175",
+   "196",
+   "167",
+   "198",
+   "187",
+   "186"
+  ],
+  "kept": 2,
+  "wpm": 167,
+  "inBand": false
+ },
+ {
+  "key": "s3-1",
+  "text": "How many sites can one manager really run?",
+  "words": 8,
+  "takes": [
+   "195",
+   "156",
+   "179",
+   "170",
+   "209",
+   "170",
+   "158",
+   "169",
+   "173",
+   "164"
+  ],
+  "kept": 1,
+  "wpm": 156,
+  "inBand": false
+ },
+ {
+  "key": "s3-2",
+  "text": "The answer isn't a magic number.",
+  "words": 6,
+  "takes": [
+   "172",
+   "156",
+   "160",
+   "178",
+   "158",
+   "147"
+  ],
+  "kept": 5,
+  "wpm": 147,
+  "inBand": true
+ },
+ {
+  "key": "s3-3",
+  "text": "It's a week.",
+  "words": 3,
+  "takes": [
+   "240",
+   "219",
+   "288",
+   "191",
+   "318",
+   "226",
+   "182",
+   "164"
+  ],
+  "kept": 7,
+  "wpm": 164,
+  "inBand": true
+ },
+ {
+  "key": "s5-0",
+  "text": "A proper visit takes about four hours, drive included.",
+  "words": 9,
+  "takes": [
+   "164",
+   "141"
+  ],
+  "kept": 1,
+  "wpm": 141,
+  "inBand": true
+ },
+ {
+  "key": "s5-1",
+  "text": "Six sites fit, with nine hours to spare.",
+  "words": 8,
+  "takes": [
+   "148"
+  ],
+  "kept": 0,
+  "wpm": 148,
+  "inBand": true
+ },
+ {
+  "key": "s5-2",
+  "text": "Eleven sites don't.",
+  "words": 3,
+  "takes": [
+   "144"
+  ],
+  "kept": 0,
+  "wpm": 144,
+  "inBand": true
+ },
+ {
+  "key": "s5-3",
+  "text": "Sam is eleven hours short before anything has gone wrong.",
+  "words": 10,
+  "takes": [
+   "163",
+   "156",
+   "183",
+   "179",
+   "164",
+   "164",
+   "184",
+   "170",
+   "206",
+   "195"
+  ],
+  "kept": 1,
+  "wpm": 156,
+  "inBand": false
+ },
+ {
+  "key": "s7-0",
+  "text": "So the limit was never a number of sites.",
+  "words": 9,
+  "takes": [
+   "197",
+   "179",
+   "198",
+   "201",
+   "234",
+   "185"
+  ],
+  "kept": 1,
+  "wpm": 179,
+  "inBand": false
+ },
+ {
+  "key": "s7-1",
+  "text": "It's the hours left after the bad week.",
+  "words": 8,
+  "takes": [
+   "193",
+   "185",
+   "216",
+   "180",
+   "210",
+   "157",
+   "218",
+   "208",
+   "190",
+   "182"
+  ],
+  "kept": 5,
+  "wpm": 157,
+  "inBand": false
+ },
+ {
+  "key": "s7-2",
+  "text": "For Sam, that's six sites, with room for the day that goes wrong.",
+  "words": 13,
+  "takes": [
+   "226",
+   "165",
+   "174",
+   "152"
+  ],
+  "kept": 3,
+  "wpm": 152,
+  "inBand": true
+ },
+ {
+  "key": "s8-0",
+  "text": "On Athena's road to ten sites, that means a second area manager at site seven.",
+  "words": 15,
+  "takes": [
+   "167",
+   "157",
+   "146"
+  ],
+  "kept": 2,
+  "wpm": 146,
+  "inBand": true
+ },
+ {
+  "key": "s8-1",
+  "text": "Your question for Monday.",
+  "words": 4,
+  "takes": [
+   "114",
+   "136"
+  ],
+  "kept": 1,
+  "wpm": 136,
+  "inBand": true
+ },
+ {
+  "key": "s8-2",
+  "text": "How many hours a week does each site really cost your ops manager?",
+  "words": 13,
+  "takes": [
+   "231",
+   "180",
+   "190",
+   "197",
+   "225",
+   "180",
+   "194",
+   "190",
+   "196",
+   "200"
+  ],
+  "kept": 1,
+  "wpm": 180,
+  "inBand": false
+ }
+]

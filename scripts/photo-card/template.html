@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Playfair;font-weight:400 900;src:url('playfair.ttf')}
+@font-face{font-family:Archivo;font-weight:400;src:url('file:///C:/Users/Wesley/agents-office/connectors/video-studio/brand/fonts/archivo-latin-400-normal.woff2')}
+@font-face{font-family:Archivo;font-weight:500;src:url('file:///C:/Users/Wesley/agents-office/connectors/video-studio/brand/fonts/archivo-latin-500-normal.woff2')}
+:root{--red:#FF3131;--w:#fff}
+html,body{margin:0;background:var(--red)}
+#c{position:relative;width:1080px;height:1350px;overflow:hidden;background:#8a8f94 center 47%/cover no-repeat}
+.head{position:absolute;left:40px;right:40px;top:40px;background:var(--w);padding:34px 40px 36px}
+.kick{display:inline-block;background:var(--red);color:var(--w);font:500 24px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:12px 22px;border-radius:40px;margin-bottom:20px}
+h1{margin:0;font:700 58px/1.06 Playfair,serif;color:var(--red);letter-spacing:-.01em}
+.row{position:absolute;left:40px;right:40px;top:850px;display:flex;gap:20px}
+.card{flex:1;background:var(--w);padding:26px 26px 30px;min-height:290px;position:relative}
+.n{width:54px;height:54px;border-radius:50%;background:var(--red);color:var(--w);font:700 30px/54px Playfair,serif;text-align:center;margin-bottom:18px}
+.card h2{margin:0 0 12px;font:700 33px/1.1 Playfair,serif;color:var(--red)}
+.card p{margin:0;font:400 24px/1.35 Archivo,sans-serif;color:#555}
+.foot{position:absolute;left:0;right:0;bottom:0;height:130px;background:var(--red);display:flex;align-items:center;justify-content:space-between;padding:0 48px;color:var(--w)}
+.who{font:700 44px/1 Playfair,serif}
+.tag{font:500 24px/1.2 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:right;opacity:.9}
+
+/* layout: row (compact cards under the faces) */
+.row .card,.row-c .card{}
+#c.L-row .row{top:1000px}
+#c.L-row .card{min-height:0;padding:16px 18px 18px}
+#c.L-row .n{display:inline-block;width:38px;height:38px;font-size:22px;line-height:38px;margin:0 10px 8px 0;vertical-align:middle}
+#c.L-row .card h2{display:inline;font-size:27px}
+#c.L-row .card p{font-size:21px;line-height:1.3;margin-top:4px}
+/* layout: panel (photo as a window, white panel below) */
+#c.L-panel{background-position:center 47%;background-size:cover}
+#c.L-panel:after{content:"";position:absolute;left:0;right:0;top:880px;bottom:130px;background:#fff}
+#c.L-panel .head,#c.L-panel .row{z-index:2}
+#c.L-panel .head{top:40px}
+#c.L-panel .row{top:915px;display:block}
+#c.L-panel .card{display:flex;gap:22px;align-items:baseline;min-height:0;padding:0 0 14px;margin:0 0 14px;background:none;border-bottom:2px solid #ffd0d0}
+#c.L-panel .card:last-child{border:0}
+#c.L-panel .n{flex:none;margin:0;width:44px;height:44px;line-height:44px;font-size:24px;align-self:center}
+#c.L-panel .card h2{flex:none;width:250px;font-size:30px;margin:0}
+#c.L-panel .card p{font-size:23px}
+/* layout: tags (name pills on the photo + one quote card) */
+#c.L-tags .row{display:none}
+.pill{position:absolute;background:var(--red);color:#fff;font:500 26px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:14px 24px;border-radius:40px}
+.quote{position:absolute;left:40px;right:40px;top:1010px;background:#fff;padding:26px 36px;font:700 36px/1.2 Playfair,serif;color:var(--red)}
+.quote small{display:block;margin-top:10px;font:400 22px/1.3 Archivo,sans-serif;color:#555}
+
+/* scheme red (Thursday): the Tuesday colours swapped */
+#c.S-red .head,#c.S-red .card{background:var(--red)}
+#c.S-red .kick,#c.S-red .n{background:#fff;color:var(--red)}
+#c.S-red h1,#c.S-red .card h2,#c.S-red .card p{color:#fff}
+#c.S-red .foot{background:#fff}
+#c.S-red .who{color:var(--red)}
+</style>
+<div id="c"><div class="head"><div class="kick" id="kick"></div><h1 id="title"></h1></div>
+<div class="row" id="row"></div>
+<div id="extra"></div><div class="foot"><div class="who">Wesley Williams</div><img id="logo" src="wrw-logo.svg" style="height:96px"></div></div>
+<script>
+const q=new URLSearchParams(location.search);
+const d=JSON.parse(q.get('d'));
+document.getElementById('kick').textContent=d.kicker;
+document.getElementById('title').textContent=d.title;
+document.getElementById('row').innerHTML=(d.points||[]).map((p,i)=>`<div class="card"><div class="n">${i+1}</div><h2>${p[0]}</h2><p>${p[1]}</p></div>`).join('');
+document.getElementById('c').className='L-'+(d.layout||'row')+(d.scheme==='red'?' S-red':'');if(d.scheme==='red')document.getElementById('logo').src='wrw-logo-red.svg';
+if(d.layout==='tags'){document.getElementById('extra').innerHTML=d.tags.map(t=>`<div class="pill" style="left:${t[1]}px;top:${t[2]}px">${t[0]}</div>`).join('')+`<div class="quote">${d.quote}${d.sub?`<small>${d.sub}</small>`:''}</div>`}
+if(d.photo)document.getElementById('c').style.backgroundImage=`url('${d.photo}')`;
+</script>

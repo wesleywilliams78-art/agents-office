@@ -6,7 +6,7 @@
 // State (what was sent, which prep task) lives in data/agendas.json.
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseDate } from './trackers.mjs';
+import { parseDate, DELIVERED } from './trackers.mjs';
 
 const MIN = 60000, DAY = 86400000;
 export const LEAD = 15 * MIN;      // the message goes 15 minutes before the start
@@ -59,7 +59,7 @@ export function collect(m, { events = [], matrix = [], tasks = [], trackers = {}
   }
   const client = Object.keys(trackers).find(c => ks.includes(c.toLowerCase()));
   for (const [c, tr] of Object.entries(trackers)) for (const r of tr.rows || []) {
-    if (/complete|done|cancel/i.test(r.status || '')) continue;
+    if (/complete|done|cancel/i.test(r.status || '') || DELIVERED.test(r.status || '')) continue;
     const d = parseDate(r.target); if (!d || d.toISOString().slice(0, 10) > until) continue;
     if (c === client || names(r.owner, ks)) add(`${r.action.length > 110 ? r.action.slice(0, 107) + '…' : r.action} (${tr.name || c} row ${r.id}, ${r.owner || 'no owner'}, due ${d.toISOString().slice(0, 10)})`, 'tracker');
   }

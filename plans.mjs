@@ -3,7 +3,7 @@
 // Stored in data/plans.json (runtime state). Config: office.config.local.json → aios.plans: [{ client, name, sheet, tab? }].
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseDate } from './trackers.mjs';
+import { parseDate, DELIVERED, notLive } from './trackers.mjs';
 
 const file = dataDir => path.join(dataDir, 'plans.json');
 export function load(dataDir) { try { return JSON.parse(fs.readFileSync(file(dataDir), 'utf8')); } catch { return {}; } }
@@ -56,11 +56,11 @@ export function view(snap, today = new Date()) {
   const dated = rows.filter(r => r.start && r.end);
   if (snap.startCol && snap.endCol && rows.length && dated.length < rows.length) missing.push(`dates on ${rows.length - dated.length} of ${rows.length} tasks (start and end)`);
   if (!rows.length) missing.push('task rows (header row starting "ID" and one row per task)');
-  const isDone = r => /^(complete|done)/i.test(r.status) || r.pct === 100;
+  const isDone = r => /^(complete|done)/i.test(r.status) || DELIVERED.test(r.status) || r.pct === 100;
   const tasks = dated.map(r => {
     const dEnd = day(Date.parse(r.end)), dStart = day(Date.parse(r.start));
-    const done = isDone(r);
-    return { ...r, done, overdue: !done && dEnd < t0, started: dStart <= t0, daysLate: !done && dEnd < t0 ? t0 - dEnd : 0 };
+    const done = isDone(r), parked = !done && notLive(r), late = !done && !parked && dEnd < t0;
+    return { ...r, done, parked, overdue: late, started: dStart <= t0, daysLate: late ? t0 - dEnd : 0 };
   });
   const phases = [];
   for (const t of tasks) {
@@ -74,7 +74,7 @@ export function view(snap, today = new Date()) {
     p.pct = Math.round(p.tasks.reduce((a, t) => a + (t.done ? 100 : t.pct || 0), 0) / n);
   }
   const ms = tasks.filter(t => t.milestone).sort((a, b) => (a.end < b.end ? -1 : 1));
-  const nextMs = ms.find(t => !t.done) || null;
+  const nextMs = ms.find(t => !t.done && !t.parked) || null;
   const first = tasks.reduce((a, t) => (!a || t.start < a ? t.start : a), ''), last = tasks.reduce((a, t) => (t.end > a ? t.end : a), '');
   const d = nextMs ? day(Date.parse(nextMs.end)) - t0 : null;
   return {

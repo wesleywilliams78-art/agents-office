@@ -1,0 +1,20 @@
+{
+ "issue": "06-finland",
+ "why": "Remove the literal asterisks printing on the cover verdict and stop the page 5 pay-floor label running into the figure.",
+ "base": "videos/franchise-entry-report/issues/06-finland/revisions/2026-11-26T08-18-02-edit/issue.json",
+ "at": "2026-11-26T08:18:15.680Z",
+ "edits": [
+  {
+   "path": "cover.verdict",
+   "value": "Finland is open, but the sites sit with a few operators. McDonald's has 12 franchisees, S-Group runs 106 Hesburgers, and KFC has nine restaurants after five years. The window is a second quick-service brand with a local operator who already holds roadside and mall sites: choose that partner before the category."
+  },
+  {
+   "path": "regulation.wage.floorPre",
+   "value": "PAM"
+  },
+  {
+   "path": "regulation.wage.floorNote",
+   "value": "PAM group 2 from 1 Jun 2026. Evening supplement €1.40 and night €2.37 an hour. Sundays and holidays pay double."
+  }
+ ]
+}

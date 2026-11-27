@@ -1,19 +1,18 @@
 // The WhatsApp desk's one route into OpenBot (27 Nov 2026, Wesley's choice over OpenWA). Served over MCP (stdio).
-//   whatsapp_summary   no arguments. Sends REQUEST below to OpenBot's "WhatsApp Orchestrator" and returns its answer.
+//   whatsapp_summary   no arguments. Sends REQUEST below to the WhatsApp agent in OpenBot (openbot.mjs) and returns its answer.
 // Why it takes no arguments: that agent has full access to this computer, so a desk may start this one job and can never write it an instruction.
 // "Chat list only" and "WhatsApp Web in the built-in browser" (so it leaves the screen alone) are part of the request, not something OpenBot enforces.
-// It runs OpenBot's own openbot-cli.mjs, which only finds agents that have "Local scripts" switched on in OpenBot.
+// It runs OpenBot's own openbot-cli.mjs (openbot.mjs), which only finds agents that have "Local scripts" switched on in OpenBot.
+// The daily counts for the AIOS card are a second fixed request: daily.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
-import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { AGENT, CLI, openbot } from './openbot.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PENDING = process.env.OPENBOT_PENDING || path.join(ROOT, 'data', 'openbot-whatsapp-pending.json');
-const CLI = process.env.OPENBOT_CLI || path.join(process.env.LOCALAPPDATA || '', 'Programs', 'OpenBot', 'resources', 'cli', 'openbot-cli.mjs');
-const AGENT = 'WhatsApp Orchestrator';
 const WAIT = '6m';
 
 export const REQUEST = `Request from the Agents Office WhatsApp desk. Do this yourself in this turn. Do not delegate it or message another agent.
@@ -43,20 +42,9 @@ function key() {
 }
 const done = () => fs.rmSync(PENDING, { force: true });
 
-function cli(id) {
-  return new Promise(resolve => {
-    const p = spawn(process.execPath, [CLI, 'run', AGENT, '-', '--wait', '--timeout', WAIT, '--id', id, '--json'], { stdio: ['pipe', 'pipe', 'pipe'] });
-    let out = '', err = '';
-    p.stdout.on('data', d => { out += d; }); p.stderr.on('data', d => { err += d; });
-    p.on('error', e => resolve({ error: e.message }));
-    p.on('close', () => { try { resolve(JSON.parse(out.trim())); } catch { resolve({ error: (err || out || 'no reply').trim().slice(0, 400) }); } });
-    p.stdin.end(REQUEST);
-  });
-}
-
 async function summary() {
   if (!fs.existsSync(CLI)) return fail('OpenBot is not installed where expected: ' + CLI);
-  const r = await cli(key());
+  const r = await openbot(REQUEST, key(), WAIT);
   if (r.exitCode === 3) return fail('OpenBot is waiting for Wesley: answer the question in the OpenBot app, then call this again.');
   if (r.exitCode === 4) return fail('OpenBot is still working. Call this once more to collect the same summary.');
   if (r.exitCode === 5) return fail(`OpenBot cannot be reached: ${r.error || 'unknown reason'} Wesley needs OpenBot open, with "Local scripts" on for the ${AGENT} agent.`);

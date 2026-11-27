@@ -1,0 +1,10 @@
+{
+  "name": "telegram-chats-connector",
+  "private": true,
+  "type": "module",
+  "description": "Read named Telegram chats and save drafts for the Communications desks. No send.",
+  "dependencies": {
+    "qrcode-terminal": "0.12.0",
+    "telegram": "2.26.22"
+  }
+}

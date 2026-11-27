@@ -79,6 +79,7 @@ import * as clientonb from './clientonboarding.mjs'; // 13 Nov 2026: Workstreams
 import { kickWorkers } from './kickworkers.mjs';
 import * as storage from './storage.mjs';
 import * as peMod from './promptengineer.mjs'; // 4 Nov 2026: the Prompt Engineer, in front of the Chief of Staff in the panel
+import * as waDaily from './connectors/openbot-whatsapp/daily.mjs';
 import * as tokens from './tokens.mjs'; // 3 Nov 2026: what the tokens go on (the AIOS Tokens section); every Claude run here is written to data/tokens.jsonl
 import * as notify from './notify.mjs';
 import * as agendas from './agendas.mjs'; // 8 Nov 2026: an agenda for every meeting, on Telegram 15 minutes before (Esme writes the Doc the day before)
@@ -724,12 +725,12 @@ function fireHandoffs(task) { // only for a task the owner approved, and only wh
   if (depth >= 3) { task.result += `\n\n---\nHAND-OVER STOPPED\nThis job has already been handed on ${depth} times in a row (${hs.map(h => `${h.toName}: "${h.title}"`).join('; ')} was next). It waits for you: say what you want done, or approve the step by adding it as a task.`; for (const h of hs) h.fired = 'stopped'; console.log(`✋ ${task.id}: hand-over chain stopped at depth ${depth}`); return; }
   for (const h of hs) {
     if (list.some(x => x.agent === h.to && x.title === h.title && Date.now() - (x.addedAt || 0) < 12 * 3600 * 1000)) { h.fired = 'duplicate'; task.result += `\n\n---\nNOT HANDED ON AGAIN\n${h.toName} already has "${h.title}" from the last 12 hours.`; continue; }
-    const t = { id: nid(), dept: h.dept, agent: h.to, title: h.title, text: `${h.text}\n\n(Handed over by ${agentName(task.agent)} from the task "${task.title}", which Wesley approved.)`, plan: [], eta: 10, why: `Handed over by ${agentName(task.agent)}`, state: 'doing', startedAt: Date.now(), addedAt: Date.now(), by: 'handoff', handoffFrom: task.agent, handoffTask: task.id, needsOk: false, team: teamFor(h.to, h.text) };
+    const t = { id: nid(), dept: h.dept, agent: h.to, title: h.title, text: `${h.text}\n\n(Handed over by ${agentName(task.agent)} from the task "${task.title}", which Wesley approved.)`, plan: [], eta: 10, why: `Handed over by ${agentName(task.agent)}`, state: 'next', addedAt: Date.now(), by: 'handoff', handoffFrom: task.agent, handoffTask: task.id, needsOk: false, team: teamFor(h.to, h.text) };
     list.push(t); made.push(t); h.fired = t.id;
   }
   save(list);
   task.result += '\n\n---\nHANDED ON\n' + made.map(t => `→ ${agentName(t.agent)}: ${t.title}`).join('\n');
-  for (const t of made) { console.log(`➜ ${task.id} hands on to ${t.agent}: ${t.title}`); enqueue(() => runServerTask(t.id)).catch(e => console.warn('handoff:', e.message)); }
+  for (const t of made) { console.log(`➜ ${task.id} hands on to ${t.agent}: ${t.title}`); enqueue(() => runServerTask(t.id), t.id).catch(e => console.warn('handoff:', e.message)); }
 }
 function decisionReview(task, text) { // the Yes/No switches for the review card; the blocks themselves are removed from the result
   const blocks = decisions.parse(text); if (!blocks.length) { delete task.decisions; return ''; }
@@ -780,13 +781,13 @@ function fireDecisions(task) { // only for a task the owner approved: a task for
     }
     if (list.some(x => x.agent === d.to && x.title === d.title && Date.now() - (x.addedAt || 0) < 12 * 3600 * 1000)) { d.fired = 'duplicate'; continue; }
     const text = `${d.text}\n\n(Wesley said yes to this on the review of "${task.title}" by ${agentName(task.agent)}: "${d.ask}". Do exactly this and nothing more, then report what you changed.)`;
-    const t = { id: nid(), dept: d.dept, agent: d.to, title: d.title, text, plan: [], eta: 10, why: `Wesley said yes on ${agentName(task.agent)}'s review`, state: 'doing', startedAt: Date.now(), addedAt: Date.now(), by: 'decision', handoffFrom: task.agent, decisionTask: task.id, ...(task.ferIssue ? { ferIssue: task.ferIssue } : {}), ...(WRITES_EMAIL.test(d.title + ' ' + d.ask) ? { needsOk: true, channel: 'email' } : { needsOk: false, channel: 'none' }) }; // an email still comes back for its wording and only ever becomes a Gmail draft
+    const t = { id: nid(), dept: d.dept, agent: d.to, title: d.title, text, plan: [], eta: 10, why: `Wesley said yes on ${agentName(task.agent)}'s review`, state: 'next', addedAt: Date.now(), by: 'decision', handoffFrom: task.agent, decisionTask: task.id, ...(task.ferIssue ? { ferIssue: task.ferIssue } : {}), ...(WRITES_EMAIL.test(d.title + ' ' + d.ask) ? { needsOk: true, channel: 'email' } : { needsOk: false, channel: 'none' }) }; // an email still comes back for its wording and only ever becomes a Gmail draft
     list.push(t); made.push(t); d.fired = t.id;
   }
   for (const d of ds.filter(x => x.ok && !x.yes && x.skill && !x.fired)) { answerSkillDecision(d, false); d.fired = 'declined'; } // a no to a skill change is remembered, so it is not suggested again
   save(list);
   task.result += '\n\n---\nYOUR DECISIONS\n' + decisions.summary(ds, id => id === decisions.CLAUDE_CODE ? 'Grace (Claude Code)' : agentName(id));
-  for (const t of made) { console.log(`➜ ${task.id} decision yes → ${t.agent}: ${t.title}`); enqueue(() => runServerTask(t.id)).catch(e => console.warn('decision:', e.message)); }
+  for (const t of made) { console.log(`➜ ${task.id} decision yes → ${t.agent}: ${t.title}`); enqueue(() => runServerTask(t.id), t.id).catch(e => console.warn('decision:', e.message)); }
 }
 function writeNote(task) { // the deliverable becomes a note in the brain, linked to what was read
   fs.mkdirSync(NOTES_DIR, { recursive: true });
@@ -858,15 +859,25 @@ function vitals() {
   return { ok: !out.length, at: now, problems: out.sort((a, b) => (a.level === 'bad' ? 0 : 1) - (b.level === 'bad' ? 0 : 1)) };
 }
 const agentName = id => AGENTS.find(a => a.id === id)?.name || id;
-// routine-driven runs go one at a time, so a burst of catch-ups after a long sleep does not spawn five Claude processes at once
-let queue = Promise.resolve();
-const enqueue = fn => { const p = queue.then(fn, fn); queue = p.catch(() => {}); return p; };
+// Queued runs (routines, approvals, answers, decisions, hand-overs): up to QUEUE_MAX at once, never two on the same desk.
+// 27 Nov 2026 (Wesley): one at a time left a two-minute send behind long Canva jobs for another desk for twenty minutes or more.
+// Catch-ups after a long sleep are still spaced three minutes apart (tickRoutines), so they do not burst.
+const QUEUE_MAX = 3;
+const jobs = [], busyDesks = new Set(); let jobsActive = 0;
+function pumpJobs() {
+  while (jobsActive < QUEUE_MAX) {
+    const i = jobs.findIndex(j => !j.desk || !busyDesks.has(j.desk)); if (i < 0) return;
+    const j = jobs.splice(i, 1)[0]; jobsActive++; if (j.desk) busyDesks.add(j.desk);
+    Promise.resolve().then(j.fn).then(j.resolve, j.reject).finally(() => { jobsActive--; if (j.desk) busyDesks.delete(j.desk); pumpJobs(); });
+  }
+}
+const enqueue = (fn, id) => new Promise((resolve, reject) => { jobs.push({ fn, desk: id ? load().find(t => t.id === id)?.agent : null, resolve, reject }); pumpJobs(); }); // id: the task, so its desk runs one job at a time
 function fire(r, { due = Date.now(), late = false, by = 'routine' } = {}) { // the routine becomes a task and runs here, page or no page
   const task = { id: nid(), dept: r.dept, agent: r.agent, title: r.title, text: r.text, plan: r.plan || [], eta: 15, why: '', state: 'next', addedAt: Date.now(), by, routine: r.id, when: r.desc || describe(r.when), needsOk: r.needsOk, due, late, routineModel: r.model || undefined, routineEffort: r.effort || undefined, noMatrix: r.matrix === false || undefined, team: r.team && TEAMS.enabled ? { lead: r.agent, asked: 'routine' } : undefined };
   const list = load(); list.push(task); save(list);
   routines.advance(RSTATE, r, Date.now(), task.id, late); routines.saveState(DATA, RSTATE);
   console.log(`⏱ ${task.id} → ${task.agent}: ${task.title}${late ? ' (LATE · was due ' + new Date(due).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ')' : ''}`);
-  enqueue(() => runServerTask(task.id));
+  enqueue(() => runServerTask(task.id), task.id);
   return task;
 }
 // V3.9: every finished task waits for the owner's review — approve marks it done, reject sends it back with a reason
@@ -951,7 +962,7 @@ async function runServerTask(id, opts = {}) {
 }
 async function runServerTaskNow(id, { feedback, approve, answer } = {}) {
   let list = load(); const task = list.find(t => t.id === id); if (!task) return null;
-  task.state = 'doing'; task.startedAt = Date.now(); delete task.ask; delete task.queuedAt; task.steps = []; save(list); // each run keeps its own step log
+  task.state = 'doing'; task.startedAt = Date.now(); delete task.ask; delete task.queuedAt; delete task.queuedRun; task.steps = []; save(list); // each run keeps its own step log
   try {
     const out = await runWithLeadReview(task, feedback, approve ? 'approve' : task.needsOk ? 'draft' : 'routine', answer, approve);
     const hoText = out.result; if (handoff.parse(hoText).length) out.result = handoff.strip(hoText);
@@ -1013,7 +1024,7 @@ function tickScheduled() { // V3.2.1: a task scheduled for a date fires on its m
     if (t.state !== 'scheduled' || !(t.dueAt <= now)) continue;
     t.state = 'next'; t.due = t.dueAt; t.late = now - t.dueAt > routines.LATE_AFTER; t.addedAt = now; changed = true;
     console.log(`⏱ ${t.id} scheduled task fires → ${t.agent}: ${t.title}${t.late ? ' (LATE · was due ' + new Date(t.dueAt).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' }) + ')' : ''}`);
-    enqueue(() => runServerTask(t.id));
+    enqueue(() => runServerTask(t.id), t.id);
   }
   if (changed) save(list);
 }
@@ -1032,7 +1043,7 @@ function tickAgendas() {
     const day = new Date(m.start).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
     const task = { id: nid(), dept: 'emails', agent: 'elead', title: `Agenda: ${m.title} (${day})`.slice(0, 90), text: agendas.prepText(m, a), plan: [], eta: 10, why: '', state: 'next', addedAt: now, by: 'agendas', needsOk: false, noMatrix: true };
     const list = load(); list.push(task); save(list); st.prep[m.id] = { task: task.id };
-    console.log(`🗒 ${task.id} → elead: ${task.title}`); enqueue(() => runServerTask(task.id));
+    console.log(`🗒 ${task.id} → elead: ${task.title}`); enqueue(() => runServerTask(task.id), task.id);
   }
   for (const m of send) {
     st.sent[m.id] = { at: now }; const text = agendas.message(m, agendas.collect(m, sig));
@@ -1541,6 +1552,7 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/matrix')) return matrixApi(req, res, url);
     if (url.pathname === '/api/budget' || url.pathname === '/api/budget/sync') return budgetApi(req, res, url);
     if (url.pathname === '/api/storage' && req.method === 'GET') { try { return json(res, 200, { ...storage.report(ROOT, cfg.storage), cleaned: undefined }); } catch (e) { return json(res, 500, { error: e.message }); } }
+    if (url.pathname === '/api/whatsapp-stats' && req.method === 'GET') return json(res, 200, waDaily.view(DATA)); // 27 Nov 2026: Wilhemina's card; the counts arrive daily (connectors/openbot-whatsapp/daily.mjs)
     if (url.pathname === '/api/nuttah/events') { // 7 Nov 2026: tells open dashboards when Original Nuttah starts and stops, so the Consultants' Corner player pauses for it
       const say = s => res.write(s + '\n\n');
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive' }); say('retry: 5000');
@@ -1834,9 +1846,9 @@ const server = http.createServer(async (req, res) => {
         } catch (e) { console.warn('handover brief:', e.message); }
         if (!text) { title = (hint || 'Next step after: ' + src.title).slice(0, 90); text = `${hint || 'Take the next step on this finished task.'}\n\n=== FROM ${agentName(src.agent)}: ${src.title} ===\n${String(src.result).slice(0, 12000)}`; }
       }
-      const nt = { id: nid(), dept: target.department, agent: target.id, title: title || ('Next step: ' + src.title).slice(0, 90), text: text + `\n\n(Handed over by ${agentName(src.agent)} from the task "${src.title}", on Wesley's click.)`, plan: [], eta: 10, why: `Handed over by ${agentName(src.agent)}`, state: 'doing', startedAt: Date.now(), addedAt: Date.now(), by: 'handoff', handoffFrom: src.agent, handoffTask: src.id, handoffDepth: (src.handoffDepth || 0) + 1, needsOk: false, team: teamFor(target.id, text) };
+      const nt = { id: nid(), dept: target.department, agent: target.id, title: title || ('Next step: ' + src.title).slice(0, 90), text: text + `\n\n(Handed over by ${agentName(src.agent)} from the task "${src.title}", on Wesley's click.)`, plan: [], eta: 10, why: `Handed over by ${agentName(src.agent)}`, state: 'next', addedAt: Date.now(), by: 'handoff', handoffFrom: src.agent, handoffTask: src.id, handoffDepth: (src.handoffDepth || 0) + 1, needsOk: false, team: teamFor(target.id, text) };
       const list = load(); list.push(nt); const si = list.findIndex(t => t.id === src.id); if (si >= 0) list[si].handedTo = [...(list[si].handedTo || []), nt.id]; save(list);
-      console.log(`➜ ${src.id} handed to ${target.id} on the owner's click: ${nt.title}`); enqueue(() => runServerTask(nt.id)).catch(e => console.warn('handover:', e.message));
+      console.log(`➜ ${src.id} handed to ${target.id} on the owner's click: ${nt.title}`); enqueue(() => runServerTask(nt.id), nt.id).catch(e => console.warn('handover:', e.message));
       return json(res, 200, { ok: true, id: nt.id, agent: target.id, agentName: target.name, title: nt.title });
     }
     const m = url.pathname.match(/^\/api\/tasks\/([^/]+)(?:\/(run|revise|approve|reject|answer))?$/);
@@ -1844,13 +1856,16 @@ const server = http.createServer(async (req, res) => {
       const task = load().find(t => t.id === m[1]);
       if (!task) return json(res, 404, { error: 'no such task' });
       if (task.state !== 'waiting') return json(res, 400, { error: 'this task is not waiting for you' });
+      if (task.queuedAt) return json(res, 409, { error: 'already sent: it is queued behind another job and starts by itself' });
       const note = String((await body(req)).feedback || '').trim().slice(0, 4000);
       if (!note) return json(res, 400, { error: 'write the answer first' });
       // not a rejection: no revision count, no "sent back" mark, and nothing goes to learn.mjs, so it can never become a standing rule
-      task.answers = (task.answers || 0) + 1; task.answeredAt = Date.now(); save(load().map(t => t.id === task.id ? task : t));
+      task.answers = (task.answers || 0) + 1; task.answeredAt = Date.now();
+      task.queuedAt = Date.now(); task.queuedRun = { feedback: note, answer: true }; // 27 Nov 2026: shows as queued, not "for you", and a restart still carries it out (recover.mjs)
+      save(load().map(t => t.id === task.id ? task : t));
       try { writeAnswerNote({ kind: 'task', id: task.id, title: task.title, outcome: note, dept: task.dept, agent: task.agent }); } catch (e) { console.log('▦ could not file the answer note: ' + e.message); }
       console.log(`💬 ${task.id} answered by the owner: ${note.slice(0, 80)}`);
-      enqueue(() => runServerTask(task.id, { feedback: note, answer: true })).catch(e => console.warn('answer:', e.message));
+      enqueue(() => runServerTask(task.id, { feedback: note, answer: true }), task.id).catch(e => console.warn('answer:', e.message));
       return json(res, 200, { ok: true, id: task.id, state: 'doing' });
     }
     if (m && req.method === 'POST' && (m[2] === 'approve' || m[2] === 'reject')) { // D1: the owner's tick on a routine's draft
@@ -1885,9 +1900,10 @@ const server = http.createServer(async (req, res) => {
       }
       task.queuedAt = Date.now(); // the card's REVIEW buttons grey out until the run starts
       if (m[2] === 'reject') { task.revisions = (task.revisions || 0) + 1; task.rejectedAt = Date.now(); }
+      task.queuedRun = m[2] === 'approve' ? { approve: true } : { feedback: note || 'Not this. Rework it.' }; // saved so a restart can still carry it out (recover.mjs)
       save(load().map(t => t.id === task.id ? task : t)); // V3.8: a rejected draft is a real "sent back" too — persist before runServerTask reloads its own copy
       console.log(`${m[2] === 'approve' ? '✅' : '↩'} ${task.id} ${m[2] === 'approve' ? 'approved — ' + agentName(task.agent) + ' is sending' : 'sent back: ' + note.slice(0, 80)}`);
-      enqueue(() => runServerTask(task.id, m[2] === 'approve' ? { approve: true } : { feedback: note || 'Not this. Rework it.' }))
+      enqueue(() => runServerTask(task.id, task.queuedRun), task.id)
         .then(t => { if (m[2] === 'reject' && note && t && !t.error) { const a = AGENTS.find(x => x.id === t.agent); return learn.classify(askLesson, a, t, note).then(v => { const r = learn.record(BRAIN, a, t, note, v); console.log(`  ↳ ${a.name} ${r.standing ? 'learned a rule' : 'noted a one-off'}: ${r.line.slice(0, 100)}`); }).then(() => proposeFromRejection(t)); } })
         .catch(e => console.warn('approval:', e.message));
       return json(res, 200, { ok: true, id: task.id, state: 'doing' });
@@ -2011,8 +2027,9 @@ const server = http.createServer(async (req, res) => {
   } catch (e) { console.error(e); json(res, 500, { error: e.message }); }
 });
 { const l = load(); let c = false; for (const t of l) if (t.state === 'waiting' && t.needsOk && !t.channel && isEmail(t)) { t.channel = 'email'; c = true; } if (c) save(l); } // V3.9: drafts from before the router named channels
-{ const l = load(), r = recover(l); // tasks left at "doing" by a restart: start them again, or hold them for the owner (recover.mjs)
-  if (r.requeue.length || r.held.length) { save(l); console.log(`↻ restart recovery: ${r.requeue.length} task(s) started again${r.requeue.length ? ' (' + r.requeue.join(', ') + ')' : ''}${r.held.length ? `, ${r.held.length} held for your OK (${r.held.join(', ')})` : ''}`); for (const id of r.requeue) enqueue(async () => { await discovering; return runServerTask(id); }); } } // wait for the connectors: a run that starts before they are found has none allowed
+const CHECKING = !!process.env.OFFICE_CHECK; // npm run check's server shares the live task list: it must not restart, run or fire anything on it
+if (!CHECKING) { const l = load(), r = recover(l); // tasks left at "doing" by a restart: start them again, or hold them for the owner (recover.mjs)
+  if (r.requeue.length || r.held.length) { save(l); console.log(`↻ restart recovery: ${r.requeue.length} task(s) started again${r.requeue.length ? ' (' + r.requeue.join(', ') + ')' : ''}${r.held.length ? `, ${r.held.length} held for your OK (${r.held.join(', ')})` : ''}`); for (const id of r.requeue) { const opts = l.find(t => t.id === id)?.queuedRun; enqueue(async () => { await discovering; return runServerTask(id, opts); }, id); } } } // wait for the connectors: a run that starts before they are found has none allowed
 server.listen(cfg.port, cfg.host || '127.0.0.1', () => { // this computer only: other devices reach it through Tailscale Serve, never straight over the network
   console.log(`Agents Office ${version} → http://localhost:${cfg.port}`);
   console.log(`  business: ${cfg.name}   brain: ${BRAIN} (${graph.notes} notes, ${graph.links.length} links)   claude: ${backend} · ${modelName(cfg.model)}${cfg.effort ? ' · effort ' + cfg.effort : ''} by default (routing on Sonnet)`);
@@ -2028,7 +2045,8 @@ server.listen(cfg.port, cfg.host || '127.0.0.1', () => { // this computer only: 
   setTimeout(tidy, 60000); setInterval(tidy, 6 * 3600000); // a minute after the office starts, then every six hours: file new work, clear rebuildable leftovers, update the report
   box.resumeAfterRestart(); // the Claude Code box: pick up a run that outlived a restart, then the queue
   try { markSentCards(); } catch (e) { console.warn('matrix marks:', e.message); } // 8 Nov 2026: a sent card's task carries the card, so approval closes it
-  setInterval(tickRoutines, 20000); tickRoutines(); // the clock: every 20 s; the first tick catches up anything missed while the office was off (once, marked LATE)
+  if (!CHECKING && cfg.whatsapp?.dailyAt) setInterval(() => { if (waDaily.due(DATA, cfg.whatsapp.dailyAt)) waDaily.refresh(DATA).then(s => console.log(`✆ WhatsApp counts updated: ${s.in} received, ${s.out} sent`)).catch(e => console.warn('✆ WhatsApp counts not updated: ' + e.message)); }, 60000); // Wilhemina's card, once a day through OpenBot
+  if (!CHECKING) { setInterval(tickRoutines, 20000); tickRoutines(); } // the clock: every 20 s; the first tick catches up anything missed while the office was off (once, marked LATE)
   setTimeout(syncCalendars, 5000); setInterval(syncCalendars, 5 * 60000); // V3.12: Google Calendar every five minutes
   setInterval(() => { try { tickAgendas(); } catch (e) { console.warn('agendas:', e.message); } }, 60000); // meeting agendas: Esme's Doc the day before, Telegram 15 minutes before
   // V3.12: the fix follows the data (Wesley, 30 Oct: he uploads once a month, on the first Monday). When a restaurant's evidence differs

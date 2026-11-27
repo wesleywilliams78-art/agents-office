@@ -1,0 +1,104 @@
+· voicing line 1 of 9
+· voicing line 2 of 9
+· voicing line 3 of 9
+· voicing line 4 of 9
+· voicing line 5 of 9
+· voicing line 6 of 9
+· voicing line 7 of 9
+· voicing line 8 of 9
+· voicing line 9 of 9
+· softening the plosives
+· timing the words of line 1
+· timing the words of line 2
+· timing the words of line 3
+· timing the words of line 4
+· timing the words of line 5
+· timing the words of line 6
+· timing the words of line 7
+· timing the words of line 8
+· timing the words of line 9
+s9 = approved sign-off take, trimmed only
+{
+ "id": "ep05v3",
+ "source": "clone",
+ "standIn": false,
+ "voice": "Wesley (VoiceStudio voxcpm2, profile ca7acc09)",
+ "lines": [
+  {
+   "id": "s1",
+   "duration": 10.19,
+   "wpm": 124
+  },
+  {
+   "id": "s2",
+   "duration": 11.63,
+   "wpm": 150
+  },
+  {
+   "id": "s3",
+   "duration": 10.54,
+   "wpm": 142
+  },
+  {
+   "id": "s4",
+   "duration": 10.09,
+   "wpm": 131
+  },
+  {
+   "id": "s5",
+   "duration": 13.75,
+   "wpm": 127
+  },
+  {
+   "id": "s6",
+   "duration": 15.61,
+   "wpm": 131
+  },
+  {
+   "id": "s7",
+   "duration": 13.18,
+   "wpm": 137
+  },
+  {
+   "id": "s8",
+   "duration": 12.86,
+   "wpm": 149
+  },
+  {
+   "id": "s9",
+   "duration": 2.89,
+   "wpm": 104
+  }
+ ],
+ "warnings": [
+  "line s2: Whisper did not hear \"and\": retake that line"
+ ]
+}
+s1-0 141 wpm takes 124, 141
+s1-1 139 wpm takes 139
+s1-2 137 wpm takes 159, 179, 137
+s1-3 148 wpm takes 211, 229, 201, 148
+s2-0 159 wpm takes 159
+s2-1 139 wpm takes 139
+s2-2 196 wpm (OUT OF BAND) takes 227, 196, 238, 196, 202, 218
+s3-0 150 wpm takes 167, 164, 150
+s3-1 168 wpm (OUT OF BAND) takes 187, 178, 176, 197, 178, 168
+s3-2 155 wpm takes 204, 155
+s3-3 200 wpm (OUT OF BAND) takes 289, 246, 224, 223, 231, 223, 121, 200
+s4-0 151 wpm takes 118, 113, 122, 151
+s4-1 138 wpm takes 138
+s4-2 146 wpm takes 146
+s5-0 137 wpm takes 162, 157, 184, 137
+s5-1 132 wpm takes 174, 132
+s5-2 106 wpm (OUT OF BAND) takes 78, 81, 106, 74, 83, 65, 64, 93
+s5-3 159 wpm (OUT OF BAND) takes 196, 192, 159, 178, 162, 192
+s6-0 152 wpm takes 162, 121, 203, 206, 152
+s6-1 138 wpm takes 138
+s6-2 135 wpm takes 122, 122, 177, 135
+s6-3 148 wpm takes 216, 186, 207, 193, 176, 148
+s7-0 148 wpm takes 197, 212, 192, 168, 204, 148
+s7-1 162 wpm (OUT OF BAND) takes 224, 265, 201, 162, 188, 191
+s7-2 136 wpm takes 166, 196, 163, 167, 196, 136
+s8-0 145 wpm takes 165, 158, 166, 182, 145
+s8-1 163 wpm (OUT OF BAND) takes 171, 181, 188, 206, 175, 163
+s9-0 approved sign-off take

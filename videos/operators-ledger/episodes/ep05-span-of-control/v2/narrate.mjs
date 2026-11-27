@@ -15,21 +15,31 @@ const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'ep05v2-')); let n = 0; const 
 const ff = args => { const s = spawnSync(FFMPEG, ['-y', '-loglevel', 'error', ...args], { windowsHide: true }); if (s.status !== 0) throw new Error('ffmpeg: ' + String(s.stderr).slice(-200)); };
 // voiced seconds of a take: the same trim the engine applies, written as 16-bit mono 48 kHz so the length is the file size
 const voiced = f => { const t = f.replace('.wav', '-trim.wav'); ff(['-i', f, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse', '-ar', '48000', '-ac', '1', '-c:a', 'pcm_s16le', t]); return (fs.statSync(t).size - 44) / 96000; };
+// --redo=s1-3,s2-1 --lines=s1,s2: voice only those lines again (as ep05v2fix, then merged into ep05v2); the named sentences (line-sentence,
+// counted from 0) get six fresh takes and up to 20% stretch. A sentence with a "must hear" word keeps only takes where Whisper hears it
+// ("and" in "P and L", which the first passes swallowed).
+const REDO = new Set((process.argv.find(a => a.startsWith('--redo=')) || '').slice(7).split(',').filter(Boolean)), MUST = { 's2-1': 'and' };
+const ONLY = new Set((process.argv.find(a => a.startsWith('--lines=')) || '').slice(8).split(',').filter(Boolean)), NAR = path.resolve(MS, '..', '..', 'data', 'motion', 'narration');
+const ORDER = []; // the engine voices lines in order, sentences in order: the n-th request is ORDER[n]
 const realFetch = globalThis.fetch;
+const hears = async (f, word) => { const fd = new FormData(); fd.append('file', new Blob([fs.readFileSync(f)], { type: 'audio/wav' }), 'take.wav'); fd.append('model', 'Systran/faster-whisper-large-v3'); fd.append('response_format', 'verbose_json'); fd.append('language', 'en');
+  const r = await realFetch('http://127.0.0.1:3900/v1/audio/transcriptions', { method: 'POST', body: fd }); const j = await r.json(); return new RegExp(`\\b${word}\\b`, 'i').test(j.text || ''); };
 globalThis.fetch = async (url, opts) => {
   if (!String(url).endsWith('/v1/audio/speech')) return realFetch(url, opts);
-  const body = JSON.parse(opts.body), words = String(body.input).trim().split(/\s+/).length, takes = [];
-  for (let k = 0; k < TAKES; k++) {
-    const r = await realFetch(url, { ...opts, body: JSON.stringify({ ...body, seed: (body.seed ?? 7) + 101 * k }) });
+  const key = ORDER[n], redo = REDO.has(key);
+  const body = JSON.parse(opts.body), words = String(body.input).trim().split(/\s+/).length, takes = [], nt = redo ? 6 : TAKES, seed0 = (body.seed ?? 7) + (redo ? 1000 : 0);
+  for (let k = 0; k < nt; k++) {
+    const r = await realFetch(url, { ...opts, body: JSON.stringify({ ...body, seed: seed0 + 101 * k }) });
     if (!r.ok) { if (k === 0) return r; break; }
     const f = path.join(TMP, `s${n}-t${k}.wav`); fs.writeFileSync(f, Buffer.from(await r.arrayBuffer()));
-    const sec = voiced(f); takes.push({ f, sec, wpm: Math.round(60 * words / sec) });
-    if (takes.at(-1).wpm >= FLOOR && takes.at(-1).wpm <= 150) break; // a calm take: no need for more
+    const sec = voiced(f), t = { f, sec, wpm: Math.round(60 * words / sec), heard: MUST[key] ? await hears(f, MUST[key]) : true }; takes.push(t);
+    if (t.heard && t.wpm >= FLOOR && t.wpm <= 150) break; // a calm take: no need for more
   }
-  const ok = takes.filter(t => t.wpm >= FLOOR), pick = ok.length ? ok.reduce((a, b) => b.wpm < a.wpm ? b : a) : takes.reduce((a, b) => b.wpm > a.wpm ? b : a);
+  const pool = takes.some(t => t.heard) ? takes.filter(t => t.heard) : takes, ok = pool.filter(t => t.wpm >= FLOOR);
+  const pick = ok.length ? ok.reduce((a, b) => b.wpm < a.wpm ? b : a) : pool.reduce((a, b) => b.wpm > a.wpm ? b : a);
   let out = pick.f, tempo = 1;
-  if (pick.wpm > FAST) { tempo = Math.max(MAXSTRETCH, TARGET / pick.wpm); out = path.join(TMP, `s${n}-slow.wav`); ff(['-i', pick.f, '-af', `rubberband=tempo=${tempo.toFixed(3)}:pitchq=quality:formant=preserved`, '-ar', '48000', '-ac', '1', out]); }
-  log.push({ text: body.input, words, takes: takes.map(t => t.wpm), kept: takes.indexOf(pick), tempo: +tempo.toFixed(3), wpm: Math.round(pick.wpm * tempo) }); n++;
+  if (pick.wpm > FAST) { tempo = Math.max(redo ? 0.8 : MAXSTRETCH, TARGET / pick.wpm); out = path.join(TMP, `s${n}-slow.wav`); ff(['-i', pick.f, '-af', `rubberband=tempo=${tempo.toFixed(3)}:pitchq=quality:formant=preserved`, '-ar', '48000', '-ac', '1', out]); }
+  log.push({ key, text: body.input, words, takes: takes.map(t => t.wpm + (t.heard ? '' : '(no ' + MUST[key] + ')')), kept: takes.indexOf(pick), tempo: +tempo.toFixed(3), wpm: Math.round(pick.wpm * tempo) }); n++;
   return new Response(fs.readFileSync(out), { status: 200, headers: { 'content-type': 'audio/wav' } });
 };
 const { narrate } = await import(pathToFileURL(path.join(MS, 'voice.mjs')).href);
@@ -44,7 +54,15 @@ const lines = [
  ['s8', "Hire the second area manager at site seven. Your question for Monday: how many hours a week does each site really cost your ops manager?"],
  ['s9', "This is the Operator's Ledger."],
 ].map(([id, text]) => ({ id, text }));
-const r = await narrate({ id: 'ep05v2', lines, source: 'clone', series: 'ledger-fresh', onStep: s => console.log('·', s) });
-fs.writeFileSync(path.join(import.meta.dirname, 'takes.json'), JSON.stringify(log, null, 1));
+const todo = ONLY.size ? lines.filter(l => ONLY.has(l.id)) : lines;
+for (const l of todo) String(l.text).match(/[^.?!]+[.?!]+["”’]?|[^.?!]+$/g).map(s => s.trim()).filter(Boolean).forEach((_, i) => ORDER.push(`${l.id}-${i}`)); // the engine's own split
+const r = await narrate({ id: ONLY.size ? 'ep05v2fix' : 'ep05v2', lines: todo, source: 'clone', series: 'ledger-fresh', onStep: s => console.log('·', s) });
+fs.writeFileSync(path.join(import.meta.dirname, REDO.size ? 'takes-redo.json' : 'takes.json'), JSON.stringify(log, null, 1));
 fs.rmSync(TMP, { recursive: true, force: true });
+if (ONLY.size) { // merge the re-voiced lines into ep05v2: their wavs, word timings and meta rows
+  const A = path.join(NAR, 'ep05v2'), B = path.join(NAR, 'ep05v2fix'), wa = JSON.parse(fs.readFileSync(path.join(A, 'words.json'))), wb = JSON.parse(fs.readFileSync(path.join(B, 'words.json')));
+  const ma = JSON.parse(fs.readFileSync(path.join(A, 'meta.json'))), mb = JSON.parse(fs.readFileSync(path.join(B, 'meta.json')));
+  for (const id of ONLY) { fs.copyFileSync(path.join(B, id + '.wav'), path.join(A, id + '.wav')); wa[id] = wb[id]; const rows = ma.lines || ma; const i = rows.findIndex(x => x.id === id), nb = (mb.lines || mb).find(x => x.id === id); if (i >= 0 && nb) rows[i] = nb; }
+  fs.writeFileSync(path.join(A, 'words.json'), JSON.stringify(wa)); fs.writeFileSync(path.join(A, 'meta.json'), JSON.stringify(ma, null, 1)); console.log('merged', [...ONLY].join(','), 'into ep05v2');
+}
 console.log(JSON.stringify(r, null, 1));

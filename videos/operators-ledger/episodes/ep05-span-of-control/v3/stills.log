@@ -1,0 +1,167 @@
+· opening the composition
+· taking stills on the beat grid
+· checking every quarter second for overlapping text
+· synthesising the score
+· mixing the narration over the score
+· laying out the contact sheets
+{
+ "errors": [],
+ "warnings": [],
+ "checks": [
+  "23 stills taken on the beat grid",
+  "no overlapping text anywhere (checked every quarter second)",
+  "frame 0 is a finished, held picture",
+  "the page paints the same picture for the same moment",
+  "narration: Wesley (VoiceStudio voxcpm2, profile ca7acc09)",
+  "score synthesised: peak -2.3 dB, mean -13.7 dB",
+  "narration mixed over the score, music ducked under the voice, loudness finished to -15 LUFS"
+ ],
+ "dead": [],
+ "offBeatCuts": [],
+ "hardColourCuts": [],
+ "sheets": [
+  "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\contact-sheet-1.jpg",
+  "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\contact-sheet-2.jpg"
+ ],
+ "stills": [
+  {
+   "n": 1,
+   "t": 0,
+   "beat": 0,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-01-0.00s.png"
+  },
+  {
+   "n": 2,
+   "t": 0.3,
+   "beat": 0.5,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-02-0.30s.png"
+  },
+  {
+   "n": 3,
+   "t": 10.8,
+   "beat": 18,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-03-10.80s.png"
+  },
+  {
+   "n": 4,
+   "t": 11.1,
+   "beat": 18.5,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-04-11.10s.png"
+  },
+  {
+   "n": 5,
+   "t": 11.4,
+   "beat": 19,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-05-11.40s.png"
+  },
+  {
+   "n": 6,
+   "t": 21.9,
+   "beat": 36.5,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-06-21.90s.png"
+  },
+  {
+   "n": 7,
+   "t": 23.7,
+   "beat": 39.5,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-07-23.70s.png"
+  },
+  {
+   "n": 8,
+   "t": 24,
+   "beat": 40,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-08-24.00s.png"
+  },
+  {
+   "n": 9,
+   "t": 24.3,
+   "beat": 40.5,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-09-24.30s.png"
+  },
+  {
+   "n": 10,
+   "t": 32.7,
+   "beat": 54.5,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-10-32.70s.png"
+  },
+  {
+   "n": 11,
+   "t": 35.7,
+   "beat": 59.5,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-11-35.70s.png"
+  },
+  {
+   "n": 12,
+   "t": 36,
+   "beat": 60,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-12-36.00s.png"
+  },
+  {
+   "n": 13,
+   "t": 36.3,
+   "beat": 60.5,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-13-36.30s.png"
+  },
+  {
+   "n": 14,
+   "t": 43.8,
+   "beat": 73,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-14-43.80s.png"
+  },
+  {
+   "n": 15,
+   "t": 46.2,
+   "beat": 77,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-15-46.20s.png"
+  },
+  {
+   "n": 16,
+   "t": 46.5,
+   "beat": 77.5,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-16-46.50s.png"
+  },
+  {
+   "n": 17,
+   "t": 46.8,
+   "beat": 78,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-17-46.80s.png"
+  },
+  {
+   "n": 18,
+   "t": 54.6,
+   "beat": 91,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-18-54.60s.png"
+  },
+  {
+   "n": 19,
+   "t": 65.4,
+   "beat": 109,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-19-65.40s.png"
+  },
+  {
+   "n": 20,
+   "t": 76.5,
+   "beat": 127.5,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-20-76.50s.png"
+  },
+  {
+   "n": 21,
+   "t": 87.3,
+   "beat": 145.5,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-21-87.30s.png"
+  },
+  {
+   "n": 22,
+   "t": 98.1,
+   "beat": 163.5,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-22-98.10s.png"
+  },
+  {
+   "n": 23,
+   "t": 108.96666666666667,
+   "beat": 181.61,
+   "file": "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger05v3stills\\still-23-108.97s.png"
+  }
+ ],
+ "seconds": 77
+}

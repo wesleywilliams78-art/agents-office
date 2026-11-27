@@ -75,8 +75,9 @@ const ALIASES = {
   ltx: ['ltxlocal', 'ltx'], // the local video generator (connectors/ltx-local)
   higgsfield: ['higgsfield', 'higgfield'], territool: ['territool'],
   chrome: ['claudeinchrome', 'chrome', 'claudechrome', 'browser'],
-  telegram: ['telegram', 'plugintelegramtelegram', 'telegramsend'], // telegramsend: the desks' send-only connector (connectors/telegram-send)
+  telegram: ['telegram', 'plugintelegramtelegram', 'telegramsend', 'telegramchats'], // telegramsend: the desks' send-only connector (connectors/telegram-send) · telegramchats: Wesley's chats, read and draft only (connectors/telegram-chats, 27 Nov 2026)
   whatsapp: ['whatsapp', 'openbotwhatsapp'], // openbotwhatsapp: one fixed summary request into OpenBot (connectors/openbot-whatsapp)
+  outlook: ['outlook'], // connectors/outlook: classic Outlook, read and save drafts only (27 Nov 2026)
 };
 // which pods a known brand feeds (mirrors the demo's MCP_BY_DEPT)
 const DEPTS_BY_KEY = {
@@ -91,6 +92,7 @@ const DEPTS_BY_KEY = {
   chrome: DEPT_KEYS, // the owner's browser: every desk may need a web app
   telegram: ['emails'], // the Executive Assistant's channel — wired to the emails pod it leads
   whatsapp: ['emails'], // a summary only; the Emails desks review it and draft replies
+  outlook: ['emails'], // YSF Advisory and Qamaria mail and calendars: the Emails desks only
 };
 
 export const norm = s => String(s).toLowerCase().replace(/^claude\.ai\s+/, '').replace(/\s+mcp$/, '').replace(/[^a-z0-9]/g, '');
@@ -202,7 +204,8 @@ export function usable() { return servers.filter(s => s.status === 'connected' &
 // APPROVE); the owner sends it from Gmail. The send tools of every mail connector are refused at the CLI
 // (--disallowedTools beats --allowedTools), whatever the prompt says — the known Gmail names are listed even
 // before a run has reported the server's tools.
-const isMail = s => /mail|outlook|inbox/i.test(`${s.key || ''} ${s.name || ''} ${s.id || ''}`);
+const isMail = s => /mail|outlook|inbox|microsoft.?365|m365|office.?365|exchange/i.test(`${s.key || ''} ${s.name || ''} ${s.id || ''}`); // 27 Nov 2026: "Microsoft 365" did not match, so its send tools were not blocked
+export const isMailServer = isMail;
 const SENDS = /^(send|reply|forward)(_|$)|(^|_)send(_|$)/i;
 export function blockedTools() {
   const out = [];

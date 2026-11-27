@@ -1,0 +1,18 @@
+{
+ "issue": "06-finland",
+ "why": "Label the Aug 2023 Burger King count as Estimate, dated Aug 2023, wherever it prints",
+ "base": "videos/franchise-entry-report/issues/06-finland/revisions/2026-11-23T10-01-40-edit/issue.json",
+ "at": "2026-11-23T10:02:50.965Z",
+ "edits": [
+  {
+   "path": "rising.rows.1.evidence",
+   "find": "Burger King had 64 in Aug 2023",
+   "replace": "Burger King had 64 (Estimate, dated Aug 2023, from its Kokkola release; no later count found)"
+  },
+  {
+   "path": "days.method",
+   "find": "The Burger King and Taco Bell locators did not load",
+   "replace": "The Burger King count of 64 is an Estimate, dated Aug 2023. The Burger King and Taco Bell locators did not load"
+  }
+ ]
+}

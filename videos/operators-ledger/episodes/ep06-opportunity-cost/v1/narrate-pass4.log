@@ -1,0 +1,89 @@
+· voicing line 1 of 8
+· s1-0: 154 wpm of 1 takes
+· s1-1: 160 wpm of 20 takes
+· voicing line 2 of 8
+· s2-0: 143 wpm of 15 takes
+· s2-1: 205 wpm (OUT OF BAND) of 20 takes
+· s2-2: 219 wpm (OUT OF BAND) of 11 takes
+· voicing line 3 of 8
+· s3-0: 174 wpm of 1 takes
+· s3-1: 156 wpm of 2 takes
+· s3-2: 155 wpm of 1 takes
+· voicing line 4 of 8
+· s4-0: 167 wpm of 1 takes
+· s4-1: 168 wpm of 4 takes
+· s4-2: 161 wpm of 1 takes
+· s4-3: 147 wpm of 8 takes
+· voicing line 5 of 8
+· s5-0: 158 wpm of 1 takes
+· s5-1: 172 wpm of 1 takes
+· s5-2: 175 wpm (OUT OF BAND) of 8 takes
+· voicing line 6 of 8
+· s6-0: 187 wpm (OUT OF BAND) of 7 takes
+· s6-1: 165 wpm (NOT HEARD AS SCRIPTED: You pay £36 to win £150.) of 7 takes
+· s6-2: 147 wpm of 2 takes
+· s6-3: 179 wpm (OUT OF BAND) of 7 takes
+· s6-4: 188 wpm of 1 takes
+· voicing line 7 of 8
+· s7-0: 154 wpm of 1 takes
+· s7-1: 158 wpm of 1 takes
+· voicing line 8 of 8
+· softening the plosives
+· timing the words of line 1
+· timing the words of line 2
+· timing the words of line 3
+· timing the words of line 4
+· timing the words of line 5
+· timing the words of line 6
+· timing the words of line 7
+· timing the words of line 8
+s8 = approved sign-off take, byte for byte
+{
+ "id": "ep06v1",
+ "source": "clone",
+ "standIn": false,
+ "voice": "Wesley (VoiceStudio voxcpm2, profile ca7acc09)",
+ "lines": [
+  {
+   "id": "s1",
+   "duration": 5.75,
+   "wpm": 146
+  },
+  {
+   "id": "s2",
+   "duration": 9.09,
+   "wpm": 158
+  },
+  {
+   "id": "s3",
+   "duration": 11.07,
+   "wpm": 152
+  },
+  {
+   "id": "s4",
+   "duration": 14.53,
+   "wpm": 149
+  },
+  {
+   "id": "s5",
+   "duration": 9.01,
+   "wpm": 153
+  },
+  {
+   "id": "s6",
+   "duration": 17.52,
+   "wpm": 158
+  },
+  {
+   "id": "s7",
+   "duration": 9.25,
+   "wpm": 149
+  },
+  {
+   "id": "s8",
+   "duration": 2.89,
+   "wpm": 104
+  }
+ ],
+ "warnings": []
+}

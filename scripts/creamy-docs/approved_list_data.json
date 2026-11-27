@@ -1,0 +1,1667 @@
+{
+ "prods": [
+  {
+   "name": "Mini Love by Creamy",
+   "cat": "Mini waffles",
+   "keys": [
+    "wmix",
+    "nutella",
+    "straw",
+    "kiwi",
+    "blue",
+    "pine",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Oreo vs Biscoff",
+   "cat": "Mini waffles",
+   "keys": [
+    "wmix",
+    "wchoc",
+    "bsauce",
+    "oreo",
+    "biscoff",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Rocher vs Bueno",
+   "cat": "Mini waffles",
+   "keys": [
+    "wmix",
+    "mchoc",
+    "wchoc",
+    "bueno",
+    "ferrero",
+    "hazel",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "All Stars",
+   "cat": "Mini waffles",
+   "keys": [
+    "wmix",
+    "nutella",
+    "straw",
+    "wchoc",
+    "mchoc",
+    "oreo",
+    "brownie",
+    "ferrero",
+    "hazel",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Lotus Biscoff American Waffle",
+   "cat": "Waffles",
+   "keys": [
+    "wmix",
+    "bsauce",
+    "biscoff",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "The Waffle of Oreo Cookies",
+   "cat": "Waffles",
+   "keys": [
+    "wmix",
+    "wchoc",
+    "oreo",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Rocher Waffle",
+   "cat": "Waffles",
+   "keys": [
+    "wmix",
+    "mchoc",
+    "wchoc",
+    "ferrero",
+    "hazel",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Nutella Mess",
+   "cat": "Waffles",
+   "keys": [
+    "wmix",
+    "nutella",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Banoffee with Nutella",
+   "cat": "Waffles",
+   "keys": [
+    "wmix",
+    "nutella",
+    "banana",
+    "caramel",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Strawberry & Choc Indulgence",
+   "cat": "Waffles",
+   "keys": [
+    "wmix",
+    "mchoc",
+    "straw",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Strawberry Delight",
+   "cat": "Waffles",
+   "keys": [
+    "wmix",
+    "ssauce",
+    "straw",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Bueno Waffle",
+   "cat": "Waffles",
+   "keys": [
+    "wmix",
+    "mchoc",
+    "wchoc",
+    "bueno",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Melted Belgian White Chocolate Indulgence",
+   "cat": "Waffles",
+   "keys": [
+    "wmix",
+    "wchoc",
+    "straw",
+    "banana",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Fruitella",
+   "cat": "Waffles",
+   "keys": [
+    "wmix",
+    "nutella",
+    "straw",
+    "blue",
+    "rasp",
+    "banana",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Nutella & Fruit Kiss",
+   "cat": "Waffles",
+   "keys": [
+    "wmix",
+    "nutella",
+    "straw",
+    "kiwi",
+    "banana",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Waffle Meets Brownie",
+   "cat": "Waffles",
+   "keys": [
+    "wmix",
+    "wchoc",
+    "brownie",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "GF Choco Berry",
+   "cat": "Gluten-free waffles",
+   "keys": [
+    "gfmix",
+    "mchoc",
+    "straw",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "GF Choco Hazelnut",
+   "cat": "Gluten-free waffles",
+   "keys": [
+    "gfmix",
+    "mchoc",
+    "hazel",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "GF Nutella Dream",
+   "cat": "Gluten-free waffles",
+   "keys": [
+    "gfmix",
+    "nutella",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Lotus Biscoff Crepe",
+   "cat": "Crepes",
+   "keys": [
+    "cmix",
+    "bsauce",
+    "biscoff",
+    "cream",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Berry Pleasure Crepe",
+   "cat": "Crepes",
+   "keys": [
+    "cmix",
+    "nutella",
+    "straw",
+    "blue",
+    "rasp",
+    "banana",
+    "cream",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Crepe au Nutella",
+   "cat": "Crepes",
+   "keys": [
+    "cmix",
+    "nutella",
+    "cream",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Crepe au Oreo",
+   "cat": "Crepes",
+   "keys": [
+    "cmix",
+    "wchoc",
+    "oreo",
+    "cream",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Banana & Strawberry Crepe",
+   "cat": "Crepes",
+   "keys": [
+    "cmix",
+    "wchoc",
+    "straw",
+    "banana",
+    "cream",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Chocolate & Fresh Strawberry Crepe",
+   "cat": "Crepes",
+   "keys": [
+    "cmix",
+    "mchoc",
+    "straw",
+    "cream",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Nutellaberry",
+   "cat": "Crepes",
+   "keys": [
+    "cmix",
+    "nutella",
+    "straw",
+    "cream",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Crepe au Royale",
+   "cat": "Crepes",
+   "keys": [
+    "cmix",
+    "wchoc",
+    "mchoc",
+    "hazel",
+    "ferrero",
+    "cream",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Crepe de Bueno",
+   "cat": "Crepes",
+   "keys": [
+    "cmix",
+    "mchoc",
+    "wchoc",
+    "bueno",
+    "cream",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Cookie & Crunch",
+   "cat": "Cookie dough",
+   "keys": [
+    "cookie",
+    "cornfl",
+    "mchoc",
+    "wchoc",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Choc Chip Cookie Dough",
+   "cat": "Cookie dough",
+   "keys": [
+    "cookie",
+    "mchoc",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Hot Oreo Cookie Heaven",
+   "cat": "Cookie dough",
+   "keys": [
+    "cookie",
+    "wchoc",
+    "oreo",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Smarties All the Way",
+   "cat": "Cookie dough",
+   "keys": [
+    "cookie",
+    "wchoc",
+    "smarties",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Nutella Cookie",
+   "cat": "Cookie dough",
+   "keys": [
+    "cookie",
+    "nutella",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "White Chocolate & Raspberry Cookie",
+   "cat": "Cookie dough",
+   "keys": [
+    "cookie",
+    "wchoc",
+    "rasp",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Waffle of Dubai Chocolate",
+   "cat": "Dubai chocolate",
+   "keys": [
+    "wmix",
+    "mchoc",
+    "pcream",
+    "kunafa",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Crepe of Dubai Chocolate",
+   "cat": "Dubai chocolate",
+   "keys": [
+    "cmix",
+    "mchoc",
+    "pcream",
+    "kunafa",
+    "cream",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Cookie of Dubai Chocolate",
+   "cat": "Dubai chocolate",
+   "keys": [
+    "cookie",
+    "mchoc",
+    "pcream",
+    "kunafa",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Dubai Chocolate Strawberry Cup",
+   "cat": "Fruit cups",
+   "keys": [
+    "straw",
+    "mchoc",
+    "kunafa",
+    "pcream"
+   ]
+  },
+  {
+   "name": "Strawberry White Chocolate Cup",
+   "cat": "Fruit cups",
+   "keys": [
+    "straw",
+    "wchoc"
+   ]
+  },
+  {
+   "name": "Strawberry Chocolate Cup",
+   "cat": "Fruit cups",
+   "keys": [
+    "straw",
+    "mchoc"
+   ]
+  },
+  {
+   "name": "Oh So Creamy",
+   "cat": "American pancakes",
+   "keys": [
+    "pmix",
+    "vcream",
+    "straw",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Royal Pancake",
+   "cat": "American pancakes",
+   "keys": [
+    "pmix",
+    "mchoc",
+    "wchoc",
+    "hazel",
+    "ferrero",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Strawberry Dream",
+   "cat": "American pancakes",
+   "keys": [
+    "pmix",
+    "nutella",
+    "straw",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Berry King",
+   "cat": "American pancakes",
+   "keys": [
+    "pmix",
+    "nutella",
+    "straw",
+    "blue",
+    "rasp",
+    "vice",
+    "isugar"
+   ]
+  },
+  {
+   "name": "Banana Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "banana"
+   ]
+  },
+  {
+   "name": "Chocolate Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "cice",
+    "milk"
+   ]
+  },
+  {
+   "name": "Mango Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "mango"
+   ]
+  },
+  {
+   "name": "Pistachio Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "pice",
+    "milk"
+   ]
+  },
+  {
+   "name": "Vanilla Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk"
+   ]
+  },
+  {
+   "name": "Strawberry Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "sice",
+    "milk"
+   ]
+  },
+  {
+   "name": "Lotus Biscoff Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "biscoff"
+   ]
+  },
+  {
+   "name": "Kinder Bueno Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "bueno"
+   ]
+  },
+  {
+   "name": "Smash Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "smash"
+   ]
+  },
+  {
+   "name": "Daim Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "daim"
+   ]
+  },
+  {
+   "name": "Snickers Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "snickers"
+   ]
+  },
+  {
+   "name": "Twix Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "twix"
+   ]
+  },
+  {
+   "name": "Oreo Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "oreo"
+   ]
+  },
+  {
+   "name": "Coffee Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "coffee"
+   ]
+  },
+  {
+   "name": "Bubblegum Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "m_bubble"
+   ]
+  },
+  {
+   "name": "Ferrero Rocher Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "nutella",
+    "hazel"
+   ]
+  },
+  {
+   "name": "Nutella Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "nutella"
+   ]
+  },
+  {
+   "name": "Smarties Shake",
+   "cat": "Milkshakes",
+   "keys": [
+    "vice",
+    "milk",
+    "smarties"
+   ]
+  },
+  {
+   "name": "Watermelon Mojito",
+   "cat": "Mocktails",
+   "keys": [
+    "sprite",
+    "limej",
+    "m_water",
+    "lime",
+    "mint"
+   ]
+  },
+  {
+   "name": "Green Apple Mojito",
+   "cat": "Mocktails",
+   "keys": [
+    "sprite",
+    "limej",
+    "m_apple",
+    "lime",
+    "mint"
+   ]
+  },
+  {
+   "name": "Mojito",
+   "cat": "Mocktails",
+   "keys": [
+    "sprite",
+    "limej",
+    "bsugar",
+    "lime",
+    "mint"
+   ]
+  },
+  {
+   "name": "Strawberry Mojito",
+   "cat": "Mocktails",
+   "keys": [
+    "sprite",
+    "limej",
+    "m_straw",
+    "lime",
+    "mint"
+   ]
+  },
+  {
+   "name": "Mango Mojito",
+   "cat": "Mocktails",
+   "keys": [
+    "sprite",
+    "limej",
+    "m_mango",
+    "mango",
+    "lime",
+    "mint"
+   ]
+  },
+  {
+   "name": "Bubblegum Mojito",
+   "cat": "Mocktails",
+   "keys": [
+    "sprite",
+    "limej",
+    "m_bubble",
+    "lime",
+    "mint"
+   ]
+  },
+  {
+   "name": "Passion Fruit Mojito",
+   "cat": "Mocktails",
+   "keys": [
+    "sprite",
+    "limej",
+    "m_passion",
+    "lime",
+    "mint"
+   ]
+  },
+  {
+   "name": "Red Bull Original Mojito",
+   "cat": "Mocktails",
+   "keys": [
+    "power",
+    "m_lime",
+    "lime",
+    "mint"
+   ]
+  },
+  {
+   "name": "Red Bull Tropical Mojito",
+   "cat": "Mocktails",
+   "keys": [
+    "power",
+    "m_lime",
+    "lime",
+    "mint"
+   ]
+  },
+  {
+   "name": "Strawberry Red Bull Mojito",
+   "cat": "Mocktails",
+   "keys": [
+    "power",
+    "limej",
+    "m_straw",
+    "lime",
+    "mint"
+   ]
+  },
+  {
+   "name": "Red Bull Passion Fruit Mojito",
+   "cat": "Mocktails",
+   "keys": [
+    "power",
+    "limej",
+    "m_passion",
+    "lime",
+    "mint"
+   ]
+  },
+  {
+   "name": "Cherry Blossom Lemonade",
+   "cat": "Lemonades",
+   "keys": [
+    "m_lemon",
+    "m_cherry",
+    "lime"
+   ]
+  },
+  {
+   "name": "Immortal Flower Lemonade",
+   "cat": "Lemonades",
+   "keys": [
+    "m_lemon",
+    "m_immortal",
+    "lime"
+   ]
+  },
+  {
+   "name": "Rhubarb Lemonade",
+   "cat": "Lemonades",
+   "keys": [
+    "m_lemon",
+    "m_rhubarb",
+    "lime"
+   ]
+  },
+  {
+   "name": "Lemonade",
+   "cat": "Lemonades",
+   "keys": [
+    "m_lemon",
+    "lime"
+   ]
+  },
+  {
+   "name": "Pink Lemonade",
+   "cat": "Lemonades",
+   "keys": [
+    "m_lemon",
+    "m_straw",
+    "lime"
+   ]
+  },
+  {
+   "name": "Butterfly Peach Lemonade",
+   "cat": "Lemonades",
+   "keys": [
+    "m_lemon",
+    "m_peach",
+    "lime"
+   ]
+  }
+ ],
+ "ING": {
+  "wmix": [
+   "Waffle mix",
+   "Batters, doughs and mixes",
+   "Vaffelprinsen AS (mix and machine used as a pair)"
+  ],
+  "gfmix": [
+   "Gluten-free waffle mix",
+   "Batters, doughs and mixes",
+   ""
+  ],
+  "cmix": [
+   "Crepe mix",
+   "Batters, doughs and mixes",
+   "Vaffelprinsen AS (mix and machine used as a pair)"
+  ],
+  "pmix": [
+   "Pancake mix",
+   "Batters, doughs and mixes",
+   ""
+  ],
+  "cookie": [
+   "Cookie dough",
+   "Batters, doughs and mixes",
+   ""
+  ],
+  "vice": [
+   "Vanilla ice cream",
+   "Ice cream and dairy",
+   ""
+  ],
+  "cice": [
+   "Chocolate ice cream",
+   "Ice cream and dairy",
+   ""
+  ],
+  "pice": [
+   "Pistachio ice cream",
+   "Ice cream and dairy",
+   ""
+  ],
+  "sice": [
+   "Strawberry ice cream",
+   "Ice cream and dairy",
+   ""
+  ],
+  "milk": [
+   "Milk",
+   "Ice cream and dairy",
+   ""
+  ],
+  "cream": [
+   "Cream (whipped, \"krem\")",
+   "Ice cream and dairy",
+   "ASKO"
+  ],
+  "vcream": [
+   "Vanilla cream (vaniljekrem)",
+   "Ice cream and dairy",
+   ""
+  ],
+  "butter": [
+   "Waffle butter",
+   "Ice cream and dairy",
+   "ASKO"
+  ],
+  "mchoc": [
+   "Milk chocolate (sauce)",
+   "Chocolate, spreads and sauces",
+   "Creamy Drift AS (specified cocoa percentage)"
+  ],
+  "wchoc": [
+   "White chocolate (sauce)",
+   "Chocolate, spreads and sauces",
+   "Creamy Drift AS (specified cocoa percentage)"
+  ],
+  "nutella": [
+   "Nutella",
+   "Chocolate, spreads and sauces",
+   "Nutella"
+  ],
+  "pcream": [
+   "Pistachio cream (pistasjkrem)",
+   "Chocolate, spreads and sauces",
+   "Creamy Drift AS"
+  ],
+  "bsauce": [
+   "Biscoff sauce",
+   "Chocolate, spreads and sauces",
+   ""
+  ],
+  "caramel": [
+   "Caramel sauce",
+   "Chocolate, spreads and sauces",
+   ""
+  ],
+  "ssauce": [
+   "Strawberry sauce",
+   "Chocolate, spreads and sauces",
+   ""
+  ],
+  "mango": [
+   "Mango purée",
+   "Chocolate, spreads and sauces",
+   ""
+  ],
+  "isugar": [
+   "Icing sugar (melis)",
+   "Chocolate, spreads and sauces",
+   ""
+  ],
+  "bsugar": [
+   "Brown sugar",
+   "Chocolate, spreads and sauces",
+   ""
+  ],
+  "straw": [
+   "Strawberries",
+   "Fruit, berries and herbs",
+   ""
+  ],
+  "banana": [
+   "Banana",
+   "Fruit, berries and herbs",
+   ""
+  ],
+  "kiwi": [
+   "Kiwi",
+   "Fruit, berries and herbs",
+   ""
+  ],
+  "blue": [
+   "Blueberries",
+   "Fruit, berries and herbs",
+   ""
+  ],
+  "rasp": [
+   "Raspberries",
+   "Fruit, berries and herbs",
+   ""
+  ],
+  "pine": [
+   "Pineapple",
+   "Fruit, berries and herbs",
+   ""
+  ],
+  "coconut": [
+   "Coconut",
+   "Fruit, berries and herbs",
+   ""
+  ],
+  "lime": [
+   "Lime",
+   "Fruit, berries and herbs",
+   ""
+  ],
+  "mint": [
+   "Mint",
+   "Fruit, berries and herbs",
+   ""
+  ],
+  "limej": [
+   "Lime juice",
+   "Fruit, berries and herbs",
+   ""
+  ],
+  "hazel": [
+   "Hazelnuts",
+   "Biscuits, sweets and toppings",
+   ""
+  ],
+  "oreo": [
+   "Oreo",
+   "Biscuits, sweets and toppings",
+   ""
+  ],
+  "biscoff": [
+   "Lotus Biscoff biscuits",
+   "Biscuits, sweets and toppings",
+   ""
+  ],
+  "bueno": [
+   "Kinder Bueno",
+   "Biscuits, sweets and toppings",
+   ""
+  ],
+  "ferrero": [
+   "Ferrero Rocher",
+   "Biscuits, sweets and toppings",
+   ""
+  ],
+  "brownie": [
+   "Brownie",
+   "Biscuits, sweets and toppings",
+   ""
+  ],
+  "kunafa": [
+   "Kunafa",
+   "Biscuits, sweets and toppings",
+   ""
+  ],
+  "cornfl": [
+   "Corn flakes",
+   "Biscuits, sweets and toppings",
+   ""
+  ],
+  "smarties": [
+   "Smarties",
+   "Biscuits, sweets and toppings",
+   ""
+  ],
+  "daim": [
+   "Daim",
+   "Biscuits, sweets and toppings",
+   ""
+  ],
+  "snickers": [
+   "Snickers",
+   "Biscuits, sweets and toppings",
+   ""
+  ],
+  "twix": [
+   "Twix",
+   "Biscuits, sweets and toppings",
+   ""
+  ],
+  "smash": [
+   "Smash",
+   "Biscuits, sweets and toppings",
+   ""
+  ],
+  "sprite": [
+   "Sprite",
+   "Drinks and syrups",
+   ""
+  ],
+  "power": [
+   "Powerking energy drink (menu names say Red Bull)",
+   "Drinks and syrups",
+   ""
+  ],
+  "coffee": [
+   "Coffee (espresso shot)",
+   "Drinks and syrups",
+   ""
+  ],
+  "m_lemon": [
+   "Monin lemonade syrup",
+   "Drinks and syrups",
+   ""
+  ],
+  "m_lime": [
+   "Monin lime syrup",
+   "Drinks and syrups",
+   ""
+  ],
+  "m_water": [
+   "Monin watermelon syrup",
+   "Drinks and syrups",
+   ""
+  ],
+  "m_apple": [
+   "Monin green apple syrup",
+   "Drinks and syrups",
+   ""
+  ],
+  "m_straw": [
+   "Monin strawberry syrup",
+   "Drinks and syrups",
+   ""
+  ],
+  "m_mango": [
+   "Monin mango syrup",
+   "Drinks and syrups",
+   ""
+  ],
+  "m_bubble": [
+   "Monin bubblegum syrup",
+   "Drinks and syrups",
+   ""
+  ],
+  "m_passion": [
+   "Monin passion fruit syrup",
+   "Drinks and syrups",
+   ""
+  ],
+  "m_cherry": [
+   "Monin cherry blossom syrup",
+   "Drinks and syrups",
+   ""
+  ],
+  "m_immortal": [
+   "Monin immortal flower syrup",
+   "Drinks and syrups",
+   ""
+  ],
+  "m_rhubarb": [
+   "Monin rhubarb syrup",
+   "Drinks and syrups",
+   ""
+  ],
+  "m_peach": [
+   "Monin peach syrup",
+   "Drinks and syrups",
+   ""
+  ]
+ },
+ "used": {
+  "wmix": [
+   "Mini Love by Creamy",
+   "Oreo vs Biscoff",
+   "Rocher vs Bueno",
+   "All Stars",
+   "Lotus Biscoff American Waffle",
+   "The Waffle of Oreo Cookies",
+   "Rocher Waffle",
+   "Nutella Mess",
+   "Banoffee with Nutella",
+   "Strawberry & Choc Indulgence",
+   "Strawberry Delight",
+   "Bueno Waffle",
+   "Melted Belgian White Chocolate Indulgence",
+   "Fruitella",
+   "Nutella & Fruit Kiss",
+   "Waffle Meets Brownie",
+   "Waffle of Dubai Chocolate"
+  ],
+  "nutella": [
+   "Mini Love by Creamy",
+   "All Stars",
+   "Nutella Mess",
+   "Banoffee with Nutella",
+   "Fruitella",
+   "Nutella & Fruit Kiss",
+   "GF Nutella Dream",
+   "Berry Pleasure Crepe",
+   "Crepe au Nutella",
+   "Nutellaberry",
+   "Nutella Cookie",
+   "Strawberry Dream",
+   "Berry King",
+   "Ferrero Rocher Shake",
+   "Nutella Shake",
+   "Extra toppings"
+  ],
+  "straw": [
+   "Mini Love by Creamy",
+   "All Stars",
+   "Strawberry & Choc Indulgence",
+   "Strawberry Delight",
+   "Melted Belgian White Chocolate Indulgence",
+   "Fruitella",
+   "Nutella & Fruit Kiss",
+   "GF Choco Berry",
+   "Berry Pleasure Crepe",
+   "Banana & Strawberry Crepe",
+   "Chocolate & Fresh Strawberry Crepe",
+   "Nutellaberry",
+   "Dubai Chocolate Strawberry Cup",
+   "Strawberry White Chocolate Cup",
+   "Strawberry Chocolate Cup",
+   "Oh So Creamy",
+   "Strawberry Dream",
+   "Berry King",
+   "Extra toppings"
+  ],
+  "kiwi": [
+   "Mini Love by Creamy",
+   "Nutella & Fruit Kiss",
+   "Extra toppings"
+  ],
+  "blue": [
+   "Mini Love by Creamy",
+   "Fruitella",
+   "Berry Pleasure Crepe",
+   "Berry King",
+   "Extra toppings"
+  ],
+  "pine": [
+   "Mini Love by Creamy"
+  ],
+  "vice": [
+   "Mini Love by Creamy",
+   "Oreo vs Biscoff",
+   "Rocher vs Bueno",
+   "All Stars",
+   "Lotus Biscoff American Waffle",
+   "The Waffle of Oreo Cookies",
+   "Rocher Waffle",
+   "Nutella Mess",
+   "Banoffee with Nutella",
+   "Strawberry & Choc Indulgence",
+   "Strawberry Delight",
+   "Bueno Waffle",
+   "Melted Belgian White Chocolate Indulgence",
+   "Fruitella",
+   "Nutella & Fruit Kiss",
+   "Waffle Meets Brownie",
+   "GF Choco Berry",
+   "GF Choco Hazelnut",
+   "GF Nutella Dream",
+   "Cookie & Crunch",
+   "Choc Chip Cookie Dough",
+   "Hot Oreo Cookie Heaven",
+   "Smarties All the Way",
+   "Nutella Cookie",
+   "White Chocolate & Raspberry Cookie",
+   "Waffle of Dubai Chocolate",
+   "Cookie of Dubai Chocolate",
+   "Oh So Creamy",
+   "Royal Pancake",
+   "Strawberry Dream",
+   "Berry King",
+   "Banana Shake",
+   "Mango Shake",
+   "Vanilla Shake",
+   "Lotus Biscoff Shake",
+   "Kinder Bueno Shake",
+   "Smash Shake",
+   "Daim Shake",
+   "Snickers Shake",
+   "Twix Shake",
+   "Oreo Shake",
+   "Coffee Shake",
+   "Bubblegum Shake",
+   "Ferrero Rocher Shake",
+   "Nutella Shake",
+   "Smarties Shake",
+   "Extra toppings"
+  ],
+  "isugar": [
+   "Mini Love by Creamy",
+   "Oreo vs Biscoff",
+   "Rocher vs Bueno",
+   "All Stars",
+   "Lotus Biscoff American Waffle",
+   "The Waffle of Oreo Cookies",
+   "Rocher Waffle",
+   "Nutella Mess",
+   "Banoffee with Nutella",
+   "Strawberry & Choc Indulgence",
+   "Strawberry Delight",
+   "Bueno Waffle",
+   "Melted Belgian White Chocolate Indulgence",
+   "Fruitella",
+   "Nutella & Fruit Kiss",
+   "Waffle Meets Brownie",
+   "GF Choco Berry",
+   "GF Choco Hazelnut",
+   "GF Nutella Dream",
+   "Lotus Biscoff Crepe",
+   "Berry Pleasure Crepe",
+   "Crepe au Nutella",
+   "Crepe au Oreo",
+   "Banana & Strawberry Crepe",
+   "Chocolate & Fresh Strawberry Crepe",
+   "Nutellaberry",
+   "Crepe au Royale",
+   "Crepe de Bueno",
+   "Cookie & Crunch",
+   "Choc Chip Cookie Dough",
+   "Hot Oreo Cookie Heaven",
+   "Smarties All the Way",
+   "Nutella Cookie",
+   "White Chocolate & Raspberry Cookie",
+   "Waffle of Dubai Chocolate",
+   "Crepe of Dubai Chocolate",
+   "Cookie of Dubai Chocolate",
+   "Oh So Creamy",
+   "Royal Pancake",
+   "Strawberry Dream",
+   "Berry King"
+  ],
+  "wchoc": [
+   "Oreo vs Biscoff",
+   "Rocher vs Bueno",
+   "All Stars",
+   "The Waffle of Oreo Cookies",
+   "Rocher Waffle",
+   "Bueno Waffle",
+   "Melted Belgian White Chocolate Indulgence",
+   "Waffle Meets Brownie",
+   "Crepe au Oreo",
+   "Banana & Strawberry Crepe",
+   "Crepe au Royale",
+   "Crepe de Bueno",
+   "Cookie & Crunch",
+   "Hot Oreo Cookie Heaven",
+   "Smarties All the Way",
+   "White Chocolate & Raspberry Cookie",
+   "Strawberry White Chocolate Cup",
+   "Royal Pancake",
+   "Extra toppings"
+  ],
+  "bsauce": [
+   "Oreo vs Biscoff",
+   "Lotus Biscoff American Waffle",
+   "Lotus Biscoff Crepe"
+  ],
+  "oreo": [
+   "Oreo vs Biscoff",
+   "All Stars",
+   "The Waffle of Oreo Cookies",
+   "Crepe au Oreo",
+   "Hot Oreo Cookie Heaven",
+   "Oreo Shake",
+   "Extra toppings"
+  ],
+  "biscoff": [
+   "Oreo vs Biscoff",
+   "Lotus Biscoff American Waffle",
+   "Lotus Biscoff Crepe",
+   "Lotus Biscoff Shake"
+  ],
+  "mchoc": [
+   "Rocher vs Bueno",
+   "All Stars",
+   "Rocher Waffle",
+   "Strawberry & Choc Indulgence",
+   "Bueno Waffle",
+   "GF Choco Berry",
+   "GF Choco Hazelnut",
+   "Chocolate & Fresh Strawberry Crepe",
+   "Crepe au Royale",
+   "Crepe de Bueno",
+   "Cookie & Crunch",
+   "Choc Chip Cookie Dough",
+   "Waffle of Dubai Chocolate",
+   "Crepe of Dubai Chocolate",
+   "Cookie of Dubai Chocolate",
+   "Dubai Chocolate Strawberry Cup",
+   "Strawberry Chocolate Cup",
+   "Royal Pancake",
+   "Extra toppings"
+  ],
+  "bueno": [
+   "Rocher vs Bueno",
+   "Bueno Waffle",
+   "Crepe de Bueno",
+   "Kinder Bueno Shake",
+   "Extra toppings"
+  ],
+  "ferrero": [
+   "Rocher vs Bueno",
+   "All Stars",
+   "Rocher Waffle",
+   "Crepe au Royale",
+   "Royal Pancake",
+   "Extra toppings"
+  ],
+  "hazel": [
+   "Rocher vs Bueno",
+   "All Stars",
+   "Rocher Waffle",
+   "GF Choco Hazelnut",
+   "Crepe au Royale",
+   "Royal Pancake",
+   "Ferrero Rocher Shake",
+   "Extra toppings"
+  ],
+  "brownie": [
+   "All Stars",
+   "Waffle Meets Brownie"
+  ],
+  "banana": [
+   "Banoffee with Nutella",
+   "Melted Belgian White Chocolate Indulgence",
+   "Fruitella",
+   "Nutella & Fruit Kiss",
+   "Berry Pleasure Crepe",
+   "Banana & Strawberry Crepe",
+   "Banana Shake",
+   "Extra toppings"
+  ],
+  "caramel": [
+   "Banoffee with Nutella",
+   "Extra toppings"
+  ],
+  "ssauce": [
+   "Strawberry Delight",
+   "Extra toppings"
+  ],
+  "rasp": [
+   "Fruitella",
+   "Berry Pleasure Crepe",
+   "White Chocolate & Raspberry Cookie",
+   "Berry King",
+   "Extra toppings"
+  ],
+  "gfmix": [
+   "GF Choco Berry",
+   "GF Choco Hazelnut",
+   "GF Nutella Dream"
+  ],
+  "cmix": [
+   "Lotus Biscoff Crepe",
+   "Berry Pleasure Crepe",
+   "Crepe au Nutella",
+   "Crepe au Oreo",
+   "Banana & Strawberry Crepe",
+   "Chocolate & Fresh Strawberry Crepe",
+   "Nutellaberry",
+   "Crepe au Royale",
+   "Crepe de Bueno",
+   "Crepe of Dubai Chocolate"
+  ],
+  "cream": [
+   "Lotus Biscoff Crepe",
+   "Berry Pleasure Crepe",
+   "Crepe au Nutella",
+   "Crepe au Oreo",
+   "Banana & Strawberry Crepe",
+   "Chocolate & Fresh Strawberry Crepe",
+   "Nutellaberry",
+   "Crepe au Royale",
+   "Crepe de Bueno",
+   "Crepe of Dubai Chocolate",
+   "Extra toppings"
+  ],
+  "cookie": [
+   "Cookie & Crunch",
+   "Choc Chip Cookie Dough",
+   "Hot Oreo Cookie Heaven",
+   "Smarties All the Way",
+   "Nutella Cookie",
+   "White Chocolate & Raspberry Cookie",
+   "Cookie of Dubai Chocolate"
+  ],
+  "cornfl": [
+   "Cookie & Crunch"
+  ],
+  "smarties": [
+   "Smarties All the Way",
+   "Smarties Shake",
+   "Extra toppings"
+  ],
+  "pcream": [
+   "Waffle of Dubai Chocolate",
+   "Crepe of Dubai Chocolate",
+   "Cookie of Dubai Chocolate",
+   "Dubai Chocolate Strawberry Cup",
+   "Extra toppings"
+  ],
+  "kunafa": [
+   "Waffle of Dubai Chocolate",
+   "Crepe of Dubai Chocolate",
+   "Cookie of Dubai Chocolate",
+   "Dubai Chocolate Strawberry Cup"
+  ],
+  "pmix": [
+   "Oh So Creamy",
+   "Royal Pancake",
+   "Strawberry Dream",
+   "Berry King"
+  ],
+  "vcream": [
+   "Oh So Creamy"
+  ],
+  "milk": [
+   "Banana Shake",
+   "Chocolate Shake",
+   "Mango Shake",
+   "Pistachio Shake",
+   "Vanilla Shake",
+   "Strawberry Shake",
+   "Lotus Biscoff Shake",
+   "Kinder Bueno Shake",
+   "Smash Shake",
+   "Daim Shake",
+   "Snickers Shake",
+   "Twix Shake",
+   "Oreo Shake",
+   "Coffee Shake",
+   "Bubblegum Shake",
+   "Ferrero Rocher Shake",
+   "Nutella Shake",
+   "Smarties Shake"
+  ],
+  "cice": [
+   "Chocolate Shake"
+  ],
+  "mango": [
+   "Mango Shake",
+   "Mango Mojito"
+  ],
+  "pice": [
+   "Pistachio Shake"
+  ],
+  "sice": [
+   "Strawberry Shake"
+  ],
+  "smash": [
+   "Smash Shake"
+  ],
+  "daim": [
+   "Daim Shake"
+  ],
+  "snickers": [
+   "Snickers Shake"
+  ],
+  "twix": [
+   "Twix Shake"
+  ],
+  "coffee": [
+   "Coffee Shake"
+  ],
+  "m_bubble": [
+   "Bubblegum Shake",
+   "Bubblegum Mojito"
+  ],
+  "sprite": [
+   "Watermelon Mojito",
+   "Green Apple Mojito",
+   "Mojito",
+   "Strawberry Mojito",
+   "Mango Mojito",
+   "Bubblegum Mojito",
+   "Passion Fruit Mojito"
+  ],
+  "limej": [
+   "Watermelon Mojito",
+   "Green Apple Mojito",
+   "Mojito",
+   "Strawberry Mojito",
+   "Mango Mojito",
+   "Bubblegum Mojito",
+   "Passion Fruit Mojito",
+   "Strawberry Red Bull Mojito",
+   "Red Bull Passion Fruit Mojito"
+  ],
+  "m_water": [
+   "Watermelon Mojito"
+  ],
+  "lime": [
+   "Watermelon Mojito",
+   "Green Apple Mojito",
+   "Mojito",
+   "Strawberry Mojito",
+   "Mango Mojito",
+   "Bubblegum Mojito",
+   "Passion Fruit Mojito",
+   "Red Bull Original Mojito",
+   "Red Bull Tropical Mojito",
+   "Strawberry Red Bull Mojito",
+   "Red Bull Passion Fruit Mojito",
+   "Cherry Blossom Lemonade",
+   "Immortal Flower Lemonade",
+   "Rhubarb Lemonade",
+   "Lemonade",
+   "Pink Lemonade",
+   "Butterfly Peach Lemonade"
+  ],
+  "mint": [
+   "Watermelon Mojito",
+   "Green Apple Mojito",
+   "Mojito",
+   "Strawberry Mojito",
+   "Mango Mojito",
+   "Bubblegum Mojito",
+   "Passion Fruit Mojito",
+   "Red Bull Original Mojito",
+   "Red Bull Tropical Mojito",
+   "Strawberry Red Bull Mojito",
+   "Red Bull Passion Fruit Mojito"
+  ],
+  "m_apple": [
+   "Green Apple Mojito"
+  ],
+  "bsugar": [
+   "Mojito"
+  ],
+  "m_straw": [
+   "Strawberry Mojito",
+   "Strawberry Red Bull Mojito",
+   "Pink Lemonade"
+  ],
+  "m_mango": [
+   "Mango Mojito"
+  ],
+  "m_passion": [
+   "Passion Fruit Mojito",
+   "Red Bull Passion Fruit Mojito"
+  ],
+  "power": [
+   "Red Bull Original Mojito",
+   "Red Bull Tropical Mojito",
+   "Strawberry Red Bull Mojito",
+   "Red Bull Passion Fruit Mojito"
+  ],
+  "m_lime": [
+   "Red Bull Original Mojito",
+   "Red Bull Tropical Mojito"
+  ],
+  "m_lemon": [
+   "Cherry Blossom Lemonade",
+   "Immortal Flower Lemonade",
+   "Rhubarb Lemonade",
+   "Lemonade",
+   "Pink Lemonade",
+   "Butterfly Peach Lemonade"
+  ],
+  "m_cherry": [
+   "Cherry Blossom Lemonade"
+  ],
+  "m_immortal": [
+   "Immortal Flower Lemonade"
+  ],
+  "m_rhubarb": [
+   "Rhubarb Lemonade"
+  ],
+  "m_peach": [
+   "Butterfly Peach Lemonade"
+  ],
+  "coconut": [
+   "Extra toppings"
+  ],
+  "butter": [
+   "Waffle preparation (not on the recipe cards)"
+  ]
+ }
+}

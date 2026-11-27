@@ -1,0 +1,13 @@
+{
+ "issue": "06-finland",
+ "why": "Page 4 intro said three gaps are Thin on unit counts; only two are tagged Thin evidence.",
+ "base": "videos/franchise-entry-report/issues/06-finland/issue.json",
+ "at": "2026-11-26T09:46:39.038Z",
+ "edits": [
+  {
+   "path": "white.intro",
+   "find": "Three are Thin",
+   "replace": "Two are Thin"
+  }
+ ]
+}

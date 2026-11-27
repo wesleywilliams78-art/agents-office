@@ -27,7 +27,7 @@ export const STYLES = {
   impact: { transition: 'push', textMotion: 'kinetic', backdrop: 'ridges' }, // a different entrance per card, drifting mountains: the Reel look
 };
 
-const BONE = '#F3F2F2', INK = '#201E1D';
+const BONE = '#F3F2F2', INK = '#201E1D', DEEP_RED = '#B6240E'; // DEEP_RED: the brand's red for small text on bone (brand-visual-system)
 /** The brand's grounds. With a report palette (Franchise Entry Report, read from its issue.json by palette.mjs): bone and ink take the report's
  *  colours for figures and emphasis, and a "country" ground is the report's cover (country colour, bone type, second flag colour as the accent
  *  and the mountains). Nothing here is typed from memory: change a colour in the report and the slides follow. */
@@ -87,7 +87,7 @@ export function normalise(input) {
   const music = s.music && (s.music.file || s.music.prompt) ? { file: s.music.file ? String(s.music.file) : undefined, prompt: s.music.prompt ? String(s.music.prompt).slice(0, 500) : undefined, volume: Math.min(1, Math.max(0.05, s.music.volume ?? 0.25)) } : undefined;
   const voice = vIn ? { voice: vIn.voice || 'wesley', speed: Math.min(1.25, Math.max(0.8, vIn.speed ?? 1)) } : undefined;
   const captions = s.captions ?? (!!voice && out.some(c => c.say && plain(c.say).trim() !== plain(c.text).trim()));
-  return { spec: { deliver, title: String(s.title || 'video').slice(0, 80), brand: s.brand || 'wrw', report: palette?.ref, palette, format, cards: out, logo: s.logo === 'none' ? 'none' : 'auto', style: s.style || 'calm', transition, textMotion, backdrop: s.backdrop || st.backdrop, overlap, align: s.align === 'center' || s.align === 'left' ? s.align : brand?.align || 'left', fade: Math.min(1.2, Math.max(0.2, s.fade ?? 0.5)), music, voice, captions: !!(voice && captions), totalSeconds: total } };
+  return { spec: { readable: s.readable === true, deliver, title: String(s.title || 'video').slice(0, 80), brand: s.brand || 'wrw', report: palette?.ref, palette, format, cards: out, logo: s.logo === 'none' ? 'none' : 'auto', style: s.style || 'calm', transition, textMotion, backdrop: s.backdrop || st.backdrop, overlap, align: s.align === 'center' || s.align === 'left' ? s.align : brand?.align || 'left', fade: Math.min(1.2, Math.max(0.2, s.fade ?? 0.5)), music, voice, captions: !!(voice && captions), totalSeconds: total } };
 }
 
 /** The timing of one card: when it starts, when its words start, and when everything on it has settled (measure and still time). */
@@ -136,6 +136,10 @@ export function writeProject(spec, dir, scale = 1) {
   spec.cards.forEach((c, i) => {
     const g = T.grounds[c.ground], id = 's' + (i + 1), tg = cardTiming(spec, i), t = tg.start, f = spec.fade;
     const accent = contrast(g.accent, g.bg) >= 3 ? g.accent : g.fg;
+    // readable (opt-in, `readable: true` on the spec): small text reaches 4.5:1, the block sits lower and the figure is bigger
+    const R = spec.readable === true, small = R && contrast(accent, g.bg) < 4.5 ? (contrast(DEEP_RED, g.bg) >= 4.5 ? DEEP_RED : g.fg) : accent;
+    const subInk = R && contrast(g.fg, g.bg) < 4.5 && contrast(INK, g.bg) >= 4.5 ? INK : g.fg;
+    const ro = R ? { small, subInk, top: 200 } : null;
     const size = fit(c.text, boxW, boxH, display.family, scale, g.caps);
     const logo = spec.logo !== 'none' && g.logo ? `<img class="logo" src="assets/${g.logo}" alt="" style="left:${F.side}px;top:${logoTop}px;width:${logoW}px">` : spec.logo !== 'none' && g.wordmark ? `<div class="logo wordmark" style="left:${F.side}px;top:${logoTop}px;color:${g.accent}">creamy</div>` : '';
     const dur = c.seconds + (ov && i < last ? ov : 0);
@@ -143,15 +147,15 @@ export function writeProject(spec, dir, scale = 1) {
     if (c.art) { const ext = path.extname(c.art).toLowerCase(), name = `art-${i + 1}${ext}`; fs.copyFileSync(c.art, path.join(dir, 'assets', name)); const v = T.veil ?? 0.6; bgCss = `linear-gradient(rgba(12,9,6,${v}),rgba(12,9,6,${Math.min(0.95, v + 0.25)})), url(assets/${name}) ${c.artPos || 'center'} / cover ${g.bg}`; }
     const back = spec.backdrop === 'ridges' && g.ridges !== false ? ridges(id, g, F, t, dur) : { html: '', js: '' };
     let body = '', bodyJs = '';
-    if (c.kind === 'stat') { const k = statKind(id, c, g, F, tg.ts, c.seconds, accent, scale, capSpace); body = k.html; bodyJs = k.js; }
+    if (c.kind === 'stat') { const k = statKind(id, c, g, F, tg.ts, c.seconds, accent, scale, capSpace, ro); body = k.html; bodyJs = k.js; }
     else if (c.kind === 'waterfall') { const k = waterfallKind(id, c, g, F, tg.ts, c.seconds, accent, capSpace); body = k.html; bodyJs = k.js; }
     else {
       body = `
-        <div class="stack" style="left:${F.side}px;top:${F.top}px;width:${boxW}px;height:${F.h - F.top - F.bottom - capSpace}px;text-align:${spec.align}">
-          ${c.kicker ? `<div class="kicker" style="color:${accent}">${esc(c.kicker)}</div>` : ''}
+        <div class="stack" style="left:${F.side}px;top:${ro ? ro.top : F.top}px;width:${boxW}px;height:${F.h - (ro ? ro.top : F.top) - F.bottom - capSpace}px;text-align:${spec.align}">
+          ${c.kicker ? `<div class="kicker" style="color:${small}">${esc(c.kicker)}</div>` : ''}
           <div class="txt" style="font-size:${size}px${g.caps ? ';text-transform:uppercase;letter-spacing:0.14em' : ''}">${tm === 'words' ? wordsHtml(c.text) : emHtml(c.text)}</div>
           ${g.rule ? '<i class="rule"></i>' : ''}
-          ${c.sub ? `<div class="sub">${esc(c.sub)}</div>` : ''}
+          ${c.sub ? `<div class="sub"${ro ? ` style="color:${ro.subInk};opacity:1;font-size:${Math.round(F.w * 0.032)}px"` : ''}>${esc(c.sub)}</div>` : ''}
         </div>`;
       if (c.kicker) bodyJs += `
       tl.fromTo("#${id} .kicker", { opacity: 0 }, { opacity: 1, duration: ${f}, ease: "power1.out" }, ${at(tg.ts - 0.1)});`;
@@ -240,6 +244,11 @@ export function writeProject(spec, dir, scale = 1) {
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });${js}
       window.__timelines["main"] = tl;
+      // text-wrap: balance only works up to about six lines; a longer quote falls back to greedy wrapping and can end on one word alone.
+      // Past six lines, narrow that card's text block (never the type size, margins or words) until the last line holds more than a single word.
+      const lastLine = el => { const r = document.createRange(); r.selectNodeContents(el); const rs = [...r.getClientRects()].filter(x => x.width > 1), top = Math.max(...rs.map(x => x.top)); const l = rs.filter(x => Math.abs(x.top - top) < 4); return { lines: new Set(rs.map(x => Math.round(x.top / 8))).size, w: Math.max(...l.map(x => x.right)) - Math.min(...l.map(x => x.left)) }; };
+      const fixLong = () => document.querySelectorAll(".txt").forEach(el => { el.style.maxWidth = ""; el.style.textWrap = "balance"; const full = el.getBoundingClientRect().width, base = lastLine(el); if (base.lines <= 6 || base.w >= full * 0.3) return; for (let cut = 12; cut <= full * 0.2; cut += 12) { el.style.maxWidth = (full - cut) + "px"; const t = lastLine(el); if (t.lines > base.lines) { el.style.maxWidth = ""; return; } if (t.w >= (full - cut) * 0.3) return; } el.style.maxWidth = ""; });
+      fixLong(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixLong);
     </script>
   </body>
 </html>

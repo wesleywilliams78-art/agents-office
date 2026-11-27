@@ -40,6 +40,7 @@ Colours: **anything tied to the country uses the flag's exact colours**: the fla
   - Pexels first, Pixabay second.
   - Use 4K vertical, or 4K landscape cropped to 1215×2160 (or tighter, so the landmark sits below the caption).
   - Four shots per reel (two per place) plus one spare per place.
+  - **Downloading (21 Nov 2026): never curl or the web reader on a Pexels page, they get a Cloudflare 403.** Open each clip page in Claude in Chrome (`navigate`), read the title and creator from the page, and pull the file links from the page HTML with `javascript_tool` (`document.documentElement.outerHTML.match(/https:\/\/videos\.pexels\.com\/video-files\/<id>\/[^"'\\ ]+/g)`, strip the query string from what you return, or the tool blocks the result). The `videos.pexels.com` file links then download with plain `curl`. The pages no longer carry `__NEXT_DATA__`. If Chrome is not connected, say so and stop; do not try other routes.
   - Write the shortlist with links, creators, sizes, lengths and licences. **Wesley approves every download.**
   - Keep the licence record beside the reels.
 - **Frames:**

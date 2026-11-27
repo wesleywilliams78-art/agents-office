@@ -466,7 +466,15 @@ await step('project trackers: open actions are sorted into overdue, due (14 days
   if (ids('overdue') !== '1' || ids('due') !== '2,3' || ids('next') !== '4,6') throw new Error('cards wrong: ' + ['overdue', 'due', 'next'].map(k => k + '=' + ids(k)).join(' '));
   if (v.open !== 6 || v.undated !== 2 || v.overdue[0].days !== -25 || v.due[0].waitingOn !== '') throw new Error('counts or cleaning wrong: ' + JSON.stringify([v.open, v.undated, v.overdue[0].days, v.due[0].waitingOn]));
   if (t.parseDate('TBC') !== null || t.parseDate('28-Aug-26').toISOString().slice(0, 10) !== '2026-08-28') throw new Error('date parsing wrong');
-  return 'overdue 1 · due 2 · up next 2 · the completed and the parked-undated rows are left out · "None" is not an owner to wait on';
+  const d = t.classify([{ id: '8', action: 'Delivered, unused', status: 'Delivered - not in use', target: '1-Sep-2026' }], new Date(2026, 9, 17));
+  if (d.open || d.overdue.length || d.due.length || d.next.length) throw new Error('a delivered-not-in-use row was counted as open: ' + JSON.stringify(d));
+  const pv = (await import('./plans.mjs')).view({ startCol: true, endCol: true, rows: [{ id: '1', phase: 'P', task: 'x', start: '2026-09-01', end: '2026-09-02', status: 'Delivered - not in use' }] }, new Date(2026, 9, 17));
+  if (pv.overdue || pv.done !== 1) throw new Error('a delivered-not-in-use plan row was counted as overdue');
+  const h = t.classify(['Parked', 'Blocked', 'On Hold'].map((status, i) => ({ id: String(i), action: status, status, target: '1-Sep-2026' })).concat({ id: '9', action: 'parked by horizon', status: 'Not Started', horizon: 'Parked', target: '20-Oct-2026' }), new Date(2026, 9, 17));
+  if (h.open !== 4 || h.overdue.length || h.due.length || h.next.length) throw new Error('a parked, blocked or on-hold row was counted as live: ' + JSON.stringify(h));
+  const bp = (await import('./plans.mjs')).view({ startCol: true, endCol: true, rows: [{ id: '1', phase: 'P', task: 'x', start: '2026-09-01', end: '2026-09-02', status: 'Blocked', milestone: true }] }, new Date(2026, 9, 17));
+  if (bp.overdue || bp.done || bp.nextMilestone) throw new Error('a blocked plan row was counted as live');
+  return 'overdue 1 · due 2 · up next 2 · the completed and the parked-undated rows are left out · delivered, parked, blocked and on-hold rows are never overdue · "None" is not an owner to wait on';
 });
 await step('handoffs: a HANDOFF block is parsed, resolved to a seat by id or name, removed from the result, and an unknown seat is refused', async () => {
   const h = await import('./handoff.mjs'); const { loadRoster } = await import('./roster.mjs'); const agents = loadRoster().agents;
@@ -566,12 +574,14 @@ await step('restart recovery: a task left running by a restart starts again, one
   const { recover } = await import('./recover.mjs');
   const list = [{ id: 'a', state: 'doing', title: 'First pass' }, { id: 'b', state: 'doing', title: 'After the OK', draft: 'x', waitingAt: 1 },
     { id: 'c', state: 'waiting', title: 'Waiting' }, { id: 'd', state: 'done', title: 'Done' }, { id: 'e', state: 'doing', title: 'Team', team: { pieces: [{ state: 'doing' }, { state: 'done' }] } },
-    { id: 'f', state: 'next', title: 'Queued, never started' }, { id: 'g', state: 'next', title: 'A team piece', piece: 'x' }, { id: 'h', state: 'next', title: 'Restarted earlier, never ran again', startedAt: 1 }];
+    { id: 'f', state: 'next', title: 'Queued, never started' }, { id: 'g', state: 'next', title: 'A team piece', piece: 'x' }, { id: 'h', state: 'next', title: 'Restarted earlier, never ran again', startedAt: 1 },
+    { id: 'i', state: 'waiting', title: 'Approved, still queued', queuedAt: 1, queuedRun: { approve: true } }, { id: 'j', state: 'waiting', title: 'Queued, no record', queuedAt: 1 }];
   const r = recover(list);
-  if (r.requeue.join() !== 'a,e,f,h' || r.held.join() !== 'b') throw new Error('wrong sort: ' + JSON.stringify(r));
+  if (r.requeue.join() !== 'a,e,f,h,i' || r.held.join() !== 'b,j') throw new Error('wrong sort: ' + JSON.stringify(r));
+  if (list[8].state !== 'waiting' || !list[8].queuedAt || list[9].queuedAt || !/Answer it again/.test(list[9].ask)) throw new Error('queued approvals wrong');
   if (list[0].state !== 'next' || list[1].state !== 'waiting' || !/restarted/.test(list[1].ask) || list[2].state !== 'waiting' || list[3].state !== 'done') throw new Error('states wrong');
   if (list[4].team.pieces[0].state !== 'next' || list[4].team.pieces[1].state !== 'done') throw new Error('team pieces wrong');
-  return 'a first-pass task restarts · one past the OK is held · waiting and done tasks untouched · a team piece resets';
+  return 'a first-pass task restarts · one past the OK is held · a queued approval still runs · waiting and done tasks untouched · a team piece resets';
 });
 await step('matrix: closing a card with an answer keeps it, and the extractor is told to treat it as a fact', async () => {
   const aios = await import('./aios.mjs');
@@ -1046,6 +1056,64 @@ await step('connectors: claude mcp list parses', async () => {
   if (l[0].id !== 'claude_ai_Gmail' || l[0].key !== 'gmail' || l[0].status !== 'connected') throw new Error('gmail: ' + JSON.stringify(l[0]));
   if (l[1].status !== 'needs-auth' || l[1].key !== 'meta') throw new Error('meta: ' + JSON.stringify(l[1]));
   if (l[2].depts.length !== 2) throw new Error('playwright depts: ' + l[2].depts);
+});
+// 27 Nov 2026, Wesley: the Emails desks read Outlook and draft, "they should just not be able to send"
+await step('outlook connector: read and draft only (no send, forward, delete, move, meeting answer or script call in its code), fixed tools, Emails only, and the send tools of every mail connector are blocked, Microsoft 365 included', async () => {
+  const dir = path.join(ROOT, 'connectors', 'outlook'), files = fs.readdirSync(dir).sort();
+  if (files.join(',') !== 'mcp.mjs,outlook.ps1') throw new Error('connectors/outlook holds ' + files.join(', ') + '; only mcp.mjs and outlook.ps1 are checked, so any other file must be added to this check');
+  const bad = [];
+  for (const f of files) fs.readFileSync(path.join(dir, f), 'utf8').split(/\r?\n/).forEach((l, i) => {
+    const code = f.endsWith('.ps1') ? l.replace(/#.*$/, '') : l.replace(/\/\/.*$/, '');
+    if (/\.(Send|SendAndReceive|Forward|Delete|PermanentlyDelete|Respond|Move|Display|Execute|ExecuteMso|Accept|Decline)\s*\(|Invoke-Expression|\biex\b|Start-Process|Invoke-Command|Add-Type|\[scriptblock\]::Create|\.UnRead\s*=(?!=)/i.test(code)) bad.push(`${f}:${i + 1}`);
+  });
+  if (bad.length) throw new Error('a call outside read-and-draft at ' + bad.join(', '));
+  const js = fs.readFileSync(path.join(dir, 'mcp.mjs'), 'utf8');
+  if ((js.match(/\bspawn\(/g) || []).length !== 1 || !js.includes("spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', PS1, verb]")) throw new Error('mcp.mjs must start only outlook.ps1, with one fixed verb');
+  const verbs = /ValidateSet\(([^)]*)\)/.exec(fs.readFileSync(path.join(dir, 'outlook.ps1'), 'utf8'))?.[1].replace(/['\s]/g, '');
+  if (verbs !== 'accounts,list,read,calendar,draft,attachment') throw new Error('outlook.ps1 verbs: ' + verbs);
+  const { TOOLS } = await import('./connectors/outlook/mcp.mjs');
+  const names = TOOLS.map(t => t.name).join(',');
+  if (names !== 'list_accounts,list_mail,read_mail,list_calendar,save_draft,save_attachment') throw new Error('tools: ' + names);
+  const m = await import('./mcp.mjs?outlook-check');
+  m.fromInit({ mcp_servers: [{ name: 'claude.ai Microsoft 365', status: 'connected' }, { name: 'outlook', status: 'connected' }], tools: ['mcp__claude_ai_Microsoft_365__send_email', 'mcp__claude_ai_Microsoft_365__search_email', 'mcp__outlook__save_draft', 'mcp__outlook__read_mail'] });
+  const blocked = m.blockedTools();
+  if (!blocked.includes('mcp__claude_ai_Microsoft_365__send_email')) throw new Error('Microsoft 365 send_email is not blocked: ' + blocked.join(', '));
+  if (blocked.some(t => /search_email|save_draft|read_mail/.test(t))) throw new Error('a read or draft tool is blocked: ' + blocked.join(', '));
+  const o = m.list().find(s => s.id === 'outlook');
+  if (o.depts.join(',') !== 'emails') throw new Error('outlook is wired to ' + o.depts.join(', '));
+  return `${TOOLS.length} tools, 6 verbs, ${blocked.length} send tools blocked`;
+});
+// 27 Nov 2026, Wesley: Terry reads the Telegram chats he picks and saves drafts; the office never sends
+await step('telegram-chats connector: read and draft only (no send, forward, edit, delete, react, join or mark-read in its code), a fixed list of Telegram methods with every other one refused, three tools, Communications only', async () => {
+  const dir = path.join(ROOT, 'connectors', 'telegram-chats'), files = fs.readdirSync(dir).filter(f => f !== 'node_modules').sort();
+  if (files.join(',') !== 'mcp.mjs,package-lock.json,package.json,setup.mjs') throw new Error('connectors/telegram-chats holds ' + files.join(', ') + '; only mcp.mjs and setup.mjs are checked, so any other file must be added to this check');
+  const bad = [];
+  for (const f of ['mcp.mjs', 'setup.mjs']) fs.readFileSync(path.join(dir, f), 'utf8').split(/\r?\n/).forEach((l, i) => {
+    const code = l.replace(/\/\/.*$/, '');
+    if (/\.(send\w*|forward\w*|edit\w*|delete\w*|markAsRead|pinMessage|kickParticipant|editAdmin)\s*\(|Api\.(messages\.(Send|Forward|Edit|Delete|Read|Report|Import|SendReaction)|channels\.(Join|Leave|Delete|Edit|Invite|ReadHistory)|contacts\.(Add|Delete|Block|Import)|account\.(Update|Delete|Reset)|phone\.)|child_process|\beval\(/.test(code)) bad.push(`${f}:${i + 1}`);
+  });
+  if (bad.length) throw new Error('a call outside read-and-draft at ' + bad.join(', '));
+  const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
+  if (Object.keys(pkg.dependencies || {}).sort().join(',') !== 'qrcode-terminal,telegram') throw new Error('dependencies: ' + Object.keys(pkg.dependencies || {}).join(', '));
+  if (!fs.existsSync(path.join(dir, 'node_modules', 'telegram'))) return 'code scanned; library not installed here, so the live guard test was skipped (npm install in connectors/telegram-chats)';
+  const t = await import('./connectors/telegram-chats/mcp.mjs');
+  const names = t.TOOLS.map(x => x.name).join(',');
+  if (names !== 'telegram_chats,telegram_read,telegram_save_draft') throw new Error('tools: ' + names);
+  if ([...t.ALLOWED].sort().join(',') !== 'channels.GetChannels,help.GetConfig,messages.GetChats,messages.GetDialogs,messages.GetHistory,messages.GetPeerDialogs,messages.SaveDraft,updates.GetState,users.GetUsers') throw new Error('allowed methods changed: ' + [...t.ALLOWED].join(', '));
+  const { Api } = await import('./connectors/telegram-chats/node_modules/telegram/index.js');
+  const fake = t.guard({ invoke: async r => r.className }), me = new Api.InputPeerSelf();
+  for (const r of [new Api.messages.SendMessage({ peer: me, message: 'x', randomId: 1n }), new Api.messages.ForwardMessages({ fromPeer: me, toPeer: me, id: [1], randomId: [1n] }), new Api.messages.ReadHistory({ peer: me, maxId: 0 }), new Api.messages.DeleteMessages({ id: [1] }), new Api.account.UpdateStatus({ offline: false })])
+    if (await fake.invoke(r).then(() => true, () => false)) throw new Error(r.className + ' was let through');
+  if (await fake.invoke(new Api.messages.SaveDraft({ peer: me, message: 'x' })) !== 'messages.SaveDraft') throw new Error('SaveDraft was refused');
+  // the new-DM lane (LinkedIn link): a stranger's one-to-one chat only; contacts, bots, himself, Telegram's service chat, deleted accounts, groups and channels stay out
+  const dm = [[{ className: 'User' }, true], [{ className: 'User', contact: true }, false], [{ className: 'User', mutualContact: true }, false], [{ className: 'User', bot: true }, false], [{ className: 'User', self: true }, false], [{ className: 'User', id: 777000 }, false], [{ className: 'User', deleted: true }, false], [{ className: 'Chat' }, false], [{ className: 'Channel' }, false]];
+  const wrong = dm.filter(([e, want]) => t.isNewDM(e) !== want);
+  if (wrong.length) throw new Error('new-DM rule wrong for ' + wrong.map(([e]) => JSON.stringify(e)).join(', '));
+  const m = await import('./mcp.mjs?telegram-chats-check');
+  m.fromInit({ mcp_servers: [{ name: 'telegram-chats', status: 'connected' }], tools: ['mcp__telegram-chats__telegram_read'] });
+  const s = m.list().find(x => x.id === 'telegram-chats');
+  if (s?.depts.join(',') !== 'emails') throw new Error('telegram-chats is wired to ' + s?.depts.join(', '));
+  return `${t.TOOLS.length} tools, ${t.ALLOWED.size} Telegram methods, send/forward/read/delete/status refused, new DMs from strangers only (${dm.length} cases)`;
 });
 
 /* ---------- 1b-i. long text never rides on the command line (8 Nov 2026: a transcript brief failed with spawn ENAMETOOLONG) ---------- */
@@ -1685,7 +1753,7 @@ else {
 {
   const port = 4600 + Math.floor(Math.random() * 300);
   const boxData = fs.mkdtempSync(path.join(os.tmpdir(), 'ao-box-')); // the Claude Code box: its own state and a stand-in for claude, so no real run starts
-  const env = { ...process.env, PORT: String(port), OFFICE_ROUTINE_DEPTS: 'emails,fin,sales,ops,delivery', CLAUDE_BOX_DATA: boxData, CLAUDE_BOX_FAKE: path.join(ROOT, 'scripts', 'claude-box-fake.mjs') }; // the shipped default, whatever the owner's own config allows
+  const env = { ...process.env, PORT: String(port), OFFICE_CHECK: '1', OFFICE_ROUTINE_DEPTS: 'emails,fin,sales,ops,delivery', CLAUDE_BOX_DATA: boxData, CLAUDE_BOX_FAKE: path.join(ROOT, 'scripts', 'claude-box-fake.mjs') }; // the shipped default, whatever the owner's own config allows
   const srv = spawn('node', ['serve.mjs'], { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; srv.stdout.on('data', d => { log += d; }); srv.stderr.on('data', d => { log += d; });
   const base = `http://localhost:${port}`;
@@ -1878,7 +1946,7 @@ else {
       const r = await fetch(base + '/api/tasks/no-such-task/reject', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ close: true }) });
       if (r.status !== 404) throw new Error('unknown task: status ' + r.status);
       const src = fs.readFileSync(path.join(ROOT, 'serve.mjs'), 'utf8');
-      const closeAt = src.indexOf("m[2] === 'reject' && close === true"), reworkAt = src.indexOf("enqueue(() => runServerTask(task.id, m[2] === 'approve'");
+      const closeAt = src.indexOf("m[2] === 'reject' && close === true"), reworkAt = src.indexOf("enqueue(() => runServerTask(task.id, task.queuedRun), task.id)");
       if (closeAt < 0 || reworkAt < 0 || closeAt > reworkAt) throw new Error('the close branch must return before the rework run is queued');
       const ui = fs.readFileSync(path.join(ROOT, 'src/review.js'), 'utf8');
       if (!ui.includes('Permanently reject, no further action') || !ui.includes('onReject(t, reason, closeIt')) throw new Error('the review screen has lost the toggle');

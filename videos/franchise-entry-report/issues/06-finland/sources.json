@@ -176,7 +176,7 @@
    "name": "Hesburger press release list (STT), including Doner HeseKebab opening 13 May 2026 and FoodStation Tallinn 6 Nov 2026",
    "url": "https://www.sttinfo.fi/uutishuone/18695031/hesburger/r",
    "accessed": "16 Nov 2026",
-   "claim": "Hesburger opened its tenth Doner HeseKebab & Gyros restaurant in Turku on 13 May 2026; first FoodStation (kebab, pizza, coffee under one roof) opened in Tallinn on 5 Nov 2026 with EUR 600,000 invested. The 7 Oct release says five in Finland: the two figures conflict and the lower is used.",
+   "claim": "Hesburger's 7 Oct 2026 release (S5) gives five Doner HeseKebab & Gyros restaurants in Finland plus six in the Baltics, so the 13 May 2026 'tenth' restaurant counts both regions: no conflict. First FoodStation (kebab, pizza, coffee under one roof) opened in Tallinn on 5 Nov 2026 with EUR 600,000 invested.",
    "stream": "B",
    "type": "company report",
    "pass": "pass 2026-11-16T10-03-55"
@@ -516,7 +516,7 @@
    "name": "Etela-Pohjanmaan Osuuskauppa (Eepee), half-year release 2026",
    "url": "https://www.sttinfo.fi/tiedote/72235627/eepee-konsernin-liikevaihto-lahes-248-miljoonaan-euroon-investoinnit-vauhdittavat-eepeen-uudistumista?lang=fi",
    "accessed": "16 Nov 2026",
-   "claim": "Restaurant revenue fell 5.6% in Jan-Jun 2026 on the year, partly from closing the Babista restaurant; Kivisto to get Rosso Pizza and Hesburger late 2026.",
+   "claim": "Restaurant revenue fell 5.6% in Jan-Jun 2026 on the year, partly from closing a Babista restaurant (release of 17 Aug 2026; it names no town or month). Kivisto to get Rosso Pizza and Hesburger late 2026.",
    "stream": "B",
    "type": "company report",
    "pass": "pass 2026-11-16T19-55-18"
@@ -590,6 +590,36 @@
    "stream": "A",
    "type": "official",
    "pass": "pass 2026-11-17T10-43-01"
+  },
+  {
+   "n": 60,
+   "name": "Svalner Atlas, Finland's corporate income tax rate to decrease to 18% in 2027 (10 Nov 2026)",
+   "url": "https://www.svalneratlas.com/news/finlands-corporate-income-tax-rate-to-decrease-to-18-in-2027/",
+   "accessed": "26 Nov 2026",
+   "claim": "Parliament approved the cut in corporate tax from 20% to 18% from tax year 2027; withholding on royalties to non-resident companies also 18%.",
+   "stream": "A",
+   "type": "press",
+   "pass": "pass 2026-11-26T08-17-49"
+  },
+  {
+   "n": 61,
+   "name": "PwC Finland newsroom, Yhteisoverokantaa alennetaan 20 prosentista 18 prosenttiin (10 Nov 2026)",
+   "url": "https://uutishuone.pwc.fi/yhteisoverokantaa-alennetaan-20-prosentista-18-prosenttiin/",
+   "accessed": "26 Nov 2026",
+   "claim": "Parliament approved on 6 Nov 2026 the cut in corporate tax from 20% to 18% from tax year 2027 (HE 151/2026).",
+   "stream": "A",
+   "type": "press",
+   "pass": "pass 2026-11-26T08-17-49"
+  },
+  {
+   "n": 62,
+   "name": "Edilex, Finance Committee report VaVM 22/2026 on HE 151/2026 (16 Oct 2026)",
+   "url": "https://www.edilex.fi/mt/vavm20260022",
+   "accessed": "26 Nov 2026",
+   "claim": "The Finance Committee proposes that Parliament pass HE 151/2026 (corporate tax 18% from tax year 2027) unchanged.",
+   "stream": "A",
+   "type": "official",
+   "pass": "pass 2026-11-26T08-17-49"
   }
  ],
  "passes": []

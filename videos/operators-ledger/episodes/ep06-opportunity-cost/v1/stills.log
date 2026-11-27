@@ -1,0 +1,29 @@
+· opening the composition
+· taking stills on the beat grid
+· checking every quarter second for overlapping text
+· synthesising the score
+· mixing the narration over the score
+· laying out the contact sheets
+{
+ "duration": 84.3,
+ "errors": [],
+ "warnings": [
+  "frame 0 is not held: 2.1% of the picture moves in the first 0.3 s, and frame 0 is the thumbnail"
+ ],
+ "checks": [
+  "24 stills taken on the beat grid",
+  "no overlapping text anywhere (checked every quarter second)",
+  "the page paints the same picture for the same moment",
+  "narration: Wesley (VoiceStudio voxcpm2, profile ca7acc09)",
+  "score synthesised: peak -2.3 dB, mean -13.7 dB",
+  "narration mixed over the score, music ducked under the voice, loudness finished to -15 LUFS"
+ ],
+ "dead": [],
+ "offBeatCuts": [],
+ "hardColourCuts": [],
+ "sheets": [
+  "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger06v1stills\\contact-sheet-1.jpg",
+  "C:\\Users\\Wesley\\agents-office\\output\\motion\\ledger06v1stills\\contact-sheet-2.jpg"
+ ],
+ "seconds": 42
+}

@@ -1,0 +1,13 @@
+{
+ "issue": "06-finland",
+ "why": "Page 4 intro: \"Chicken is one of them\" reads as if chicken is Thin; it is one of the four gaps.",
+ "base": "videos/franchise-entry-report/issues/06-finland/revisions/2026-11-26T09-46-39-edit/issue.json",
+ "at": "2026-11-26T09:59:56.177Z",
+ "edits": [
+  {
+   "path": "white.intro",
+   "find": "Chicken is one of them",
+   "replace": "Chicken is one of the four"
+  }
+ ]
+}

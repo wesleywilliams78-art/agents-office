@@ -1,0 +1,11 @@
+{
+ "issue": "06-finland",
+ "base": "videos/franchise-entry-report/issues/06-finland/revisions/2026-11-23T10-01-35-edit/issue.json",
+ "at": "2026-11-23T10:01:40.129Z",
+ "edits": [
+  {
+   "path": "regulation.advice",
+   "value": "Check the draft 2027 tax cut and any treaty rate with a Finnish adviser before signing."
+  }
+ ]
+}

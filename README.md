@@ -360,7 +360,9 @@ Motion Studio, token use and SAVE A COPY answer the phone only for the Tailscale
 - **Seats** (the Roles tab was retired on 7 Nov 2026). Every department opens from the **Office**
   map, the ones not in the AIOS yet read-only. A desk card says what it is missing (no job line, no
   brief, no skill), the map tile counts them (*N to brief*), and the desk drawer shows its model,
-  tools, brief and skills.
+  tools, brief and skills. The WhatsApp desk's drawer also charts who messages you most, who you
+  message most, give and take with reply times, when messages arrive and the mix of kinds, for the
+  last 7 days, updated once a day through OpenBot (`connectors/openbot-whatsapp/daily.mjs`; counts and names only, no message text).
 - **Usage (on the Finance page).** Folded to one line (the total and its period) until you click it;
   the browser remembers. Laid out like OpenBot's Usage screen: pick who, cost or tokens,
   and today, 7 or 30 days. It shows the total, one line each for office desks, Claude Code chats and

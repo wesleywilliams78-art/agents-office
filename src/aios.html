@@ -923,7 +923,21 @@
   .hxd .hxd-rv { background: var(--red, #EC3013); border-color: var(--red, #EC3013); color: #fff; font-weight: 600; } .hxd .hxd-rv:hover { background: var(--deep, #B6240E); border-color: var(--deep, #B6240E); color: #fff; }
   .hxd .hxd-dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; text-align: left; padding: 10px 8px; margin: 0 -8px; width: calc(100% + 16px); border: 0; border-radius: 0; background: transparent; box-shadow: none; position: relative; color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 500; }
   .hxd .hxd-dl::before { content: ''; position: absolute; top: 0; left: 8px; right: 8px; height: 1px; background: var(--line); } .hxd .hxd-dl:hover { background: var(--soft); color: var(--ink); } .hxd-dl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; } .hxd-dl em { font-style: normal; color: var(--faint); font-size: 11px; font-weight: 400; white-space: nowrap; }
+  /* WhatsApp counts on Wilhemina's card (27 Nov 2026): /api/whatsapp-stats. A contact keeps one colour across both donuts; every figure is also in text. */
+  .wa { --tk-1: #EC3013; --tk-2: #4C8DF6; --tk-3: #2FB5A0; --tk-4: #E0A526; --tk-5: #9B6BDF; --tk-6: #8A8F98; --tk-7: #E0679A; --tk-8: #8BC34A; display: flex; flex-direction: column; gap: 12px; padding-bottom: 40px; font-variant-numeric: tabular-nums; } /* the live pill and the phone's bottom tabs float over the drawer's foot */
+  .wa .hxd-sh { margin: 0; flex-wrap: wrap; } .wa-fail { font-size: 11.5px; color: var(--red, #EC3013); }
+  .wa-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } .wa-tiles div { background: var(--card, var(--panel)); border: 1px solid var(--line); border-radius: 14px; padding: 11px 14px; color: var(--faint); font-size: 11px; } .wa-tiles b { display: block; color: var(--ink); font: 300 26px/1.15 var(--serif); }
+  .wa-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .wa h5 { margin: 0 0 10px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); font-weight: 600; } .wa p { margin: 8px 0 0; font-size: 11px; color: var(--faint); line-height: 1.45; }
+  .wa svg { display: block; width: 150px; height: 150px; margin: 0 auto 12px; } .wa svg text { fill: var(--ink); text-anchor: middle; font: 300 8px var(--serif); } .wa svg text + text { fill: var(--faint); font: 400 3.2px var(--sans, sans-serif); letter-spacing: .1em; }
+  .wa-lg { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 34px; gap: 8px; align-items: center; margin: 5px 0; font-size: 12px; } .wa-lg i { width: 10px; height: 10px; border-radius: 3px; } .wa-lg span, .wa-gt .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wa-lg b { font-weight: 600; } .wa-lg em { font-style: normal; color: var(--faint); text-align: right; }
+  .wa-gt { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 74px 64px; gap: 10px; align-items: center; padding: 6px 0; font-size: 12px; border-top: 1px solid var(--line); } .wa-gt.h { border: 0; padding-top: 0; color: var(--faint); font-size: 10.5px; } .wa-gt span:nth-child(n+3) { text-align: right; color: var(--grey); }
+  .wa-gt .br i { display: block; height: 6px; border-radius: 2px; } .wa-gt .br i + i { margin-top: 2px; } .wa .rx { background: var(--tk-2); } .wa .tx { background: var(--tk-4); }
+  .wa-key { display: inline-flex; gap: 5px; align-items: center; margin-right: 12px; } .wa-key i { width: 10px; height: 10px; border-radius: 3px; }
+  .wa-hm { display: grid; grid-template-columns: 30px repeat(24, minmax(0, 1fr)) 30px; gap: 2px; align-items: center; font-size: 10px; color: var(--faint); } .wa-hm i { height: 18px; border-radius: 3px; background: var(--soft); } .wa-hm .t { text-align: right; color: var(--grey); } .wa-hm .hr { grid-column: span 3; }
+  .wa-mix { display: flex; gap: 2px; height: 14px; margin: 0 0 6px; } .wa-mix i { display: block; height: 100%; border-radius: 3px; min-width: 2px; } .wa-mix + div { font-size: 11.5px; color: var(--grey); margin-bottom: 14px; } .wa-mix + div:last-child { margin-bottom: 0; }
   @media (max-width: 640px) {
+    .wa-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wa-two { grid-template-columns: minmax(0, 1fr); } .wa-gt { grid-template-columns: minmax(0, 90px) minmax(0, 1fr) 62px 52px; gap: 6px; } .wa-hm { grid-template-columns: 24px repeat(24, minmax(0, 1fr)) 24px; gap: 1px; }
     .hxd-top { padding: 14px 16px 10px; } .hxd-sc { padding: 6px 16px 24px; } .hxd-top .hxo-crumb > button[data-hxoffice], .hxd-top .hxo-crumb > button[data-hxoffice] + .sep { display: none; }
     .hxd-head { grid-template-columns: auto minmax(0, 1fr); } .hxd-head > button { grid-column: 1 / -1; justify-self: start; }
     .hxd-tt { flex-direction: column; gap: 8px; } .hxd-tt .hxo-st { margin-left: 0; }
@@ -1356,6 +1370,71 @@
   .sk .skq-sw button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   @media (max-width: 600px) { .sksheet { height: 100vh; height: 100dvh; border-radius: 0; padding: 18px 14px 14px; } .sksheet .bmsheet-x, .sksheet .bmsheet-x:hover { top: 12px; right: 10px; } .sksheet .sh .note { display: none; } }
   @media (prefers-reduced-motion: reduce) { .sksheet, .skdim { transition: none; } }
+  /* Tools sheet (27 Nov 2026): the third tab on the Office's bottom-left edge. The connectors the agents can call, laid out like the Office:
+     what every department shares in the centre, each department's own tools on its panel, its desks' faces under them */
+  .tltab { display: none; }
+  body[data-cat="hierarchy"] .tltab { display: flex; position: fixed; left: 453px; bottom: 0; z-index: 800; align-items: center; gap: 10px; padding: 11px 18px 10px; border: 1px solid var(--ox-edge2); border-bottom: 0; border-radius: 14px 14px 0 0; background: var(--ox-card); color: var(--grey); box-shadow: 0 -10px 30px -14px var(--bm-tab-shadow); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); cursor: pointer; font: inherit; transition: color .18s, padding .2s cubic-bezier(.2,.8,.2,1); }
+  body[data-cat="hierarchy"] .tltab:hover { color: var(--ink); padding-bottom: 14px; }
+  .tltab em { font-style: normal; } .tltab span { font-size: 11px; letter-spacing: .2em; font-weight: 700; text-transform: uppercase; } .tltab i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; font-size: 12px; letter-spacing: 0; }
+  .tldim { position: fixed; inset: 0; z-index: 900; background: var(--bm-dim); opacity: 0; visibility: hidden; cursor: pointer; transition: opacity .3s, visibility 0s .3s; }
+  .tlsheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 901; height: 85vh; height: 85dvh; margin: 0; padding: 26px 32px 20px; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; background: var(--bm-sheet-bg); border-top: 1px solid var(--ox-edge2); border-radius: 24px 24px 0 0; box-shadow: 0 -40px 90px -30px var(--bm-sheet-shadow); transform: translateY(100%); visibility: hidden; transition: transform .36s cubic-bezier(.2,.8,.2,1), visibility 0s .36s; }
+  .tlsheet::before { content: ''; position: absolute; top: 9px; left: 50%; width: 44px; height: 4px; margin-left: -22px; border-radius: 99px; background: var(--ox-edge2); }
+  body.tl-open .tldim { opacity: 1; visibility: visible; transition-delay: 0s; }
+  body.tl-open .tlsheet { transform: none; visibility: visible; transition-delay: 0s; }
+  body.tl-open { overflow: hidden; }
+  .tlsheet .bmsheet-x, .tlsheet .bmsheet-x:hover { position: absolute; top: 20px; right: 22px; width: 36px; height: 36px; padding: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; letter-spacing: 0; color: var(--grey); }
+  .tlsheet .bmsheet-x:hover { color: var(--ink); }
+  .tlsheet .sh { padding-right: 52px; margin-bottom: 10px; }
+  .tl-map { position: relative; flex: 1; min-height: 560px; display: grid; grid-template-columns: minmax(260px, 1fr) minmax(380px, 1.15fr) minmax(260px, 1fr); gap: 0 64px; }
+  .tl-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
+  .tl-ln { fill: none; stroke: var(--ox-flow-off); stroke-width: 1.4; stroke-dasharray: 2 7; stroke-linecap: round; animation: tl-flow 2.4s linear infinite; transition: stroke .2s, opacity .2s; }
+  .tl-dot { fill: var(--ox-flow-off); transition: fill .2s, opacity .2s; }
+  .tl-ln.on { stroke: var(--red, #EC3013); stroke-width: 1.8; } .tl-dot.on { fill: var(--red, #EC3013); }
+  .tl-map.hl .tl-ln:not(.on), .tl-map.hl .tl-dot:not(.on) { opacity: .25; }
+  @keyframes tl-flow { to { stroke-dashoffset: -18; } }
+  .tl-col { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; }
+  .tl-mid { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; min-width: 0; }
+  .tl-d, .tl-hub { margin: 0; background: var(--ox-card); border: 1px solid var(--ox-edge); border-radius: 20px; padding: 12px 16px 12px; min-width: 0; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: border-color .2s, opacity .2s; }
+  .tl-hub { width: min(520px, 100%); padding: 18px 20px 16px; border-color: var(--ox-edge2); box-shadow: 0 30px 80px -40px var(--ox-glow), 0 0 0 1px var(--ox-glow); }
+  .tl-d.on, .tl-hub.on { border-color: var(--ox-label-red-edge, var(--red)); }
+  .tl-map.hl .tl-d:not(.on) { opacity: .38; }
+  .tl-dh { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; cursor: default; } .tl-dh h4 { margin: 0; font: 300 23px/1 var(--serif); }
+  .tl-dh .tl-n { margin-left: auto; color: var(--faint); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+  .tl-hub .tl-k { color: var(--faint); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+  .tl-hub h3 { margin: 4px 0 2px; font: 300 34px/1.05 var(--serif); } .tl-hub .tl-sub { color: var(--grey); font-size: 12px; margin-bottom: 12px; }
+  .tl-tiles { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tl-t, .tl-t:hover { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 4px; border: 1px solid var(--ox-edge); border-radius: 99px; background: var(--ox-inset); color: var(--ink); font: 500 12px/1.2 var(--ui); cursor: pointer; white-space: nowrap; transition: opacity .2s, border-color .2s, background .2s; }
+  .tl-t:hover, .tl-t.on { border-color: var(--red, #EC3013); }
+  .tl-t:focus-visible { outline: 2px solid var(--red, #EC3013); outline-offset: 2px; }
+  .tl-m { position: relative; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--grey); font: 700 8.5px/1 var(--ui); letter-spacing: .02em; font-style: normal; }
+  .tl-m::after { content: ''; position: absolute; right: -2px; bottom: -2px; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--ox-card); background: var(--ok); }
+  .tl-t.auth .tl-m::after { background: var(--warn); } .tl-t.down .tl-m::after { background: var(--bad); } .tl-t.wait .tl-m::after { background: var(--faint); } .tl-t.off .tl-m::after { background: transparent; border-color: var(--faint); }
+  .tl-t em { font-style: normal; font-size: 9px; font-weight: 700; letter-spacing: .14em; color: var(--warn); }
+  .tl-t.down em { color: var(--bad); } .tl-t.off em, .tl-t.wait em { color: var(--faint); }
+  .tl-t.auth, .tl-t.off, .tl-t.wait, .tl-t.down { color: var(--grey); } .tl-t.off { border-style: dashed; background: transparent; } .tl-t.off span { text-decoration: line-through; text-decoration-color: var(--faint); }
+  .tl-hub .tl-t { padding: 5px 12px 5px 5px; font-size: 12.5px; } .tl-hub .tl-m { width: 26px; height: 26px; font-size: 9.5px; }
+  .tl-map.hl .tl-t:not(.on) { opacity: .3; }
+  .tl-none { color: var(--faint); font-size: 12px; font-style: italic; }
+  .tl-desks { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--ox-edge); }
+  .tl-f, .tl-f:hover { all: unset; box-sizing: border-box; position: relative; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; line-height: 0; transition: opacity .2s, transform .2s; }
+  .tl-f img, .tl-f .tl-fi { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: var(--soft); border: 1.5px solid transparent; }
+  .tl-f .tl-fi { display: grid; place-items: center; color: var(--faint); font: 600 9px/1 var(--ui); }
+  .tl-f.lead img, .tl-f.lead .tl-fi { border-color: var(--ox-edge2); }
+  .tl-f:hover, .tl-f.on { transform: translateY(-2px); } .tl-f.on img, .tl-f.on .tl-fi { border-color: var(--red, #EC3013); }
+  .tl-f:focus-visible { outline: 2px solid var(--red, #EC3013); outline-offset: 2px; }
+  .tl-map.hl .tl-f:not(.on) { opacity: .3; }
+  .tl-say { margin-top: 7px; min-height: 2.6em; color: var(--grey); font-size: 11.5px; line-height: 1.3; } .tl-say b { color: var(--ink); font-weight: 600; }
+  .tl-hub .tl-say { min-height: 0; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--ox-edge); }
+  .tl-out { width: min(520px, 100%); padding: 0 6px; } .tl-out .tl-k { color: var(--faint); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .tl-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; color: var(--faint); font-size: 10.5px; letter-spacing: .06em; }
+  .tl-key i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; vertical-align: 0; } .tl-key .c { background: var(--ok); } .tl-key .a { background: var(--warn); } .tl-key .o { border: 1.5px solid var(--faint); width: 7px; height: 7px; }
+  @media (max-width: 1100px) {
+    .tl-map { grid-template-columns: 1fr; gap: 12px; min-height: 0; flex: none; } .tl-lines { display: none; }
+    .tl-mid { order: -1; } .tl-hub, .tl-out { width: 100%; }
+  }
+  @media (max-width: 600px) { .tlsheet { height: 100vh; height: 100dvh; border-radius: 0; padding: 18px 14px 14px; } .tlsheet .bmsheet-x, .tlsheet .bmsheet-x:hover { top: 12px; right: 10px; } .tlsheet .sh .note { display: none; } body[data-cat="hierarchy"] .tltab { left: auto; right: 10px; padding: 9px 13px 8px; } }
+  @media (max-width: 480px) { .tltab em { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .tlsheet, .tldim, .tltab { transition: none; } .tl-ln { animation: none; } }
   /* Review card (7 Nov 2026): the office's own card (src/review.js), skinned to the AIOS look (body # wins over the card's own later stylesheet) */
   body #rv { z-index: 1000; --cream: var(--panel); --hairline: var(--line); }
   body #rv .rv-box { background: var(--panel); color: var(--ink); border-color: var(--line); border-radius: 12px; }
@@ -1796,6 +1875,7 @@
 <!-- Brain sheet (7 Nov 2026): the Brain map pulls up over the Office from a tab on its bottom-left edge (bottom-centre is under Wispr Flow's pill); Esc, ✕ or the dimmed Office closes it -->
 <button type="button" class="bmtab" id="bmTab" aria-controls="brainSec" aria-expanded="false"><span><em>Open the </em>Brain</span><i aria-hidden="true">↑</i></button>
 <button type="button" class="mxtab" id="mxTab" data-go="matrix"><span><em>Open the </em>Matrix</span><i aria-hidden="true">↑</i></button>
+<button type="button" class="tltab" id="tlTab" aria-controls="toolSec" aria-expanded="false"><span><em>Open the </em>Tools</span><i aria-hidden="true">↑</i></button>
 <div class="bmdim" data-bmclose aria-hidden="true"></div>
 <section class="bmsheet" id="brainSec" role="dialog" aria-modal="true" aria-label="The Brain" aria-hidden="true">
     <button type="button" class="bmsheet-x" data-bmclose aria-label="Close (Esc)" title="Close (Esc)">✕</button>
@@ -1832,6 +1912,17 @@
     <div class="skrev" id="skRev"></div>
     <div class="skkpis" id="skKpis"></div>
     <div class="skgrid" id="skGrid"></div>
+</section>
+<!-- Tools sheet (27 Nov 2026): what the agents are connected to and which departments and desks use each tool. Esc, ✕ or the dimmed Office closes it -->
+<div class="tldim" data-tlclose aria-hidden="true"></div>
+<section class="tlsheet" id="toolSec" role="dialog" aria-modal="true" aria-label="Tools" aria-hidden="true">
+    <button type="button" class="bmsheet-x" data-tlclose aria-label="Close (Esc)" title="Close (Esc)">✕</button>
+    <div class="sh">
+      <h2>Tools</h2>
+      <span class="note">Every connector the agents can call. The centre is shared by all six departments; each panel adds that department's own. The faces are its desks: point at one to see the tools it usually reaches for, or at a tool to see who uses it. Click to keep it lit.</span>
+      <div class="tools"><button type="button" id="tlCheck">CHECK AGAIN</button></div>
+    </div>
+    <div class="tl-map" id="tlMap"></div>
 </section>
 
 <script>
@@ -2002,7 +2093,7 @@ function renderProjects() {
     const v = p.view, name = cname(p.client) || ovPlanName(p), pl = esc(p.client);
     if (!v) { cards.push({ od: -1, html: `<div class="ovP"><div class="ovPh"><span class="ovPn">${esc(name)}</span><span class="ovPk">Project plan</span></div><div class="ovPm">${p.error ? 'Could not read the plan: ' + esc(p.error) : 'Not read yet.'}</div></div>` }); continue; }
     const tasks = v.phases.flatMap(x => x.tasks), late = tasks.filter(t => t.overdue).sort((a, b) => b.daysLate - a.daysLate), top = late[0], nm = v.nextMilestone;
-    const pct = v.shown ? Math.round(v.done / v.shown * 100) : 0, soon = tasks.filter(t => !t.done && !t.overdue && Date.parse(t.end) - Date.now() < 14 * 864e5).length;
+    const pct = v.shown ? Math.round(v.done / v.shown * 100) : 0, soon = tasks.filter(t => !t.done && !t.parked && !t.overdue && Date.parse(t.end) - Date.now() < 14 * 864e5).length;
     cards.push({ od: v.overdue, html: `<div class="ovP">
       <div class="ovPh"><span class="ovPn">${esc(name)}</span><span class="ovPk">Project plan</span>${state(v.overdue, soon)}</div>
       <div class="ovBar"><i style="width:${pct}%"></i></div><div class="ovPm">${v.done} of ${v.shown} tasks done · ${pct}% · read ${ago(v.syncedAt)}</div>
@@ -2018,7 +2109,7 @@ async function poll() {
   try {
     const [h, t, r, m, sa] = await Promise.all([api('/health'), api('/tasks'), api('/routines').catch(() => ({ routines: [] })), api('/matrix'), api('/skill-audit').catch(() => null)]);
     if (sa) S.skillAudit = sa;
-    S.health = h; S.agents = h.agents || []; S.tasks = Array.isArray(t) ? t : []; S.routines = r.routines || []; S.matrix = m;
+    S.health = h; S.agents = h.agents || []; S.tasks = (Array.isArray(t) ? t : []).map(x => x.state === 'waiting' && x.queuedAt ? { ...x, state: 'next', answered: true } : x); S.routines = r.routines || []; S.matrix = m;
     $('live').classList.add('on'); $('liveTxt').textContent = $('livePill').title = `live · v${h.version} · ${MODEL[h.model] || h.model} by default`;
     if (window.aiosTitle) window.aiosTitle(); else document.title = 'WRW Office · AIOS'; // the WRW logo and the word Office (Wesley, 7 Nov 2026), not the business name
     render();
@@ -2028,10 +2119,10 @@ async function poll() {
 // the state of a seat right now, from the task list
 function seatState(a) {
   const mine = S.tasks.filter(t => t.agent === a.id || t.team?.pieces?.some(p => p.agent === a.id && p.state === 'doing'));
-  const doing = mine.find(t => t.state === 'doing'), waiting = mine.find(t => t.state === 'waiting');
+  const doing = mine.find(t => t.state === 'doing'), waiting = mine.find(t => t.state === 'waiting'), queued = mine.find(t => t.state === 'next');
   const last = mine.filter(t => t.state === 'done').sort((x, y) => (y.doneAt || 0) - (x.doneAt || 0))[0];
   const done = mine.filter(t => t.state === 'done' && !t.error).length;
-  return { doing, waiting, last, done, key: doing ? 'doing' : waiting ? 'waiting' : last?.error ? 'error' : 'idle' };
+  return { doing, waiting, queued, last, done, key: doing ? 'doing' : waiting ? 'waiting' : last?.error ? 'error' : 'idle' };
 }
 // a skill every seat carries is a house style, not how this seat's work is done
 const houseSkills = () => { const n = S.agents.length; const c = {}; for (const a of S.agents) for (const s of a.skills || []) c[s] = (c[s] || 0) + 1; return new Set(Object.keys(c).filter(s => n > 1 && c[s] === n)); };
@@ -2040,7 +2131,7 @@ const roleSkills = a => { const h = houseSkills(); return (a.skills || []).filte
 const readiness = a => [!!a.does, !!a.brief, roleSkills(a).length > 0];
 
 // 9 Nov 2026: once APPROVE or REJECT is sent the server marks the task queued; every REVIEW button for it greys out until the run starts, so a second click cannot queue a duplicate
-function markQueued() { const q = new Set(S.tasks.filter(t => t.state === 'waiting' && t.queuedAt).map(t => t.id)); document.querySelectorAll('[data-review]').forEach(el => { const on = q.has(el.dataset.review); el.classList.toggle('sent', on); if (el.tagName === 'BUTTON') el.disabled = on; if (on) { el.title = 'Sent: it is queued and starts by itself'; if (el.tagName === 'BUTTON' && /^review$/i.test(el.textContent.trim())) { el.dataset.was = el.textContent; el.textContent = 'SENT'; } } else if (el.dataset.was) { el.textContent = el.dataset.was; delete el.dataset.was; } }); }
+function markQueued() { const q = new Set(S.tasks.filter(t => t.queuedAt).map(t => t.id)); document.querySelectorAll('[data-review]').forEach(el => { const on = q.has(el.dataset.review); el.classList.toggle('sent', on); if (el.tagName === 'BUTTON') el.disabled = on; if (on) { el.title = 'Sent: it is queued and starts by itself'; if (el.tagName === 'BUTTON' && /^review$/i.test(el.textContent.trim())) { el.dataset.was = el.textContent; el.textContent = 'SENT'; } } else if (el.dataset.was) { el.textContent = el.dataset.was; delete el.dataset.was; } }); }
 function render() { renderWeek(); renderNav(); renderKpis(); renderClients(); renderMatrix(); window.renderHierarchy?.(); renderSkills(); renderNews(); renderActivity(); renderBudget(); markQueued(); }
 
 // categories: the left-hand list shows one category at a time; the choice is remembered and can be linked to (#budget)
@@ -2230,6 +2321,7 @@ async function setCat(c, push = true) {
   if (isOnb(c)) renderOnb();
   if (c !== 'hierarchy') window.brainSheet?.(false); // the Brain sheet belongs to the Office; another tab closes it (and its physics stop)
   if (c !== 'hierarchy') skillSheet(false); // so does the Skills sheet (Nora's card)
+  if (c !== 'hierarchy') toolSheet(false); // and the Tools sheet
 }
 
 // Social (V3.12, 3 Nov): the next post in each workstream. The server works out the state; this draws it and sends the buttons.
@@ -2575,6 +2667,125 @@ document.addEventListener('keydown', e => { // capture: closes the sheet before 
   if (e.key !== 'Escape' || !skIsOpen() || document.getElementById('rv')?.classList.contains('on')) return;
   e.preventDefault(); e.stopImmediatePropagation(); skillSheet(false);
 }, true);
+// Tools sheet (27 Nov 2026): the connectors from /api/health's mcp summary (the same list as the top bar), drawn like the Office.
+// The centre holds what every department may call; a panel holds what only some departments may; faces are desks, and a desk's
+// "tools" in the roster is what it usually reaches for, not a limit. Hover lights a tool, a face or a department; a click keeps it lit.
+const TL = { pin: null, ro: null };
+const TL_LEFT = ['marketing', 'emails', 'ops'], TL_RIGHT = ['delivery', 'sales', 'fin'];
+const tlNorm = s => String(s).toLowerCase().replace(/^claude\.ai\s+/, '').replace(/\s+mcp$/, '').replace(/[^a-z0-9]/g, '');
+const tlCase = s => String(s).toLowerCase().replace(/(^|\s)(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+const TL_WORD = { sop: 'SOP', qa: 'QA', ltx: 'LTX', openbot: 'OpenBot', whatsapp: 'WhatsApp' };
+const tlName = s => s.source === 'local' && /^[a-z0-9_-]+$/.test(s.name) ? s.name.split(/[-_]/).map(w => TL_WORD[w] || w[0].toUpperCase() + w.slice(1)).join(' ') : s.name;
+const tlMono = n => { const w = n.split(/\s+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : n.slice(0, 2)).toUpperCase(); };
+const tlState = s => !s.allowed ? ['off', 'OFF', 'kept from the agents'] : s.status === 'needs-auth' ? ['auth', 'SIGN IN', 'waiting for you to sign in'] : s.status === 'failed' ? ['down', 'DOWN', 'not answering'] : s.status === 'pending' ? ['wait', 'STARTING', 'starting'] : ['', '', 'connected'];
+function tlData() {
+  const m = S.health?.mcp || { servers: [] };
+  const list = (m.servers || []).map(s => ({ ...s, label: tlName(s) }));
+  if (m.web) list.push({ id: 'web', label: 'Web search', name: 'web', status: 'connected', allowed: true, depts: ORDER, tools: [] });
+  const shared = list.filter(s => s.allowed && ORDER.every(d => (s.depts || []).includes(d)));
+  const own = d => list.filter(s => s.allowed && !shared.includes(s) && (s.depts || []).includes(d));
+  const find = t => { const n = tlNorm(t); if (n === 'web' || n === 'websearch') return list.find(s => s.id === 'web'); return list.find(s => tlNorm(s.name) === n || s.key === n || tlNorm(s.label) === n) || (n.length > 3 && list.find(s => tlNorm(s.name).startsWith(n))); };
+  const desks = {};
+  for (const a of S.agents) { const ids = [], other = []; for (const t of a.tools || []) { const s = find(t); if (s) { if (!ids.includes(s.id)) ids.push(s.id); } else other.push(t); } desks[a.id] = { a, ids, other }; }
+  return { list, shared, own, desks, by: id => list.find(s => s.id === id) };
+}
+function tlTile(s) {
+  const [cls, tag, txt] = tlState(s);
+  const n = s.tools && s.tools.length ? ` · ${s.tools.length} actions` : '';
+  return `<button type="button" class="tl-t${cls ? ' ' + cls : ''}" data-tool="${esc(s.id)}" title="${esc(`${s.label} · ${txt}${n}`)}"><i class="tl-m">${esc(tlMono(s.label))}</i><span>${esc(s.label)}</span>${tag ? `<em>${tag}</em>` : ''}</button>`;
+}
+function tlFace(a) {
+  const ini = tlCase(a.person || a.name).split(/\s+/).slice(0, 2).map(w => w[0]).join('');
+  return `<button type="button" class="tl-f${a.lead ? ' lead' : ''}" data-desk="${esc(a.id)}" aria-label="${esc((a.person || tlCase(a.name)) + ', ' + (a.role || ''))}">${a.portrait ? `<img src="${esc(a.portrait)}" alt="" loading="lazy">` : `<span class="tl-fi">${esc(ini)}</span>`}</button>`;
+}
+function renderTools() {
+  const map = $('tlMap'); if (!map) return;
+  const D = TL.d = tlData();
+  const off = D.list.filter(s => !s.allowed), live = D.list.filter(s => s.allowed);
+  const nOk = live.filter(s => s.status === 'connected').length, nAuth = live.filter(s => s.status === 'needs-auth').length, nDown = live.filter(s => s.status === 'failed').length;
+  const panel = d => {
+    const own = D.own(d), seats = S.agents.filter(a => a.department === d).sort((a, b) => (b.lead ? 1 : 0) - (a.lead ? 1 : 0));
+    return `<section class="tl-d" data-dept="${d}"><div class="tl-dh" data-dept="${d}"><h4>${esc(tlCase(DEPTS[d]?.name || d))}</h4><span class="tl-n">${own.length} own · ${D.shared.length} shared</span></div>
+      <div class="tl-tiles">${own.length ? own.map(tlTile).join('') : '<span class="tl-none">Only the shared tools</span>'}</div>
+      <div class="tl-desks">${seats.map(tlFace).join('')}</div><div class="tl-say" data-say="${d}"></div></section>`;
+  };
+  map.innerHTML = `<svg class="tl-lines" id="tlLines" aria-hidden="true"></svg>
+    <div class="tl-col">${TL_LEFT.map(panel).join('')}</div>
+    <div class="tl-mid"><section class="tl-hub" data-dept="all"><span class="tl-k">Shared by every department</span><h3>${D.shared.length} tools, every desk</h3>
+      <div class="tl-sub">${nOk} connected${nAuth ? ` · ${nAuth} waiting for you to sign in` : ''}${nDown ? ` · ${nDown} not answering` : ''}${off.length ? ` · ${off.length} kept from the agents` : ''}</div>
+      <div class="tl-tiles">${D.shared.map(tlTile).join('')}</div><div class="tl-say" data-say="all"></div></section>
+      ${off.length ? `<div class="tl-out"><span class="tl-k">Kept from the agents</span><div class="tl-tiles">${off.map(tlTile).join('')}</div></div>` : ''}
+      <div class="tl-key"><span><i class="c"></i>Connected</span><span><i class="a"></i>Needs sign-in</span><span><i class="o"></i>Off for agents</span></div></div>
+    <div class="tl-col">${TL_RIGHT.map(panel).join('')}</div>`;
+  tlLight(TL.pin); requestAnimationFrame(tlLines);
+  if (!TL.ro && window.ResizeObserver) { TL.ro = new ResizeObserver(() => { if (document.body.classList.contains('tl-open')) tlLines(); }); TL.ro.observe(map); }
+}
+function tlLines() { // a dotted flow from each panel's inner edge into the centre card, fanned so the six never meet
+  const map = $('tlMap'), svg = $('tlLines'), hub = map && map.querySelector('.tl-hub'); if (!svg || !hub || getComputedStyle(svg).display === 'none') return;
+  const M = map.getBoundingClientRect(), H = hub.getBoundingClientRect(); let out = '';
+  for (const [side, keys] of [['l', TL_LEFT], ['r', TL_RIGHT]]) keys.forEach((d, i) => {
+    const p = map.querySelector(`.tl-d[data-dept="${d}"]`); if (!p) return; const R = p.getBoundingClientRect();
+    const x1 = (side === 'l' ? R.right : R.left) - M.left, y1 = R.top + R.height / 2 - M.top;
+    const x2 = (side === 'l' ? H.left : H.right) - M.left, y2 = H.top + H.height / 2 - M.top + (i - 1) * Math.min(60, H.height / 4);
+    const dx = (x2 - x1) / 2;
+    out += `<path class="tl-ln" data-dept="${d}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} C${(x1 + dx).toFixed(1)} ${y1.toFixed(1)}, ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}"/><circle class="tl-dot" data-dept="${d}" cx="${((x1 + x2) / 2).toFixed(1)}" cy="${((y1 + y2) / 2).toFixed(1)}" r="3.5"/><circle class="tl-dot" data-dept="${d}" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="2.5"/>`;
+  });
+  svg.innerHTML = out; tlLight(TL.cur || TL.pin);
+}
+function tlLight(sel) {
+  const map = $('tlMap'), D = TL.d; if (!map || !D) return; TL.cur = sel;
+  map.querySelectorAll('.on').forEach(e => e.classList.remove('on'));
+  const say = {}; const put = (d, h) => { say[d] = h; };
+  const on = q => map.querySelectorAll(q).forEach(e => e.classList.add('on'));
+  const dept = d => { on(`.tl-d[data-dept="${d}"]`); on(`.tl-ln[data-dept="${d}"], .tl-dot[data-dept="${d}"]`); };
+  const names = list => list.map(x => esc(x.a.person || tlCase(x.a.name))).join(', ');
+  if (sel && sel.k === 't') {
+    const s = D.by(sel.id); if (!s) return tlLight(null);
+    const sh = D.shared.includes(s), [, , txt] = tlState(s);
+    on(`.tl-t[data-tool="${CSS.escape(s.id)}"]`);
+    const ds = !s.allowed ? [] : sh ? ORDER : (s.depts || []).filter(d => ORDER.includes(d));
+    for (const d of ds) { dept(d); const who = Object.values(D.desks).filter(x => x.a.department === d && x.ids.includes(s.id)); who.forEach(x => on(`.tl-f[data-desk="${CSS.escape(x.a.id)}"]`)); put(d, `<b>${esc(s.label)}</b> · ${who.length ? 'usually used by ' + names(who) : 'on hand to every desk here'}`); }
+    if (sh) on('.tl-hub');
+    put('all', `<b>${esc(s.label)}</b> · ${txt}${s.tools && s.tools.length ? ` · ${s.tools.length} actions` : ''} · ${!s.allowed ? 'no desk can call it' : sh ? 'every department' : ds.map(d => esc(tlCase(DEPTS[d]?.name || d))).join(', ')}`);
+  } else if (sel && sel.k === 'f') {
+    const x = D.desks[sel.id]; if (!x) return tlLight(null);
+    dept(x.a.department); on(`.tl-f[data-desk="${CSS.escape(x.a.id)}"]`);
+    x.ids.forEach(id => on(`.tl-t[data-tool="${CSS.escape(id)}"]`));
+    if (x.ids.some(id => D.shared.some(s => s.id === id))) on('.tl-hub');
+    const tl = x.ids.map(id => esc(D.by(id).label)).concat(x.other.map(t => esc(tlCase(t))));
+    put(x.a.department, `<b>${esc(x.a.person || tlCase(x.a.name))}</b> · ${esc(x.a.role || tlCase(x.a.name))} · ${tl.length ? 'usually reaches for ' + tl.join(', ') : 'no usual tools listed; can call everything lit here'}`);
+  } else if (sel && sel.k === 'd') {
+    const d = sel.id; dept(d); on('.tl-hub'); on(`.tl-d[data-dept="${d}"] .tl-t, .tl-d[data-dept="${d}"] .tl-f`); D.shared.forEach(s => on(`.tl-hub .tl-t[data-tool="${CSS.escape(s.id)}"]`));
+    put(d, `Every desk in ${esc(tlCase(DEPTS[d]?.name || d))} can call these ${D.own(d).length} and the ${D.shared.length} in the centre.`);
+  }
+  map.classList.toggle('hl', !!sel);
+  map.querySelectorAll('[data-say]').forEach(e => { e.innerHTML = say[e.dataset.say] || (e.dataset.say === 'all' ? 'Point at a tool to see who uses it.' : ''); });
+}
+const tlPick = e => { const t = e.target.closest('[data-tool]'), f = e.target.closest('[data-desk]'), d = e.target.closest('.tl-dh[data-dept]'); return t ? { k: 't', id: t.dataset.tool } : f ? { k: 'f', id: f.dataset.desk } : d ? { k: 'd', id: d.dataset.dept } : null; };
+const tlSame = (a, b) => !!a && !!b && a.k === b.k && a.id === b.id;
+$('tlMap').addEventListener('mouseover', e => { const want = tlPick(e) || TL.pin; if (want === TL.cur || tlSame(want, TL.cur)) return; tlLight(want); });
+$('tlMap').addEventListener('mouseleave', () => tlLight(TL.pin));
+$('tlMap').addEventListener('focusin', e => { const p = tlPick(e); if (p) tlLight(p); });
+$('tlMap').addEventListener('click', e => { const p = tlPick(e); TL.pin = p && !tlSame(p, TL.pin) ? p : null; tlLight(TL.pin || p); });
+const tlIsOpen = () => document.body.classList.contains('tl-open');
+function toolSheet(open) {
+  if (open && S.cat !== 'hierarchy') return; if (open === tlIsOpen()) return;
+  const sh = $('toolSec'); document.body.classList.toggle('tl-open', open);
+  $('tlTab').setAttribute('aria-expanded', open); sh.setAttribute('aria-hidden', !open); sh.inert = !open;
+  if (open) { renderTools(); sh.querySelector('.bmsheet-x').focus({ preventScroll: true }); }
+  else if (sh.contains(document.activeElement)) $('tlTab').focus({ preventScroll: true });
+}
+$('toolSec').inert = true;
+document.addEventListener('click', e => { if (e.target.closest('#tlTab')) toolSheet(!tlIsOpen()); else if (e.target.closest('[data-tlclose]')) toolSheet(false); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !tlIsOpen() || document.getElementById('rv')?.classList.contains('on')) return;
+  e.preventDefault(); e.stopImmediatePropagation(); toolSheet(false);
+}, true);
+$('tlCheck').addEventListener('click', async e => { // runs `claude mcp list` again on the server (up to 45 s)
+  const b = e.currentTarget; if (b.disabled) return; b.disabled = true; b.textContent = 'CHECKING…';
+  try { const m = await api('/mcp?refresh=1'); if (S.health) S.health.mcp = { ...S.health.mcp, ...m }; renderTools(); } catch {}
+  b.disabled = false; b.textContent = 'CHECK AGAIN';
+});
 async function proposeRevision(name, btn) { // the 5-second poll redraws this list, so the waiting state lives in S.proposing, not on the button
   if (S.proposing.has(name)) return;
   S.proposing.add(name); btn.disabled = true; btn.textContent = 'THINKING… (about 30 seconds)'; $('skMsg').className = 'msg'; $('skMsg').textContent = '';
@@ -4428,6 +4639,7 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
   const pieces = t => (t.team && Array.isArray(t.team.pieces)) ? t.team.pieces : [];
   const stageOf = t => {
     if (t.state === 'waiting') return 4;
+    if (t.answered) return 4; // answered, waiting its turn in the queue: it stays at the last stage, not back at the start
     if (t.state === 'next' || t.state === 'scheduled') return 0;
     if (t.state !== 'doing') return -1;
     if (lrOf(t) === 'review') return 3; // the lead is reading the draft; a bounce ('rework') is back with the desk, so stage 3 (Agents)
@@ -4773,7 +4985,7 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
   const FOLD = 12; let showIdle = false;
   function deskCard(a, k, fyD) {
     const st = seatState(a), open = sel === a.id, n = fyD.filter(t => t.agent === a.id).length;
-    const line = st.doing ? (k === 'rework' ? `<b>Reworking, round ${st.doing.leadReview.round}:</b> ` : '<b>Now:</b> ') + esc(st.doing.title) : st.waiting ? `<b>Waiting for you:</b> ${esc(st.waiting.title)}` : st.last ? `Last: ${esc(st.last.title)} · ${esc(ago(st.last.doneAt))}` : 'No work yet.';
+    const line = st.doing ? (k === 'rework' ? `<b>Reworking, round ${st.doing.leadReview.round}:</b> ` : '<b>Now:</b> ') + esc(st.doing.title) : st.waiting ? `<b>Waiting for you:</b> ${esc(st.waiting.title)}` : st.queued ? `<b>Queued:</b> ${esc(st.queued.title)}` : st.last ? `Last: ${esc(st.last.title)} · ${esc(ago(st.last.doneAt))}` : 'No work yet.';
     return `<article class="hxo-k2${open ? ' sel' : ''}" data-hseat="${esc(a.id)}" role="button" tabindex="0" aria-haspopup="dialog">
       <div class="hxo-k2h">${fc(a, k, 'm')}<div class="hxo-k2n"><b>${esc(who(a))}</b><span>${esc(a.person ? tc(a.name) : a.role)}</span></div>${n ? `<span class="hxo-badge" title="${n} for you">${n}</span>` : ''}</div>
       <div class="hxo-k2l">${line}</div><div class="hxo-k2f">${stp(k)}${(m => m.length ? `<span class="hxo-miss">${m.join(' · ')}</span>` : '')(['No job line', 'No brief', 'No skill'].filter((x, i) => !readiness(a)[i]))}<span>${st.done} done</span></div></article>`;
@@ -4891,7 +5103,7 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
       { l: ld ? who(ld) : 'Lead', a: ld, st: !t.team ? 'skip' : stg === 1 ? 'cur' : stg === 0 ? 'next' : 'ok', s: !t.team ? 'Went direct' : stg === 1 ? (ps.length ? 'Writing the final' : 'Planning the pieces') : stg === 0 ? 'Will split it' : `Split it · ${ps.length} pieces` },
       { l: who(a), a, st: desk, s: desk === 'cur' ? (lp === 'rework' ? `Rework · round ${lr.round}` : `Working · ${dur((mp && mp.startedAt) || t.startedAt)}`) : desk === 'ok' ? (mp ? 'Piece done' : 'Wrote it') : t.state === 'scheduled' ? 'Booked' : 'Up next' },
       { l: ld ? who(ld) : 'Lead', a: ld, rev: 1, st: rv, s: rv === 'cur' ? (lr.round ? `Rereading · round ${lr.round + 1}` : 'Reading it') : lp === 'signed' ? (lr.round ? `Signed off · ${lr.round} rework` : 'Signed off') : lp === 'escalated' ? 'Sent it to you' : lp === 'rework' ? `Sent it back · ${lr.round}×` : fin ? 'No review' : 'Lead review' },
-      { l: 'You', you: 1, st: t.state === 'waiting' ? 'cur' : t.state === 'done' ? 'ok' : 'next', s: t.state === 'waiting' ? 'Your OK' : t.state === 'done' ? (t.closed ? 'Rejected' : t.approvedAt ? 'Approved' : 'Done') : 'Approve' },
+      { l: 'You', you: 1, st: t.state === 'waiting' ? 'cur' : t.state === 'done' || t.answered ? 'ok' : 'next', s: t.answered ? 'Answered · queued' : t.state === 'waiting' ? 'Your OK' : t.state === 'done' ? (t.closed ? 'Rejected' : t.approvedAt ? 'Approved' : 'Done') : 'Approve' },
     ];
   }
   function trailHtml(steps) {
@@ -4919,6 +5131,37 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
       if (s.t === 'tool') { const w = STEP_WORDS[s.name], nm = s.name.split(' · ').pop(); const wt = s.what && !/:\/\//.test(s.what) ? s.what.split('/').pop() : s.what; return `${p && p.id !== a.id ? n + ': ' : ''}<b>${esc(w || nm)}</b>${wt ? ' · ' + esc(cut(wt, 80)) : ''}`; } // a note path shows its name
       return `${p && p.id !== a.id ? n + ': ' : ''}<q>${esc(cut(s.text, 150))}</q>`; };
     return `<div class="hxd-plan"><div class="hxd-k">Steps this run${t.state === 'doing' ? '<span class="lv">● LIVE</span>' : ''}</div><div class="hxd-steps">${list.slice().reverse().map(s => `<div><time>${esc(new Date(s.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))}</time><span>${line(s)}</span></div>`).join('')}</div></div>`;
+  }
+  // ---- Wilhemina's WhatsApp counts (27 Nov 2026): who writes to you, who you write to, replies, times and kinds. The last 7 days, updated daily; reread at most every 5 minutes ----
+  let waData = null, waAt = 0;
+  function waLoad() { if (Date.now() - waAt < 300000) return; waAt = Date.now(); fetch('/api/whatsapp-stats').then(r => r.json()).catch(e => ({ error: e.message })).then(j => { if (j.chats || !waData?.chats) waData = j; drawer(); }); }
+  function waCard() {
+    waLoad(); const w = waData || { loading: 1 };
+    if (!w.chats) return `<section><div class="hxd-sh"><h4>Your WhatsApp</h4></div><div class="hxd-e">${w.loading ? 'Reading the counts…' : esc(w.error || 'No counts yet.')}</div></section>`;
+    const d = (s, y) => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(y ? { year: 'numeric' } : {}) });
+    const share = (n, of) => of ? Math.round(n / of * 100) + '%' : '0%', mins = m => m == null ? '—' : m < 1 ? 'under 1 min' : m < 90 ? m + ' min' : m < 2880 ? (m / 60).toFixed(1) + ' h' : Math.round(m / 1440) + ' days';
+    const top = k => [...w.chats].sort((a, b) => b[k] - a[k]).slice(0, 6), in6 = new Set([...top('in'), ...top('out')]);
+    const named = w.chats.filter(c => in6.has(c)).slice(0, 7), col = c => `var(--tk-${[1, 2, 3, 4, 5, 7, 8][named.indexOf(c)]})`; // w.chats comes biggest first
+    const card = (h, body) => `<div class="hxd-card"><h5>${h}</h5>${body}</div>`;
+    const donut = (h, k, word) => { const total = w[k], parts = named.filter(c => c[k]).sort((a, b) => b[k] - a[k]).map(c => ({ n: c.name, v: c[k], c: col(c) })), rest = total - parts.reduce((n, p) => n + p.v, 0);
+      if (rest > 0) parts.push({ n: `Everyone else (${w.chats.filter(c => c[k] && !named.includes(c)).length})`, v: rest, c: 'var(--tk-6)' });
+      let at = 0; const arcs = parts.map(p => { const len = p.v / total * 100, s = `<circle cx="21" cy="21" r="15.915" fill="none" stroke="${p.c}" stroke-width="7" stroke-dasharray="${Math.max(.4, len - .6).toFixed(2)} ${(100 - Math.max(.4, len - .6)).toFixed(2)}" stroke-dashoffset="${(25 - at).toFixed(2)}"><title>${esc(p.n)}: ${p.v} ${word} (${share(p.v, total)})</title></circle>`; at += len; return s; }).join('');
+      return card(h, `<svg viewBox="0 0 42 42" role="img" aria-label="${h}">${arcs}<text x="21" y="22">${total}</text><text x="21" y="27">${word.toUpperCase()}</text></svg>${parts.map(p => `<div class="wa-lg"><i style="background:${p.c}"></i><span title="${esc(p.n)}">${esc(p.n)}</span><b>${p.v}</b><em>${share(p.v, total)}</em></div>`).join('')}`); };
+    const rows = w.chats.slice(0, 8), max = Math.max(1, ...rows.map(c => Math.max(c.in, c.out)));
+    const bar = (c, k, cls) => `<i class="${cls}" style="width:${(c[k] / max * 100).toFixed(1)}%"></i>`;
+    const give = card('Give and take · your busiest chats', `<div class="wa-gt h"><span>Chat</span><span><span class="wa-key"><i class="rx"></i>Received</span><span class="wa-key"><i class="tx"></i>Sent</span></span><span>Rec / sent</span><span title="The middle time from their first unanswered message to your reply">You reply</span></div>${rows.map(c => `<div class="wa-gt"><span class="n" title="${esc(c.name)}">${esc(c.name)}</span><span class="br">${bar(c, 'in', 'rx')}${bar(c, 'out', 'tx')}</span><span>${c.in} / ${c.out}</span><span title="${c.replies} replies measured">${c.replies >= 3 ? mins(c.replyMin) : '—'}</span></div>`).join('')}<p>Reply time is the middle one, for direct chats with at least three replies.</p>`);
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], hh = h => String(h).padStart(2, '0') + ':00', peak = Math.max(1, ...w.grid.flat()), dayN = w.grid.map(r => r.reduce((a, b) => a + b, 0));
+    const hourN = Array.from({ length: 24 }, (_, h) => w.grid.reduce((n, r) => n + r[h], 0)), bh = hourN.indexOf(Math.max(...hourN)), bd = dayN.indexOf(Math.max(...dayN));
+    const heat = card('When it arrives · messages received', `<div class="wa-hm">${w.grid.map((r, i) => `<span>${days[i]}</span>${r.map((v, h) => `<i title="${days[i]} ${hh(h)}: ${v} received"${v ? ` style="background:color-mix(in srgb, var(--tk-3) ${Math.round(18 + v / peak * 82)}%, var(--soft))"` : ''}></i>`).join('')}<span class="t">${dayN[i]}</span>`).join('')}<span></span>${[0, 3, 6, 9, 12, 15, 18, 21].map(h => `<span class="hr">${String(h).padStart(2, '0')}</span>`).join('')}<span></span></div><p>Brighter means more. Busiest hour ${hh(bh)}–${hh((bh + 1) % 24)} (${hourN[bh]} messages), busiest day ${days[bd]} (${dayN[bd]}).</p>`);
+    const mix = parts => { const all = parts.reduce((n, p) => n + p[1], 0); return `<div class="wa-mix">${parts.filter(p => p[1]).map(p => `<i style="flex:${p[1]};background:var(--tk-${p[2]})" title="${p[0]}: ${p[1]}"></i>`).join('')}</div><div>${parts.filter(p => p[1]).map(p => `<span class="wa-key"><i style="background:var(--tk-${p[2]})"></i>${p[0]} ${p[1]} · ${share(p[1], all)}</span>`).join('')}</div>`; };
+    const grp = w.chats.filter(c => c.group).reduce((n, c) => n + c.in + c.out, 0), all = w.in + w.out;
+    const kinds = k => { const t = n => (w.types[n] || {})[k] || 0, base = [['Text', t('text'), 2], ['Voice note', t('voice') + t('audio'), 4], ['Photo', t('image'), 3], ['Document', t('document'), 5]]; return mix([...base, ['Other', w[k] - base.reduce((n, p) => n + p[1], 0), 6]]); };
+    const mixes = card('The mix', `${mix([['Direct', all - grp, 2], ['Groups', grp, 5]])}<h5>What you receive</h5>${kinds('in')}<h5>What you send</h5>${kinds('out')}`);
+    const L = w.left;
+    return `<section class="wa"><div class="hxd-sh"><h4>Your WhatsApp</h4><span>Last 7 days · ${d(w.from)} to ${d(w.to, 1)} · updated ${esc(hm(w.builtAt))}</span></div>${w.failed ? `<div class="wa-fail">The ${esc(hm(w.failed.at))} update failed, so these are the earlier figures: ${esc(w.failed.why)}</div>` : ''}
+      <div class="wa-tiles"><div><b>${w.in}</b>Received</div><div><b>${w.out}</b>Sent</div><div><b>${w.chats.length}</b>Chats</div><div><b>${mins(w.replyMin)}</b>Typical reply</div></div>
+      <div class="wa-two">${donut('Who sends you most', 'in', 'received')}${donut('Who you send to most', 'out', 'sent')}</div>${give}${heat}${mixes}
+      <p>Read from WhatsApp Web by OpenBot once a day. Left out: ${L.ignoredChats} chats you marked “ignore” (${L.ignored} messages), your notes to yourself (${L.self}), calls and system items (${L.notMessages}).</p></section>`;
   }
   function deskDrawer(a) {
     const k = keyOf(a), st = seatState(a), ld = S.agents.find(x => x.department === a.department && x.lead), n = esc(who(a)), office = S.health?.model || 'sonnet', rs = roleSkills(a);
@@ -4950,7 +5193,7 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
     const cost = cj && cj.tasks ? `<div class="hxd-cost">${cj.tasks} task${cj.tasks > 1 ? 's' : ''} costed · <b>${cj.approved}</b> approved${cj.revised ? ` · ${cj.revised} sent back` : ''} · ${usd(cj.cost)} at API prices · <b>${usd(cj.perApproved)}</b> per approved result</div>` : '';
     const recent = `<section><div class="hxd-sh"><h4>Done lately</h4><span class="r">${st.done} in total</span></div>${cost}${dl.map(x => `<button type="button" class="hxd-dl" data-review="${esc(x.id)}" title="Open the result"><span>${esc(x.title)}</span><em>${[x.closed ? 'Rejected' : x.error ? 'Failed' : x.approvedAt ? 'Approved' : 'Done', x.revisions ? `revised ${x.revisions === 1 ? 'once' : x.revisions + ' times'}` : '', ago(x.doneAt)].filter(Boolean).join(' · ')}</em></button>`).join('') || '<div class="hxd-e">Nothing finished yet.</div>'}</section>`;
     const crumb = `<div class="hxo-crumb"><button type="button" data-hxoffice><img src="/people/chief.png" alt="">Office · Nora</button><span class="sep">›</span><button type="button" data-hxclose>${ld && ld.portrait ? `<img src="${esc(ld.portrait)}" alt="">` : ''}${esc(deptName(a.department))}${ld && ld.person ? ' · ' + esc(ld.person) : ''}</button><span class="sep">›</span><span class="here">${a.portrait ? `<img src="${esc(a.portrait)}" alt="">` : ''}${n}</span></div>`;
-    return `<div class="hxd-dim" data-hxclose></div><aside class="hxd" role="dialog" aria-modal="true" aria-label="${n}, ${esc(a.person ? tc(a.name) : a.role)}"><div class="hxd-top">${crumb}<button type="button" class="hxd-x" data-hxclose aria-label="Close (Esc)" title="Close (Esc)">✕</button></div><div class="hxd-sc">${head}${visits}${more}${now}${waiting}${recent}</div></aside>`;
+    return `<div class="hxd-dim" data-hxclose></div><aside class="hxd" role="dialog" aria-modal="true" aria-label="${n}, ${esc(a.person ? tc(a.name) : a.role)}"><div class="hxd-top">${crumb}<button type="button" class="hxd-x" data-hxclose aria-label="Close (Esc)" title="Close (Esc)">✕</button></div><div class="hxd-sc">${head}${visits}${more}${now}${waiting}${recent}${a.id === 'wapp' ? waCard() : ''}</div></aside>`;
   }
   function drawer() { // open, refresh or close the drawer; the page redraws every few seconds, so it writes only when something changed and keeps the scroll
     const w = el('hxDr'); if (!w) return;

@@ -42,14 +42,19 @@ export function parse(j) {
   return { rows, total: Number.isFinite(+j?.total) ? +j.total : null, complete: Number.isFinite(+j?.complete) ? +j.complete : null };
 }
 
+// Wesley, 26 Nov 2026: "Delivered - not in use" is delivered. The client has chosen not to use it, so it is never overdue, due or up next.
+export const DELIVERED = /^Delivered - not in use$/i;
+// Wesley, 24 and 26 Nov 2026: a Status or Horizon of Parked, Blocked or On Hold is not live work. It stays in the open count, never overdue, due or up next.
+export const notLive = r => /\b(parked|blocked|on[\s-]?hold)\b/i.test(`${r.status || ''} ${r.horizon || ''}`);
 const PRI = { high: 0, medium: 1, low: 2 };
 const HOR = { now: 0, next: 1, later: 2 };
-// overdue = target date passed · due = within the next 14 days · up next = everything else open that is dated, in progress or flagged Now/Next
+// delivered rows are left out first · overdue = target date passed · due = within the next 14 days · up next = everything else open that is dated, in progress or flagged Now/Next
 export function classify(rows, today = new Date(), dueDays = 14) {
   const t0 = day(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
   const item = r => { const d = parseDate(r.target); return { ...r, date: d ? iso(d) : '', days: d ? day(d.getTime()) - t0 : null }; };
-  const all = rows.map(item), overdue = [], due = [], next = [];
+  const all = rows.filter(r => !DELIVERED.test(r.status || '')).map(item), overdue = [], due = [], next = [];
   for (const r of all) {
+    if (notLive(r)) continue;
     if (r.days !== null && r.days < 0) overdue.push(r);
     else if (r.days !== null && r.days <= dueDays) due.push(r);
     else {

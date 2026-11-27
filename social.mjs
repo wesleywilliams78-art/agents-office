@@ -37,6 +37,27 @@ export function places(text) {
   return [...out].slice(0, 8);
 }
 
+const FINISHED = /\.(mp4|mov|png|jpe?g|webp|gif|pdf|pptx|docx|xlsx|zip|html)$/i, NOTE = /\.(md|txt|srt|csv|json)$/i;
+/** Finished work first (web links, then media and documents, then folders), and the notes and briefs only when nothing finished exists (Wesley, 21 Nov 2026: OPEN must open the finished piece, not its brief). */
+export function finished(list) {
+  const sets = new Set(); // slide-01.png, page-2.jpg...: a set of pages opens as its folder, not the first slide
+  list = [...new Set(list.map(x => { if (!/[\\/](slide|page|card)[-_ ]?\d+\.(png|jpe?g|webp)$/i.test(x)) return x; const d = x.replace(/[\\/][^\\/]+$/, ''); sets.add(d); return d; }))];
+  const rank = x => /^https?:/.test(x) ? 0 : FINISHED.test(x) || sets.has(x) ? 1 : NOTE.test(x) ? 3 : 2;
+  const has = list.some(x => rank(x) < 2);
+  return list.filter(x => !/[\\/]\s/.test(x)).filter(x => !has || rank(x) !== 3).sort((a, b) => rank(a) - rank(b));
+}
+
+/** The tasks handed on from this one, down the chain (the carousel copy hands on to the build): their results hold the finished files. Newest first. */
+function kin(t, tasks) {
+  if (!t) return [];
+  const out = [], seen = new Set([t.id]); let frontier = [t.id];
+  while (frontier.length && out.length < 12) {
+    const next = tasks.filter(x => x.handoffTask && frontier.includes(x.handoffTask) && !seen.has(x.id));
+    next.forEach(x => { seen.add(x.id); out.push(x); }); frontier = next.map(x => x.id);
+  }
+  return out.sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
+}
+
 /** One card per workstream: its next post (this week's overdue ones first), and where that post stands. */
 export function streams({ posts, done = {}, social = { tasks: {}, signed: {} }, tasks = [], today = Date.now() }) {
   const from = mondayOf(today), byId = new Map(tasks.map(t => [t.id, t]));
@@ -45,7 +66,7 @@ export function streams({ posts, done = {}, social = { tasks: {}, signed: {} }, 
     const p = mine[0]; if (!p) return { ...s, post: null };
     const key = keyOf(p), t = byId.get(social.tasks[key]), signedAt = social.signed[key] || null;
     const files = String(p.files || '').split(/\s*;\s*|\s+\((?![^()]*\)\.[A-Za-z0-9]{2,5}\b)/).map(x => x.trim()).filter(looksLikePath); // " (note)" ends a path; "(no audio).mp4" is part of one
-    const found = [...new Set([...(p.folder ? [p.folder] : []), ...files, ...places(t && t.result)])];
+    const found = finished([...new Set([...(p.folder ? [p.folder] : []), ...files, ...places(t && t.result), ...kin(t, tasks).flatMap(k => places(k.result))])]);
     const ready = /built|approved|drafted|ready/.test(p.status || '') && !/not drafted/.test(p.status || ''); // "planned, not drafted yet" is not ready
     const state = t && ['next', 'doing', 'scheduled'].includes(t.state) ? 'working'
       : t && t.state === 'waiting' ? 'review'

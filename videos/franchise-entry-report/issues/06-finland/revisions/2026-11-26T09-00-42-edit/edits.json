@@ -1,0 +1,12 @@
+{
+ "issue": "06-finland",
+ "why": "Read-back only: view pages of approved revision 2026-11-26T08-18-15-edit. No content change; do not promote.",
+ "base": "videos/franchise-entry-report/issues/06-finland/revisions/2026-11-26T08-18-15-edit/issue.json",
+ "at": "2026-11-26T09:00:42.687Z",
+ "edits": [
+  {
+   "path": "dateLong",
+   "value": "27 NOV 2026"
+  }
+ ]
+}

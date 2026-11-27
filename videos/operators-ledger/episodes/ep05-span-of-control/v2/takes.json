@@ -1,0 +1,340 @@
+[
+ {
+  "text": "One operations manager.",
+  "words": 3,
+  "takes": [
+   81,
+   103,
+   145
+  ],
+  "kept": 2,
+  "tempo": 1,
+  "wpm": 145
+ },
+ {
+  "text": "Six sites, and the week holds.",
+  "words": 6,
+  "takes": [
+   117,
+   147
+  ],
+  "kept": 1,
+  "tempo": 1,
+  "wpm": 147
+ },
+ {
+  "text": "Eleven sites, and it doesn't.",
+  "words": 5,
+  "takes": [
+   151,
+   149
+  ],
+  "kept": 1,
+  "tempo": 1,
+  "wpm": 149
+ },
+ {
+  "text": "Where is the line?",
+  "words": 4,
+  "takes": [
+   236,
+   214,
+   208
+  ],
+  "kept": 2,
+  "tempo": 0.85,
+  "wpm": 177
+ },
+ {
+  "text": "Cross it, and the site nobody visits slips first.",
+  "words": 9,
+  "takes": [
+   156,
+   141
+  ],
+  "kept": 1,
+  "tempo": 1,
+  "wpm": 141
+ },
+ {
+  "text": "You find out from the P and L.",
+  "words": 8,
+  "takes": [
+   217,
+   259,
+   271
+  ],
+  "kept": 0,
+  "tempo": 0.85,
+  "wpm": 184
+ },
+ {
+  "text": "It's called span of control: how many sites one manager can really run.",
+  "words": 13,
+  "takes": [
+   161,
+   128
+  ],
+  "kept": 1,
+  "tempo": 1,
+  "wpm": 128
+ },
+ {
+  "text": "There is no magic number.",
+  "words": 5,
+  "takes": [
+   127
+  ],
+  "kept": 0,
+  "tempo": 1,
+  "wpm": 127
+ },
+ {
+  "text": "There is a week.",
+  "words": 4,
+  "takes": [
+   211,
+   210,
+   275
+  ],
+  "kept": 1,
+  "tempo": 0.85,
+  "wpm": 179
+ },
+ {
+  "text": "Start with the hours.",
+  "words": 4,
+  "takes": [
+   166,
+   171,
+   203
+  ],
+  "kept": 0,
+  "tempo": 0.934,
+  "wpm": 155
+ },
+ {
+  "text": "Forty-five in a week.",
+  "words": 4,
+  "takes": [
+   167,
+   141
+  ],
+  "kept": 1,
+  "tempo": 1,
+  "wpm": 141
+ },
+ {
+  "text": "Twelve go on reports and meetings.",
+  "words": 6,
+  "takes": [
+   108,
+   112,
+   140
+  ],
+  "kept": 2,
+  "tempo": 1,
+  "wpm": 140
+ },
+ {
+  "text": "That leaves thirty-three.",
+  "words": 3,
+  "takes": [
+   115,
+   100,
+   110
+  ],
+  "kept": 0,
+  "tempo": 1,
+  "wpm": 115
+ },
+ {
+  "text": "Each site costs about four hours: three on site, one on the road.",
+  "words": 13,
+  "takes": [
+   172,
+   151,
+   170
+  ],
+  "kept": 1,
+  "tempo": 1,
+  "wpm": 151
+ },
+ {
+  "text": "Six sites is twenty-four hours.",
+  "words": 5,
+  "takes": [
+   137
+  ],
+  "kept": 0,
+  "tempo": 1,
+  "wpm": 137
+ },
+ {
+  "text": "Nine spare.",
+  "words": 2,
+  "takes": [
+   145
+  ],
+  "kept": 0,
+  "tempo": 1,
+  "wpm": 145
+ },
+ {
+  "text": "Eleven sites is forty-four.",
+  "words": 4,
+  "takes": [
+   125
+  ],
+  "kept": 0,
+  "tempo": 1,
+  "wpm": 125
+ },
+ {
+  "text": "Eleven short.",
+  "words": 2,
+  "takes": [
+   130
+  ],
+  "kept": 0,
+  "tempo": 1,
+  "wpm": 130
+ },
+ {
+  "text": "Now one site goes wrong.",
+  "words": 5,
+  "takes": [
+   172,
+   189,
+   154
+  ],
+  "kept": 2,
+  "tempo": 1,
+  "wpm": 154
+ },
+ {
+  "text": "It eats eight hours.",
+  "words": 4,
+  "takes": [
+   107,
+   189,
+   127
+  ],
+  "kept": 2,
+  "tempo": 1,
+  "wpm": 127
+ },
+ {
+  "text": "Six sites absorb that, with one to spare.",
+  "words": 8,
+  "takes": [
+   144
+  ],
+  "kept": 0,
+  "tempo": 1,
+  "wpm": 144
+ },
+ {
+  "text": "Eleven can't: five sites go unvisited that week.",
+  "words": 8,
+  "takes": [
+   124,
+   143
+  ],
+  "kept": 1,
+  "tempo": 1,
+  "wpm": 143
+ },
+ {
+  "text": "So the limit isn't a number of sites.",
+  "words": 8,
+  "takes": [
+   179,
+   179,
+   167
+  ],
+  "kept": 2,
+  "tempo": 0.928,
+  "wpm": 155
+ },
+ {
+  "text": "It's the hours left after the trouble.",
+  "words": 7,
+  "takes": [
+   203,
+   160,
+   192
+  ],
+  "kept": 1,
+  "tempo": 1,
+  "wpm": 160
+ },
+ {
+  "text": "One site in trouble: six is the limit.",
+  "words": 8,
+  "takes": [
+   136
+  ],
+  "kept": 0,
+  "tempo": 1,
+  "wpm": 136
+ },
+ {
+  "text": "Two: four.",
+  "words": 2,
+  "takes": [
+   78,
+   80,
+   88
+  ],
+  "kept": 2,
+  "tempo": 1,
+  "wpm": 88
+ },
+ {
+  "text": "Cut each visit to three hours, and eight.",
+  "words": 8,
+  "takes": [
+   167,
+   152,
+   153
+  ],
+  "kept": 1,
+  "tempo": 1,
+  "wpm": 152
+ },
+ {
+  "text": "Hire the second area manager at site seven.",
+  "words": 8,
+  "takes": [
+   180,
+   158,
+   161
+  ],
+  "kept": 1,
+  "tempo": 1,
+  "wpm": 158
+ },
+ {
+  "text": "Your question for Monday: how many hours a week does each site really cost your ops manager?",
+  "words": 17,
+  "takes": [
+   167,
+   170,
+   159
+  ],
+  "kept": 2,
+  "tempo": 1,
+  "wpm": 159
+ },
+ {
+  "text": "This is the Operator's Ledger.",
+  "words": 5,
+  "takes": [
+   135
+  ],
+  "kept": 0,
+  "tempo": 1,
+  "wpm": 135
+ }
+]

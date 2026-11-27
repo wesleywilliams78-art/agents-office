@@ -1,0 +1,122 @@
+[
+ {
+  "key": "s1-0",
+  "text": "One operations manager.",
+  "words": 3,
+  "takes": [
+   "114",
+   "103",
+   "95"
+  ],
+  "kept": 0,
+  "tempo": 1,
+  "wpm": 114
+ },
+ {
+  "key": "s1-1",
+  "text": "Six sites, and the week holds.",
+  "words": 6,
+  "takes": [
+   "170",
+   "118",
+   "156"
+  ],
+  "kept": 2,
+  "tempo": 1,
+  "wpm": 156
+ },
+ {
+  "key": "s1-2",
+  "text": "Eleven sites, and it doesn't.",
+  "words": 5,
+  "takes": [
+   "153",
+   "145"
+  ],
+  "kept": 1,
+  "tempo": 1,
+  "wpm": 145
+ },
+ {
+  "key": "s1-3",
+  "text": "Where is the line?",
+  "words": 4,
+  "takes": [
+   "246",
+   "208",
+   "273",
+   "216",
+   "183",
+   "220"
+  ],
+  "kept": 4,
+  "tempo": 0.847,
+  "wpm": 155
+ },
+ {
+  "key": "s2-0",
+  "text": "Cross it, and the site nobody visits slips first.",
+  "words": 9,
+  "takes": [
+   "160",
+   "133"
+  ],
+  "kept": 1,
+  "tempo": 1,
+  "wpm": 133
+ },
+ {
+  "key": "s2-1",
+  "text": "You find out from the P and L.",
+  "words": 8,
+  "takes": [
+   "280(no and)",
+   "261(no and)",
+   "226(no and)",
+   "245",
+   "327(no and)",
+   "256(no and)"
+  ],
+  "kept": 3,
+  "tempo": 0.8,
+  "wpm": 196
+ },
+ {
+  "key": "s3-0",
+  "text": "It's called span of control: how many sites one manager can really run.",
+  "words": 13,
+  "takes": [
+   "143"
+  ],
+  "kept": 0,
+  "tempo": 1,
+  "wpm": 143
+ },
+ {
+  "key": "s3-1",
+  "text": "There is no magic number.",
+  "words": 5,
+  "takes": [
+   "186",
+   "179",
+   "162"
+  ],
+  "kept": 2,
+  "tempo": 0.957,
+  "wpm": 155
+ },
+ {
+  "key": "s3-2",
+  "text": "There is a week.",
+  "words": 4,
+  "takes": [
+   "195",
+   "237",
+   "264",
+   "149"
+  ],
+  "kept": 3,
+  "tempo": 1,
+  "wpm": 149
+ }
+]

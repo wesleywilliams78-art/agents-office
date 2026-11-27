@@ -1,0 +1,66 @@
+· voicing line 1 of 5
+· voicing line 2 of 5
+· voicing line 3 of 5
+· voicing line 4 of 5
+· voicing line 5 of 5
+· softening the plosives
+· timing the words of line 1
+· timing the words of line 2
+· timing the words of line 3
+· timing the words of line 4
+· timing the words of line 5
+merged s2,s3,s5,s7,s8 into ep05v3
+{
+ "id": "ep05v3fix",
+ "source": "clone",
+ "standIn": false,
+ "voice": "Wesley (VoiceStudio voxcpm2, profile ca7acc09)",
+ "lines": [
+  {
+   "id": "s2",
+   "duration": 13.35,
+   "wpm": 130
+  },
+  {
+   "id": "s3",
+   "duration": 10.75,
+   "wpm": 140
+  },
+  {
+   "id": "s5",
+   "duration": 13.42,
+   "wpm": 134
+  },
+  {
+   "id": "s7",
+   "duration": 12.04,
+   "wpm": 150
+  },
+  {
+   "id": "s8",
+   "duration": 13.12,
+   "wpm": 146
+  }
+ ],
+ "warnings": [
+  "line s2: Whisper did not hear \"and\": retake that line"
+ ]
+}
+s2-0 138 wpm takes 138
+s2-1 125 wpm takes 125
+s2-2 147 wpm takes 199, 165, 147
+s2-3 243 wpm (OUT OF BAND) takes 342, 408, 375, 297, 243, 321, 243, 348, 353, 304
+s3-0 167 wpm (OUT OF BAND) takes 175, 196, 167, 198, 187, 186
+s3-1 156 wpm (OUT OF BAND) takes 195, 156, 179, 170, 209, 170, 158, 169, 173, 164
+s3-2 147 wpm takes 172, 156, 160, 178, 158, 147
+s3-3 164 wpm takes 240, 219, 288, 191, 318, 226, 182, 164
+s5-0 141 wpm takes 164, 141
+s5-1 148 wpm takes 148
+s5-2 144 wpm takes 144
+s5-3 156 wpm (OUT OF BAND) takes 163, 156, 183, 179, 164, 164, 184, 170, 206, 195
+s7-0 179 wpm (OUT OF BAND) takes 197, 179, 198, 201, 234, 185
+s7-1 157 wpm (OUT OF BAND) takes 193, 185, 216, 180, 210, 157, 218, 208, 190, 182
+s7-2 152 wpm takes 226, 165, 174, 152
+s8-0 146 wpm takes 167, 157, 146
+s8-1 136 wpm takes 114, 136
+s8-2 180 wpm (OUT OF BAND) takes 231, 180, 190, 197, 225, 180, 194, 190, 196, 200

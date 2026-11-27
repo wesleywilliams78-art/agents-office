@@ -1,0 +1,12 @@
+{
+ "issue": "06-finland",
+ "why": "No-change rebuild to view pages 5 to 7 for the carousel page check. Not to be made live.",
+ "base": "videos/franchise-entry-report/issues/06-finland/revisions/2026-11-26T09-12-19-edit/issue.json",
+ "at": "2026-11-26T09:12:43.207Z",
+ "edits": [
+  {
+   "path": "dateLong",
+   "value": "27 NOV 2026"
+  }
+ ]
+}

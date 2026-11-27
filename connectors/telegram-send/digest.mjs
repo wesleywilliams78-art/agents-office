@@ -9,8 +9,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const BASE = process.env.OFFICE_URL || 'http://localhost:4520';
 const NAMES = { imran: "Imran's Diner", creamy: 'Creamy', qamaria: 'Qamaria UK' };
 const HR = /\b(visa|immigration|warning|disciplin\w*|performance review|sick|sickness|absence|dismiss\w*|redundan\w*|grievance|probation)\b/i;
-// Wesley, 13 Nov 2026: Status exactly "Delivered - not in use" counts as complete in the digest (sheet and Dashboard unchanged).
-const DELIVERED = /^Delivered - not in use$/;
+// Delivered - not in use, Parked, Blocked and On Hold rows are never overdue or due: trackers.mjs and plans.mjs decide that for every view.
 const esc =s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const nice = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }); };
@@ -19,6 +18,11 @@ const get = async p => { const r = await fetch(BASE + p, { signal: AbortSignal.t
 export async function collect(now = new Date()) {
   const today = ymd(now), tom = ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
   const out = { today: [], overdue: [], tomorrow: [], notes: [] };
+  // Wesley, 24 Nov 2026: the office only re-reads a sheet every 6 hours, so a row parked since then still showed. Re-read the sheets first.
+  if (!process.env.DIGEST_NO_SYNC) await Promise.all(['/api/trackers/sync', '/api/plans/sync'].map(async p => {
+    try { const r = await fetch(BASE + p, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(200000) }); const j = await r.json().catch(() => ({})); if (j.failed?.length) out.notes.push('Sheet refresh failed, showing the last copy: ' + j.failed.join('; ')); }
+    catch (e) { out.notes.push('Sheet refresh failed, showing the last copy: ' + e.message); }
+  }));
   const add = (client, task, owner, date, late) => {
     const hr = HR.test(task);
     const it = { client, task: hr ? 'HR item: office only' : task, owner: hr ? 'Role holder' : owner || '-', date, late };
@@ -28,14 +32,14 @@ export async function collect(now = new Date()) {
     const t = await get('/api/trackers');
     for (const tr of t.trackers || []) {
       const v = tr.view; if (!v) { out.notes.push(`${NAMES[tr.client] || tr.name}: no data yet`); continue; }
-      for (const r of [...v.overdue, ...v.due]) { if (!r.date || r.completed || DELIVERED.test(r.status || '')) continue; if (r.days < 0) add(NAMES[tr.client] || tr.name, r.action, r.owner, r.date, -r.days); else if (r.days <= 1) add(NAMES[tr.client] || tr.name, r.action, r.owner, r.date, 0); }
+      for (const r of [...v.overdue, ...v.due]) { if (!r.date || r.completed) continue; if (r.days < 0) add(NAMES[tr.client] || tr.name, r.action, r.owner, r.date, -r.days); else if (r.days <= 1) add(NAMES[tr.client] || tr.name, r.action, r.owner, r.date, 0); }
     }
   } catch (e) { out.notes.push('Trackers unreadable: ' + e.message); }
   try {
     const p = await get('/api/plans');
     for (const pl of p.plans || []) {
       const v = pl.view; if (!v) { out.notes.push(`${NAMES[pl.client] || pl.name}: no data yet`); continue; }
-      for (const ph of v.phases || []) for (const r of ph.tasks || []) { if (r.done || !r.end) continue; if (r.end < today) add(NAMES[pl.client] || pl.name, r.task, r.owner, r.end, r.daysLate || 1); else add(NAMES[pl.client] || pl.name, r.task, r.owner, r.end, 0); }
+      for (const ph of v.phases || []) for (const r of ph.tasks || []) { if (r.done || r.parked || !r.end) continue; if (r.end < today) add(NAMES[pl.client] || pl.name, r.task, r.owner, r.end, r.daysLate || 1); else add(NAMES[pl.client] || pl.name, r.task, r.owner, r.end, 0); }
     }
   } catch (e) { out.notes.push('Plans unreadable: ' + e.message); }
   out.overdue.sort((a, b) => b.late - a.late || a.client.localeCompare(b.client));
