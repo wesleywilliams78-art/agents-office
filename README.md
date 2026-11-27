@@ -361,17 +361,22 @@ Motion Studio, token use and SAVE A COPY answer the phone only for the Tailscale
   map, the ones not in the AIOS yet read-only. A desk card says what it is missing (no job line, no
   brief, no skill), the map tile counts them (*N to brief*), and the desk drawer shows its model,
   tools, brief and skills.
-- **Tokens.** A coach on top names the one thing to do now that saves the most: hand over a heavy
-  chat used today (with a copy button for the handover prompt and the tokens saved per turn), move
-  a desk's light Opus runs to Sonnet, fold a desk's corrections into its skill, or hand over earlier
-  as a habit. Below it, where the tokens go: today, 7 days and 30 days; a bar per day, chats against the
-  office; every Claude Code chat with its turns, peak context, cache-read share and a verdict
-  (*should have handed over* past 60% of the 1M window); the office's runs by desk, department,
-  routine, model or kind, with cost, approvals and sends-back; and the return on it (cost per
-  approved deliverable, rework by desk, Opus runs Sonnet could do, time to approval). Chats are read
-  from the transcripts under `~/.claude/projects` (only what they added since the last read);
-  every Claude run the office starts is written to `data/tokens.jsonl` and summed on its task
-  (`task.usage`). Office runs from before 3 Nov 2026 were never saved. This computer only.
+- **Usage (on the Finance page).** Folded to one line (the total and its period) until you click it;
+  the browser remembers. Laid out like OpenBot's Usage screen: pick who, cost or tokens,
+  and today, 7 or 30 days. It shows the total, one line each for office desks, Claude Code chats and
+  OpenBot agents, a daily chart, the token totals (without cache reads, with them, cached and
+  uncached input, cache creation, output, your messages, finished replies) and a breakdown by model,
+  agent or day, each desk named. Cost is only a recorded one, in US dollars at API prices: what
+  Claude reported for an office run, or OpenBot's own estimate; chats have none and show a dash.
+  OpenBot agents' names, tokens, cost and message counts are read from OpenBot's database on this
+  computer, read-only (no message text, nothing written). Its layout is OpenBot's own, so if an update
+  breaks the read, the card says so and shows OpenBot's Claude transcripts instead. Your messages are
+  not counted for office desks, and usage per skill is not shown. Folded below it: the plan gauge,
+  Toki's latest note, flags (Opus runs Sonnet could do, rework, heavy chats), cost per desk and per
+  deliverable, and last-7-days charts. Chats are read from the transcripts under `~/.claude/projects`
+  (only what they added since the last read); every Claude run the office starts is written to
+  `data/tokens.jsonl` and summed on its task (`task.usage`). The Claude Code box's runs are counted
+  once, from that file. Office runs from before 3 Nov 2026 were never saved. This computer only.
 
 ## Which model, and how much of your plan
 

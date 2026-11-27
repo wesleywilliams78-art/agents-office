@@ -1234,6 +1234,38 @@ await step('tokens: chats are totalled from their transcripts and re-read only w
     if (desk.key !== 'SCOUT' || desk.runs !== 2 || desk.cost !== 0.75 || desk.approved !== 1 || desk.revised !== 1 || desk.perApproved !== 0.75) throw new Error('by desk: ' + JSON.stringify(desk));
     if (per?.kind !== 'Art of Operations reel' || per.perApproved !== 0.75 || per.reviseCost !== 0.25) throw new Error('per deliverable: ' + JSON.stringify(per));
     if (r.roi.modelFit.lightRuns !== 2 || r.roi.approval.yourTurn !== 0.5 || r.roi.approval.endToEnd !== 2.5 || r.roi.rework[0].rate !== 1) throw new Error('roi: ' + JSON.stringify(r.roi));
+    // the usage dashboard (27 Nov): one finished reply counted once, tokens without cache reads, a cost only where one was reported, OpenBot named apart, Grace's transcripts taken out
+    const done = L({ type: 'assistant', timestamp: ts, message: { id: 'e1', model: 'claude-sonnet-5-5', stop_reason: 'end_turn', usage: { input_tokens: 1, output_tokens: 9, cache_read_input_tokens: 100, cache_creation_input_tokens: 10 } } });
+    const bot = path.join(root, 'C--x-OpenBot-Agents-agent-abcdef12-0000'); fs.mkdirSync(bot); fs.writeFileSync(path.join(bot, 'o1.jsonl'), done + done);
+    fs.writeFileSync(path.join(proj, 's2.jsonl'), done + done); fs.writeFileSync(path.join(proj, 'g1.jsonl'), done);
+    fs.mkdirSync(path.join(data, 'claude-box')); fs.writeFileSync(path.join(data, 'claude-box', 'run-a.jsonl'), L({ type: 'system', subtype: 'init', session_id: 'g1' }));
+    const grace = tk.boxSessions(data), all = (await tk.scanChats(data, { root })).filter(x => !grace.has(x.id));
+    const view = who => tk.usageView({ sessions: all, ledger: tk.readLedger(data), agents: [{ id: 'scout', name: 'SCOUT', person: 'Sam' }], officeProject, who });
+    const u = view(''), by = k => u.agents.find(a => a.key === k);
+    if (!grace.has('g1') || u.daily.length !== 30 || u.totals.cost !== 0.75 || u.totals.runs !== 2 || u.totals.sessions !== 6 || u.totals.userMessages !== 1 || u.totals.replies !== 3) throw new Error('usage totals: ' + JSON.stringify(u.totals));
+    if (by('desk:scout').name !== 'Sam (Scout)' || by('desk:scout').cost !== 0.75 || by('chats').cost !== null || by('chats').tokens !== 691 || by('openbot:abcdef12').tokens !== 20 || by('openbot:abcdef12').processed !== 120) throw new Error('usage by agent: ' + JSON.stringify(u.agents));
+    const only = view('openbot:abcdef12'); if (only.totals.tokens !== 20 || only.totals.cost !== null || only.totals.userMessages !== null || only.people.length !== u.people.length) throw new Error('usage, one agent: ' + JSON.stringify(only.totals));
+    // OpenBot's own records, read-only: they replace its transcripts (names, cost, messages), an agent it dropped is only noted, an unreadable database falls back
+    const sqlite = await import('node:sqlite').catch(() => null);
+    if (sqlite) {
+      const file = path.join(tmp, 'openbot.db'), db = new sqlite.DatabaseSync(file), iso = new Date().toISOString(), id = 'agent-abcdef12-0000';
+      db.exec('CREATE TABLE projection_agents (agent_id TEXT, agent_json TEXT); CREATE TABLE agent_usage_records (agent_id TEXT, session_id TEXT, provider TEXT, model TEXT, occurred_at TEXT, tokens_json TEXT, estimated_cost_usd REAL); CREATE TABLE agent_usage_activity (agent_id TEXT, session_id TEXT, provider TEXT, model TEXT, kind TEXT, occurred_at TEXT)');
+      db.prepare('INSERT INTO projection_agents VALUES (?, ?)').run(id, JSON.stringify({ name: 'Willa' }));
+      const rec = db.prepare('INSERT INTO agent_usage_records VALUES (?, ?, ?, ?, ?, ?, ?)'), act = db.prepare('INSERT INTO agent_usage_activity VALUES (?, ?, ?, ?, ?, ?)');
+      rec.run(id, 's-a', 'claude', 'claude-sonnet-5-5', iso, JSON.stringify({ uncachedInput: 5, cachedInput: 1000, cacheCreation: 50, output: 20 }), 0.4);
+      rec.run(id, 'finish-check:b', 'claude', 'claude-haiku-5-5', iso, JSON.stringify({ uncachedInput: 1, cachedInput: 0, cacheCreation: 3, output: 1 }), null);
+      for (const [session, kind] of [['s-a', 'turn'], ['', 'user'], ['', 'assistant']]) act.run(id, session, 'claude', 'claude-sonnet-5-5', kind, iso);
+      db.close();
+      const dropped = path.join(root, 'C--x-OpenBot-Agents-agent-deadbeef-0000'); fs.mkdirSync(dropped); fs.writeFileSync(path.join(dropped, 'o2.jsonl'), done);
+      const before = fs.readFileSync(file), openbot = await tk.openbotUsage(file), chats = (await tk.scanChats(data, { root })).filter(x => !grace.has(x.id));
+      if (!before.equals(fs.readFileSync(file))) throw new Error('reading OpenBot changed its database');
+      const w = tk.usageView({ sessions: chats, ledger: tk.readLedger(data), officeProject, openbot }), bot1 = w.agents.filter(a => a.source === 'openbot');
+      if (bot1.length !== 1 || bot1[0].name !== 'Willa' || bot1[0].tokens !== 80 || bot1[0].processed !== 1080 || bot1[0].cost !== 0.4 || bot1[0].sessions !== 2 || w.openbot.gone !== 1 || w.openbot.goneTokens !== 20 || w.openbot.unpriced !== 1) throw new Error('usage from OpenBot: ' + JSON.stringify({ bot1, ob: w.openbot }));
+      const one = tk.usageView({ sessions: chats, openbot, who: 'openbot:abcdef12' }).totals; if (one.userMessages !== 1 || one.replies !== 1) throw new Error('OpenBot messages: ' + JSON.stringify(one));
+      fs.writeFileSync(file, 'not a database');
+      const bad = tk.usageView({ sessions: chats, openbot: await tk.openbotUsage(file) });
+      if (!bad.openbot.error || bad.openbot.records || bad.agents.filter(a => a.source === 'openbot').length !== 2 || (await tk.openbotUsage(path.join(tmp, 'none.db'))) !== null) throw new Error('OpenBot fallback: ' + JSON.stringify(bad.openbot));
+    }
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   // capture: every way the office starts Claude writes its run to the ledger, and every call says what it was for
   const srv = fs.readFileSync(path.join(ROOT, 'serve.mjs'), 'utf8'), lines = srv.split('\n');

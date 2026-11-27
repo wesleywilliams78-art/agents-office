@@ -832,6 +832,31 @@
   .hxo-tk .r { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--ink); } .hxo-tk .r span:last-child { color: var(--grey); }
   .hxo-tk a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-size: 12.5px; }
   @media (max-width: 900px) { .hxo-tk { grid-template-columns: 1fr 1fr; } }
+  /* Usage dashboard on the Finance page (27 Nov 2026), laid out like OpenBot's Usage screen. Source colours are the three tokens on .ud; the 8 Nov views fold under .udMore */
+  .ud { --ud-office: #D97757; --ud-chats: #8A8F98; --ud-openbot: #9B6BDF; border: 1px solid var(--line); border-radius: 18px; background: var(--card, var(--panel)); padding: 14px 24px 22px; margin-bottom: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .udHd { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); } .udHd h3 { margin: 0; font-size: 14px; font-weight: 700; }
+  .udCtl { display: flex; gap: 8px; flex-wrap: wrap; } .udCtl select, .udCtl button { font: inherit; font-size: 12.5px; color: var(--ink); background: var(--card, var(--panel)); border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; cursor: pointer; max-width: 100%; } .udCtl select:hover, .udCtl button:hover { border-color: var(--grey); }
+  .ud button { text-transform: none; letter-spacing: normal; } /* the page's buttons are capitals; this dashboard reads like its reference */
+  .udHd .udFold { display: flex; align-items: center; gap: 10px; width: 100%; font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; } .udFold .c { width: 10px; color: var(--grey); } .udFold .sum { margin-left: auto; font-size: 13px; font-weight: 600; text-align: right; }
+  .ud.folded { padding-top: 14px; padding-bottom: 14px; } .ud.folded .udHd { padding-bottom: 0; border-bottom: 0; } .ud.folded h3 { flex: 1; }
+  .udBody { max-width: 920px; margin: 0 auto; transition: opacity .15s; } .udBody.busy { opacity: .55; }
+  .udTop { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 36px; padding-top: 24px; }
+  .udBig { font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; } .udBigS { font-size: 12px; color: var(--grey); margin: 8px 0 22px; }
+  .udSrc { margin-bottom: 14px; } .udSrc .h { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; } .udSrc .h b { margin-left: auto; font-weight: 600; } .udSrc .s { font-size: 11.5px; color: var(--grey); margin-top: 4px; }
+  .udDot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; display: inline-block; } .udDot.office { background: var(--ud-office); } .udDot.chats { background: var(--ud-chats); } .udDot.openbot { background: var(--ud-openbot); }
+  .udCh h4, .udH4 { margin: 0; font-size: 13px; font-weight: 700; } .udChH { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .udLink { font: inherit; font-size: 12px; color: var(--grey); background: none; border: 0; padding: 0; cursor: pointer; } .udLink:hover { color: var(--ink); text-decoration: underline; }
+  .udPlot { position: relative; height: 200px; margin-left: 62px; } .udPlot .g { position: absolute; left: 0; right: 0; border-top: 1px solid var(--soft); } .udPlot .g span { position: absolute; right: calc(100% + 10px); top: -8px; font-size: 11px; color: var(--grey); white-space: nowrap; }
+  .udBars, .udX { display: flex; gap: 3px; } .udBars { position: absolute; inset: 0; align-items: flex-end; } .udBars div { flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; } .udBars i { display: block; width: 100%; max-width: 22px; background: var(--ud-office); border-radius: 4px 4px 0 0; } .udBars div:hover { background: var(--soft); }
+  .udX { margin: 8px 0 0 62px; height: 16px; } .udX span { flex: 1; min-width: 0; position: relative; font-size: 11px; color: var(--grey); } .udX span b { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 400; white-space: nowrap; }
+  .udSec { margin-top: 34px; }
+  .udTot { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 18px; margin-top: 16px; } .udTot .k { font-size: 11.5px; color: var(--grey); line-height: 1.35; } .udTot .v { font-size: 15px; font-weight: 600; margin-top: 5px; } .udTot .n { font-size: 10.5px; color: var(--faint); margin-top: 3px; line-height: 1.35; }
+  .udBh { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; } .udTabs { display: inline-flex; background: var(--soft); border-radius: 10px; padding: 3px; } .udTabs button { font: inherit; font-size: 12px; color: var(--grey); background: none; border: 0; border-radius: 8px; padding: 5px 13px; cursor: pointer; } .udTabs button[aria-selected="true"] { background: var(--card, var(--panel)); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .udTw { overflow-x: auto; } .udTbl { width: 100%; border-collapse: collapse; font-size: 12.5px; } .udTbl th { text-align: right; font-size: 11.5px; font-weight: 500; color: var(--grey); padding: 9px 0 9px 16px; border-bottom: 1px solid var(--line); } .udTbl td { text-align: right; padding: 11px 0 11px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; } .udTbl th:first-child, .udTbl td:first-child { text-align: left; padding-left: 0; } .udTbl td:first-child { font-weight: 600; white-space: normal; } .udTbl td .udDot { margin-right: 9px; } .udTbl th:not(:first-child), .udTbl td:not(:first-child) { width: 17%; }
+  .udNone { font-size: 12.5px; color: var(--grey); padding: 14px 0; border-top: 1px solid var(--line); line-height: 1.5; }
+  .udFt { margin-top: 24px; font-size: 11.5px; color: var(--grey); } .udFt details { margin-top: 12px; } .udFt summary { cursor: pointer; } .udFt p { margin: 8px 0 0; max-width: 70ch; line-height: 1.5; }
+  .udMore { margin-bottom: 14px; } .udMore > summary { cursor: pointer; font-size: 12.5px; color: var(--grey); padding: 6px 4px 12px; }
+  @media (max-width: 900px) { .ud { padding: 12px 14px 18px; } .udTop { grid-template-columns: minmax(0, 1fr); gap: 20px; } .udTot { grid-template-columns: repeat(2, minmax(0, 1fr)); } .udPlot, .udX { margin-left: 56px; } .udBars, .udX { gap: 1px; } .udTbl th, .udTbl td { padding-left: 8px; } }
   .hxo-dg { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; align-items: start; }
   .hxo-k2 { background: var(--card, var(--panel)); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; display: flex; flex-direction: column; gap: 9px; cursor: pointer; min-height: 132px; min-width: 0; transition: border-color .2s; }
   .hxo-k2:hover, .hxo-k2:focus-visible { border-color: var(--grey); outline: none; } .hxo-k2.sel { border-color: var(--ink); }
@@ -1716,7 +1741,10 @@
 
   <section class="hxt hx-off" id="planSec" data-cat="hierarchy"><!-- Project plans (Gantt) under Delivery (9 Nov 2026): read-only, drawn from each project's Google master sheet; renderPlans shows it on the Delivery page only --></section>
 
-  <section class="hxt hx-off" id="finSec" data-cat="hierarchy"><!-- Finance token card and visuals (8 Nov 2026): under the head, the desks and the workflow; renderHierarchy fills and shows it on the Finance page only --></section>
+  <section class="hxt hx-off" id="finSec" data-cat="hierarchy"><!-- Finance (under the head, the desks and the workflow; Finance page only): the usage dashboard (27 Nov 2026, udRender), then the 8 Nov token card and visuals folded under it -->
+    <div class="ud" id="ud"></div>
+    <details class="udMore"><summary>Plan gauge, Toki’s note, flags and cost per desk</summary><div id="finOld"></div></details>
+  </section>
 
   <details class="ovHealth" id="ovHealth" data-cat="overview"><!-- the office's own numbers (seats, briefs, the 14-day trend, live columns, news) folded under the CEO view, 16 Nov 2026 -->
   <summary><span class="ovK">Office health and activity</span><span class="ovZ">seats, routines, the last 14 days, what is running, the news feed</span></summary>
@@ -4996,7 +5024,92 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
       <div class="cvw"><table><thead><tr><th>Kind</th><th>Tasks</th><th>Approved</th><th>Cost</th><th>Per approved</th><th>On rework</th></tr></thead><tbody>${prow || '<tr><td colspan="6">No deliverables costed yet.</td></tr>'}</tbody></table></div></div>`;
   }
   let finTok = null, finUse = null, finAt = 0, finHtml = ''; // the Finance card's readings (8 Nov 2026, Toki): /api/tokens is heavy, so at most every 90 s; /api/usage beside it
-  window.finRefresh = () => { finAt = 0; renderHierarchy(); };
+  window.finRefresh = () => { finAt = 0; ud.at = 0; renderHierarchy(); };
+  /* Usage dashboard (27 Nov 2026), the layout of OpenBot's Usage screen, drawn from /api/tokens?view=usage (tokens.mjs usageView). A figure the
+     office does not record shows as a dash with the reason: chats have no cost, desk runs no message of yours, nothing a skill. OpenBot's agents
+     come from its own records, read-only; if those cannot be read, from their transcripts, and the card says so. */
+  const ud = { open: false, days: 30, who: '', metric: 'cost', tab: 'agent', about: false, data: null, key: '', at: 0, busy: false, err: '', html: '' };
+  try { ud.open = localStorage.getItem('aiosUsageOpen') === '1'; } catch {} // folded to one line until opened; this browser remembers the choice
+  const udN = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'b' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'm' : n >= 1e3 ? (n / 1e3).toFixed(2) + 'k' : String(Math.round(n || 0));
+  const udUsd = n => n == null ? '—' : 'US$' + n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const udDay = (d, o = { day: 'numeric', month: 'short' }) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', o);
+  const UD_SRC = { office: 'Claude · office desks', chats: 'Claude Code chats', openbot: 'OpenBot agents' };
+  function udLoad() {
+    const key = ud.days + '|' + ud.who;
+    if (ud.busy || (key === ud.key && Date.now() - ud.at < 90000)) return;
+    ud.busy = true;
+    api(`/tokens?view=usage&days=${ud.days}&who=${encodeURIComponent(ud.who)}`).then(d => { ud.data = d; ud.err = ''; }).catch(e => { ud.err = e.message; })
+      .finally(() => { ud.busy = false; ud.key = key; ud.at = Date.now(); udRender(); if (ud.days + '|' + ud.who !== key) udLoad(); }); // a pick made while this one was reading is read next
+  }
+  function udChart(daily, cost) {
+    const val = x => (cost ? x.cost : x.tokens) || 0, top = Math.max(0, ...daily.map(val)), fmt = cost ? udUsd : udN;
+    if (!top) return `<div class="udNone">${cost ? 'No cost recorded in this period.' : 'No usage recorded in this period.'}</div>`;
+    const raw = top / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(s => s * mag >= raw) * mag, max = step * 4;
+    const every = Math.ceil(daily.length / 7);
+    return `<div class="udPlot">${[4, 3, 2, 1, 0].map(i => `<div class="g" style="bottom:${i * 25}%">${i ? `<span>${fmt(step * i)}</span>` : ''}</div>`).join('')}<div class="udBars">${daily.map(x => `<div title="${esc(udDay(x.d, { weekday: 'short', day: 'numeric', month: 'short' }) + ' · ' + fmt(val(x)))}">${val(x) ? `<i style="height:max(2px, ${(val(x) / max * 100).toFixed(2)}%)"></i>` : ''}</div>`).join('')}</div></div>
+      <div class="udX">${daily.map((x, i) => `<span>${(daily.length - 1 - i) % every === 0 ? `<b>${udDay(x.d)}</b>` : ''}</span>`).join('')}</div>`;
+  }
+  function udTable(d, cost) {
+    if (ud.tab === 'skill') return '<div class="udNone">Not recorded. The office logs which desk ran and on which model, not which skill it used (a task lists every skill the desk holds), so usage cannot be split by skill.</div>';
+    const T = d.totals, share = r => cost ? (r.cost != null && T.cost ? (r.cost / T.cost * 100).toFixed(1) + '%' : '—') : (T.tokens ? (r.tokens / T.tokens * 100).toFixed(1) + '%' : '—');
+    const rows = ud.tab === 'day' ? d.daily.filter(x => x.tokens || x.processed).reverse() : [...(ud.tab === 'model' ? d.models : d.agents)].sort((a, b) => cost ? (b.cost || 0) - (a.cost || 0) || b.tokens - a.tokens : b.tokens - a.tokens);
+    if (!rows.length) return '<div class="udNone">No usage recorded in this period.</div>';
+    const name = r => ud.tab === 'day' ? esc(udDay(r.d, { weekday: 'short', day: 'numeric', month: 'short' })) : ud.tab === 'model' ? esc(modelShort(r.key)) : `<i class="udDot ${esc(r.source)}"></i>${esc(r.name)}`;
+    return `<div class="udTw"><table class="udTbl"><thead><tr><th>${{ model: 'Model', agent: 'Agent', day: 'Date' }[ud.tab]}</th><th>Cost</th><th>Share</th><th>Tokens</th></tr></thead><tbody>${rows.map(r => `<tr><td>${name(r)}</td><td>${udUsd(r.cost)}</td><td>${share(r)}</td><td>${udN(r.tokens)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  function udRender() {
+    const box = el('ud'); if (!box || view !== 'fin') return;
+    const d = ud.data, cost = ud.metric === 'cost', opt = (v, l, cur) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(l)}</option>`;
+    const people = (d && d.people) || [], grp = (s, l) => { const x = people.filter(p => p.source === s); return x.length ? `<optgroup label="${l}">${x.map(p => opt(p.key, p.name, ud.who)).join('')}</optgroup>` : ''; };
+    box.classList.toggle('folded', !ud.open);
+    const fold = sum => `<h3><button type="button" class="udFold" data-udfold aria-expanded="${ud.open}"><span class="c" aria-hidden="true">${ud.open ? '▾' : '▸'}</span>Usage${sum ? `<span class="sum">${esc(sum)}</span>` : ''}</button></h3>`;
+    if (!ud.open) { // one line: the figure for the pick last made, and the period it covers
+      const solo = d && ud.who && people.find(p => p.key === ud.who);
+      const sum = !d ? (ud.err ? 'Could not load' : 'Reading…') : [cost ? (d.totals.cost == null ? 'No cost recorded' : udUsd(d.totals.cost) + ' API estimate') : udN(d.totals.tokens) + ' tokens', d.days === 1 ? 'today' : `last ${d.days} days`, solo ? solo.name : ''].filter(Boolean).join(' · ');
+      const h = `<div class="udHd">${fold(sum)}</div>`; if (h !== ud.html) { ud.html = h; box.innerHTML = h; }
+      return;
+    }
+    const head = `<div class="udHd">${fold('')}<div class="udCtl"><select data-ud="who" aria-label="Agents">${opt('', 'All agents', ud.who)}${grp('office', 'Office desks')}${grp('chats', 'Chats')}${grp('openbot', 'OpenBot')}${ud.who && !people.some(p => p.key === ud.who) ? opt(ud.who, 'Picked agent · nothing in this period', ud.who) : ''}</select><select data-ud="metric" aria-label="Metric">${opt('cost', 'Cost', ud.metric)}${opt('tokens', 'Tokens', ud.metric)}</select><select data-ud="days" aria-label="Period">${opt(1, 'Today', ud.days)}${opt(7, '7 days', ud.days)}${opt(30, '30 days', ud.days)}</select><button type="button" data-udref aria-label="Refresh usage" title="Refresh usage">⟳</button></div></div>`;
+    let body;
+    if (!d) body = `<div class="udBody"><div class="udNone">${ud.err ? 'Could not load usage: ' + esc(ud.err) : 'Reading usage… the first read after a restart takes longer.'}</div></div>`;
+    else {
+      const T = d.totals, obS = d.sources.find(s => s.key === 'openbot')?.sessions || 0, chatS = T.sessions - T.runs - obS, plural = (n, w) => `${n.toLocaleString('en-GB')} ${w}${n === 1 ? '' : 's'}`;
+      const count = [T.runs ? plural(T.runs, 'office run') : '', chatS ? plural(chatS, 'chat session') : '', obS ? plural(obS, 'OpenBot session') : ''].filter(Boolean).join(' · ') || 'No sessions';
+      const ob = d.openbot, fromOb = !!(ob && ob.records), obNote = [
+        ob && ob.error ? `OpenBot’s records could not be read (${ob.error}). Its agents are shown from their Claude transcripts, without names or cost.` : '',
+        fromOb && ob.gone && !ud.who ? `Not counted: ${plural(ob.gone, 'agent')} OpenBot no longer lists (${udN(ob.goneTokens)} tokens without cache reads in the transcripts).` : '',
+        fromOb && ob.unpriced ? `${plural(ob.unpriced, 'OpenBot record')} came with no cost, so the cost here may be under OpenBot’s.` : ''].filter(Boolean).map(t => `<div class="udSrc"><div class="s">${esc(t)}</div></div>`).join('');
+      const src = d.sources.map(s => { const sh = cost ? (s.cost != null && T.cost ? `${(s.cost / T.cost * 100).toFixed(1)}% of known cost · ${udN(s.tokens)} tokens` : `No cost recorded · ${udN(s.tokens)} tokens`) : `${(s.tokens / (T.tokens || 1) * 100).toFixed(1)}% of tokens · ${s.cost != null ? udUsd(s.cost) : 'no cost recorded'}`;
+        return `<div class="udSrc"><div class="h"><i class="udDot ${esc(s.key)}"></i>${UD_SRC[s.key] || esc(s.key)}<b>${cost ? udUsd(s.cost) : udN(s.tokens)}</b></div><div class="s">${sh}</div></div>`; }).join('');
+      const solo = ud.who && people.find(p => p.key === ud.who), noMsg = solo && solo.source === 'openbot' && !fromOb ? 'Not in OpenBot’s transcripts' : solo && solo.source === 'office' ? 'Not recorded for office desks' : 'None recorded';
+      const from = solo && { openbot: 'From OpenBot’s records', office: 'One per office run', chats: 'Chats only' }[solo.source];
+      const cell = (k, v, n) => `<div><div class="k">${k}</div><div class="v">${v}</div>${n ? `<div class="n">${n}</div>` : ''}</div>`;
+      const tot = [cell('Tokens without cache reads', udN(T.tokens)), cell('Processed tokens with cache reads', udN(T.processed)), cell('Cached input', udN(T.cr)), cell('Uncached input', udN(T.in)), cell('Cache creation', udN(T.cw)), cell('Output', udN(T.out)),
+        cell('User messages', T.userMessages == null ? '—' : T.userMessages.toLocaleString('en-GB'), T.userMessages == null ? noMsg : from || (fromOb ? 'Chats and OpenBot' : 'Chats only')), cell('Completed assistant messages', T.replies == null ? '—' : T.replies.toLocaleString('en-GB'), T.replies == null ? noMsg : from || `${fromOb ? 'Chat and OpenBot replies' : 'Chat replies'}, and one per office run`)].join('');
+      body = `<div class="udBody${ud.key !== ud.days + '|' + ud.who ? ' busy' : ''}">${ud.err ? `<div class="udNone">Could not refresh: ${esc(ud.err)}</div>` : ''}
+        <div class="udTop"><div><div class="udBig">${cost ? udUsd(T.cost) : udN(T.tokens)}</div><div class="udBigS">${count} · ${cost ? 'API estimate · USD' : 'tokens without cache reads'}</div>${src}${obNote}</div>
+        <div class="udCh"><div class="udChH"><h4>${cost ? 'Daily cost' : 'Daily tokens'}</h4><button type="button" class="udLink" data-uddaily>View daily data</button></div>${udChart(d.daily, cost)}</div></div>
+        <div class="udSec"><h4 class="udH4">Totals</h4><div class="udTot">${tot}</div></div>
+        <div class="udSec" id="udBreak"><div class="udBh"><h4 class="udH4">Breakdown</h4><div class="udTabs" role="tablist">${['model', 'agent', 'day', 'skill'].map(t => `<button type="button" role="tab" aria-selected="${ud.tab === t}" data-udtab="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</div></div>${udTable(d, cost)}</div>
+        <div class="udFt">Collection started ${d.since ? new Date(d.since).toLocaleDateString('en-GB') : 'not yet'} · Updated ${new Date(d.at).toLocaleString('en-GB')}
+          <details${ud.about ? ' open' : ''}><summary data-udabout>About these estimates</summary>
+          <p>Cost is what Claude reported for each office run${fromOb ? ', and for OpenBot agents the estimate OpenBot recorded,' : ','} in US dollars at API prices. It is an estimate, not a subscription charge. Separate tool and media fees are not counted.</p>
+          <p>Claude Code chats${fromOb ? ' and the Telegram listener' : ', the Telegram listener and OpenBot agents'} have token counts but no recorded cost. They show a dash and are left out of cost totals and cost shares.</p>
+          <p>Tokens are counted without cache reads (uncached input, cache creation and output). Cache reads show as Cached input.</p>
+          <p>Office runs count from the date above; chats are read from this computer’s transcripts for the last 35 days. ${fromOb ? 'OpenBot agents come from OpenBot’s own records on this computer, opened read-only; its per-skill figures are not read.' : 'OpenBot’s own screen can show a little more than this one: its background checks and message counts are not in the transcripts.'}</p></details></div></div>`;
+    }
+    const h = head + body; if (h !== ud.html) { ud.html = h; box.innerHTML = h; }
+  }
+  document.addEventListener('change', e => { const s = e.target.closest('#ud select[data-ud]'); if (!s) return; const k = s.dataset.ud; ud[k] = k === 'days' ? Number(s.value) : s.value; udLoad(); udRender(); });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#ud')) return;
+    const tab = e.target.closest('[data-udtab]');
+    if (e.target.closest('[data-udfold]')) { ud.open = !ud.open; try { localStorage.setItem('aiosUsageOpen', ud.open ? '1' : '0'); } catch {} udRender(); el('ud').querySelector('[data-udfold]').focus({ preventScroll: true }); }
+    else if (e.target.closest('[data-udref]')) { ud.at = 0; udLoad(); }
+    else if (e.target.closest('[data-udabout]')) { ud.about = !e.target.closest('details').open; ud.html = ''; }
+    else if (tab) { ud.tab = tab.dataset.udtab; udRender(); }
+    else if (e.target.closest('[data-uddaily]')) { ud.tab = 'day'; udRender(); el('udBreak')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
   function finLoad() { // shared by the Finance card and a desk's drawer (its cost line): at most every 90 s
     if (Date.now() - finAt > 90000 && !finCard.busy) {
       finCard.busy = true;
@@ -5039,7 +5152,7 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
     const grid = ds.filter(x => !fold.includes(x)).map(x => deskCard(x.a, x.k, fyD)).join('') + (fold.length ? `<button type="button" class="hxo-fold" data-hxidle>${fold.length} idle desk${fold.length > 1 ? 's' : ''} · show</button>` : '');
     const crumb = `<div class="hxo-crumb"><button type="button" data-hxoffice><img src="/people/chief.png" alt="">Office · Nora</button><span class="sep">›</span><span class="here">${ld && ld.portrait ? `<img src="${esc(ld.portrait)}" alt="">` : ''}${esc(name)}${ld && ld.person ? ' · ' + esc(ld.person) : ''}</span><span class="esc">${sel ? 'Esc closes the desk' : 'Esc goes back to the office'}</span></div>`;
     oxHtml = ''; el('hx').innerHTML = crumb + `${band}<div class="hxo-dg">${grid}</div>`;
-    if (view === 'fin') { const fh = finCard() + (finTok && finTok.headline ? finViz(finTok, finUse) : ''); if (fh !== finHtml) { finHtml = fh; el('finSec').innerHTML = fh; } }
+    if (view === 'fin') { udLoad(); udRender(); const fh = finCard() + (finTok && finTok.headline ? finViz(finTok, finUse) : ''); if (fh !== finHtml) { finHtml = fh; el('finOld').innerHTML = fh; } }
     fyPanel(fyD, `${esc(name)} only · ${fyAll.length} across the office`);
     flowSoon(); // clears the office map's flows
     renderTrail([b]);

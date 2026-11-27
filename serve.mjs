@@ -1686,7 +1686,8 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/usage') return json(res, 200, await getUsage(url.searchParams.get('refresh') === '1')); // V3.6: the plan's gauge (never a 500: unavailable is an answer)
     if (url.pathname === '/api/tokens' && req.method === 'GET') { // 3 Nov 2026: what the tokens go on (tokens.mjs) — the chats' transcripts and the office's own ledger. Pages on this computer only, like the Chief of Staff
       if (!assistantAllowed(req)) return json(res, 403, { error: 'Token use is shown on this computer only.' });
-      const sessions = await tokens.scanChats(DATA);
+      const grace = tokens.boxSessions(DATA), sessions = (await tokens.scanChats(DATA)).filter(s => !grace.has(s.id)); // Grace's runs are in the ledger already
+      if (url.searchParams.get('view') === 'usage') return json(res, 200, tokens.usageView({ sessions, ledger: tokens.readLedger(DATA), agents: AGENTS, officeProject: tokens.projectKey(CLI_CWD), openbot: await tokens.openbotUsage(), days: Number(url.searchParams.get('days')) || 30, who: url.searchParams.get('who') || '' })); // the Finance page's usage dashboard (27 Nov 2026)
       return json(res, 200, tokens.report({ sessions, ledger: tokens.readLedger(DATA), tasks: load(), agents: AGENTS, depts: DEPTS, officeProject: tokens.projectKey(CLI_CWD),
         deliverable: [['Art of Operations reel', aoofile.isAooReel], ['Franchise Entry Report issue', ferfile.isIssue]] }));
     }

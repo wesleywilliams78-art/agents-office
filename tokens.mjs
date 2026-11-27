@@ -51,12 +51,13 @@ export function addTo(task, r) {
 
 /* ---------- 2. the chats ---------- */
 // One state per transcript file, kept in the cache with the byte offset read up to. A partial last line is left for next time.
-const fresh = (rel, sub) => ({ rel, sub, size: 0, offset: 0, cwd: '', title: '', first: '', telegram: false, turns: 0, calls: 0, peak: 0, firstCtx: 0, lastCtx: 0, start: 0, last: 0, days: {}, models: {}, recent: [] });
+const fresh = (rel, sub) => ({ rel, sub, size: 0, offset: 0, cwd: '', title: '', first: '', telegram: false, turns: 0, calls: 0, peak: 0, firstCtx: 0, lastCtx: 0, start: 0, last: 0, days: {}, models: {}, dm: {}, msg: {}, recent: [] }); // dm: day|model · msg: day → [your messages, finished replies]
 const textOf = c => typeof c === 'string' ? c : Array.isArray(c) ? c.filter(b => b && b.type === 'text').map(b => b.text).join('\n') : '';
 // [input, output, cache read, cache write, calls] per day and per model
 const ADD = (o, k, v, s) => { const a = o[k] ||= [0, 0, 0, 0, 0]; for (let i = 0; i < 4; i++) a[i] += s * v[i]; a[4] += s; };
 const MERGE = (o, k, v) => { const a = o[k] ||= [0, 0, 0, 0, 0]; for (let i = 0; i < 5; i++) a[i] += v[i]; };
-function apply(st, r, s) { ADD(st.days, r[1], r.slice(3, 7), s); ADD(st.models, r[2], r.slice(3, 7), s); }
+function apply(st, r, s) { ADD(st.days, r[1], r.slice(3, 7), s); ADD(st.models, r[2], r.slice(3, 7), s); ADD(st.dm, r[1] + '|' + r[2], r.slice(3, 7), s); }
+const said = (st, day, i) => { (st.msg[day] ||= [0, 0])[i]++; };
 const NEEDLES = { assistant: Buffer.from('"type":"assistant"'), usage: Buffer.from('"usage"'), user: Buffer.from('"type":"user"'), tool: Buffer.from('"tool_use_id"'), title: Buffer.from('"type":"custom-title"'), cwd: Buffer.from('"cwd"') };
 function eat(st, buf) {
   // cheap tests on the raw bytes first: most of a transcript is tool output that nobody needs to parse. JSON inside a tool result is
@@ -75,6 +76,8 @@ function eat(st, buf) {
     const id = m.id || j.requestId || j.uuid || String(st.calls), r = [id, dayOf(ts || Date.now()), m.model || '?', ...v];
     // one API response is written as several lines (a line per content block) carrying the same id: the last one counts
     const i = st.recent.findIndex(x => x[0] === id);
+    const counted = i >= 0 && st.recent[i][7];
+    if (!counted && !st.sub && !j.isSidechain && m.stop_reason === 'end_turn') { said(st, r[1], 1); r[7] = 1; } else if (counted) r[7] = 1; // a finished reply, once per response
     if (i >= 0) { apply(st, st.recent[i], -1); st.recent[i] = r; } else { st.calls++; st.recent.push(r); if (st.recent.length > 40) st.recent.shift(); }
     apply(st, r, 1);
     if (!st.sub && !j.isSidechain) { const ctx = v[0] + v[2] + v[3]; st.peak = Math.max(st.peak, ctx); st.firstCtx ||= ctx; st.lastCtx = ctx; } // the context the main thread carried into this call: the most, the first (what a fresh chat costs) and the latest
@@ -86,7 +89,7 @@ function eat(st, buf) {
     // newer transcripts say who started the turn; older ones are judged by the words (the app's own wrappers are not his)
     const human = j.turnOrigin ? j.turnOrigin === 'human' : !/^<(command|local-command|system-reminder|task-notification|side-sessions-event|ci-monitor-event)/.test(t);
     if (!human && !/^<channel source="telegram"/.test(t)) return;
-    st.turns++;
+    st.turns++; said(st, dayOf(ts || Date.now()), 0);
     if (!st.first) { st.first = t.slice(0, 200); st.telegram = /^<channel source="telegram"/.test(t); }
     if (ts) { st.start ||= ts; st.last = Math.max(st.last, ts); }
   }
@@ -125,7 +128,7 @@ export function scanChats(dataDir, opts = {}) { // one scan at a time; a second 
 }
 async function scanNow(dataDir, { root = PROJECTS, days = 35 } = {}) {
   const cfile = path.join(dataDir, CACHE);
-  let cache; try { cache = JSON.parse(fs.readFileSync(cfile, 'utf8')); } catch {} if (!cache || cache.v !== 2) cache = { v: 2, files: {} }; // v2 (3 Nov): first and latest context per chat, so the old cache is read again
+  let cache; try { cache = JSON.parse(fs.readFileSync(cfile, 'utf8')); } catch {} if (!cache || cache.v !== 3) cache = { v: 3, files: {} }; // v3 (27 Nov): per day and model, and messages per day, so the old cache is read again
   const files = listFiles(root, days), keep = {}; let changed = false;
   for (const f of files) {
     let st = cache.files[f.rel];
@@ -138,9 +141,11 @@ async function scanNow(dataDir, { root = PROJECTS, days = 35 } = {}) {
   const by = new Map();
   for (const st of Object.values(keep)) {
     const k = st.project + '/' + st.session;
-    const s = by.get(k) || by.set(k, { id: st.session, project: st.project, cwd: '', title: '', first: '', telegram: false, turns: 0, calls: 0, subagents: 0, peak: 0, firstCtx: 0, lastCtx: 0, start: 0, last: 0, days: {}, models: {} }).get(k);
+    const s = by.get(k) || by.set(k, { id: st.session, project: st.project, cwd: '', title: '', first: '', telegram: false, turns: 0, calls: 0, subagents: 0, peak: 0, firstCtx: 0, lastCtx: 0, start: 0, last: 0, days: {}, models: {}, dm: {}, msg: {} }).get(k);
     for (const [d, v] of Object.entries(st.days)) MERGE(s.days, d, v);
     for (const [m, v] of Object.entries(st.models)) MERGE(s.models, m, v);
+    for (const [x, v] of Object.entries(st.dm)) MERGE(s.dm, x, v);
+    for (const [d, v] of Object.entries(st.msg)) { const a = s.msg[d] ||= [0, 0]; a[0] += v[0]; a[1] += v[1]; }
     s.calls += st.calls; if (st.start) s.start = s.start ? Math.min(s.start, st.start) : st.start; s.last = Math.max(s.last, st.last);
     if (st.sub) { s.subagents++; continue; }
     Object.assign(s, { cwd: st.cwd, title: st.title, first: st.first, telegram: st.telegram, turns: st.turns, peak: st.peak, firstCtx: st.firstCtx, lastCtx: st.lastCtx });
@@ -148,7 +153,111 @@ async function scanNow(dataDir, { root = PROJECTS, days = 35 } = {}) {
   return [...by.values()].filter(s => s.calls);
 }
 
-/* ---------- 3. the report ---------- */
+// Grace (the Claude box, claudebox.mjs) keeps its transcripts and is also written to the ledger with its cost, so those sessions
+// are taken out of the chats or they count twice. Their ids are in the box's own state and in its run logs.
+const boxLog = new Map();
+export function boxSessions(dataDir) {
+  const ids = new Set();
+  try { for (const m of JSON.parse(fs.readFileSync(path.join(dataDir, 'claude-box.json'), 'utf8')).messages || []) if (m.conv) ids.add(m.conv); } catch {}
+  const dir = path.join(dataDir, 'claude-box'); let files = []; try { files = fs.readdirSync(dir).filter(f => f.endsWith('.jsonl')); } catch {}
+  for (const f of files) {
+    let id = boxLog.get(path.join(dir, f));
+    if (!id) { try { id = fs.readFileSync(path.join(dir, f), 'utf8').match(/"session_id":"([^"]+)"/)?.[1]; } catch {} if (id) boxLog.set(path.join(dir, f), id); }
+    if (id) ids.add(id);
+  }
+  return ids;
+}
+
+// OpenBot's own usage records (27 Nov 2026, Wesley's yes: read-only). The database is opened read-only and only agent names and the
+// usage rows are selected: nothing is written to it, and no message text is read. The layout is OpenBot's own and unpublished, so an
+// update may change it; any failure is returned as `error` and the view falls back to OpenBot's Claude transcripts.
+const OPENBOT_DB = path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'OpenBot', 'openbot.db');
+export async function openbotUsage(file = OPENBOT_DB, { days = 35, now = Date.now() } = {}) {
+  if (!fs.existsSync(file)) return null; // no OpenBot on this machine
+  let db;
+  try {
+    const { DatabaseSync } = await import('node:sqlite');
+    db = new DatabaseSync(file, { readOnly: true, timeout: 2000 });
+    const since = new Date(now - days * DAY).toISOString(), rows = sql => db.prepare(sql).all(since);
+    return {
+      agents: db.prepare("SELECT agent_id, json_extract(agent_json, '$.name') AS name FROM projection_agents").all(),
+      records: rows('SELECT agent_id, session_id, provider, model, occurred_at, tokens_json, estimated_cost_usd AS cost FROM agent_usage_records WHERE occurred_at >= ?'),
+      activity: rows('SELECT agent_id, session_id, provider, model, kind, occurred_at FROM agent_usage_activity WHERE occurred_at >= ?'),
+    };
+  } catch (e) { return { error: String(e.message || e).slice(0, 160) }; } finally { try { db?.close(); } catch {} }
+}
+
+/* ---------- 3. the usage view ---------- */
+// The Finance page's usage dashboard (27 Nov 2026), laid out like OpenBot's Usage screen: one period, one pick of who, and the same
+// rows summed by day, model and agent. "Tokens" there means without cache reads (input + cache creation + output). A cost is only ever
+// one that was recorded: what Claude reported for an office run, or OpenBot's own estimate in its records. Chats have none.
+const OPENBOT = /OpenBot-Agents-agent-([0-9a-f]{8})/i;
+const obKey = id => 'openbot:' + String(id).replace(/^(agent|bot)-/, '').slice(0, 8);
+const JOBS = { chief: 'Nora (Chief of Staff)', route: 'Task routing', 'prompt-engineer': 'Prompt Engineer', budget: 'Budget sync', tracker: 'Tracker sync', plan: 'Project plan sync', matrix: 'Matrix extraction', calendar: 'Calendar reminder', upload: 'Upload reader', skill: 'Skill revision', fix: 'Dashboard fix', handover: 'Hand-over brief', lesson: 'Lessons', interview: 'Set-up interview', motion: 'Motion Director', critic: 'Motion critic', 'design-audit': 'Design audit' };
+const proper = s => String(s || '').toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/Linkedin/g, 'LinkedIn').replace(/Whatsapp/g, 'WhatsApp').replace(/Youtube/g, 'YouTube').replace(/\bIp\b/g, 'IP');
+export function usageView({ sessions = [], ledger = [], agents = [], officeProject = '', openbot = null, days = 30, who = '', now = Date.now() } = {}) {
+  const n = [1, 7, 30].includes(days) ? days : 30;
+  const keys = [...Array(n)].map((_, i) => { const d = new Date(now); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (n - 1 - i)); return dayOf(d.getTime()); }), inWin = new Set(keys);
+  const desk = id => { const a = agents.find(x => x.id === id); return a ? (a.person ? `${a.person} (${proper(a.name)})` : proper(a.name)) : id === 'grace' ? 'Grace (Claude Code)' : proper(id); };
+  const items = [], talk = [];
+  for (const r of ledger) {
+    const day = dayOf(r.at), v = rowV(r); if (!inWin.has(day) || !(v[0] + v[1] + v[2] + v[3])) continue; // a run that ended with no usage (stopped, failed) is not counted
+    const key = r.agent ? 'desk:' + r.agent : 'job:' + (r.kind || 'other');
+    items.push({ day, who: key, name: r.agent ? desk(r.agent) : JOBS[r.kind] || 'Other office runs', source: 'office', model: r.model || 'unknown', v, cost: r.cost ?? null, session: null });
+    if (r.out) talk.push({ who: key, source: 'office', user: 0, reply: 1 }); // each finished run ends in one answer
+  }
+  const own = openbot && !openbot.error ? openbot : null; // OpenBot's records, when they could be read
+  const listed = new Set((own ? [...own.agents, ...own.records] : []).map(r => obKey(r.agent_id)));
+  const gone = new Set(); let goneTokens = 0, unpriced = 0;
+  for (const s of sessions) {
+    const ob = s.project.match(OPENBOT);
+    if (ob && own) { // the records stand in for OpenBot's transcripts, or each turn counts twice. An agent it no longer lists is only noted
+      if (!listed.has('openbot:' + ob[1])) for (const [k, a] of Object.entries(s.dm || {})) if (inWin.has(k.split('|')[0]) && a[0] + a[1] + a[3]) { gone.add(ob[1]); goneTokens += a[0] + a[1] + a[3]; }
+      continue;
+    }
+    const as = s.project === officeProject ? { who: 'old', name: 'Office runs before capture', source: 'office' }
+      : ob ? { who: 'openbot:' + ob[1], name: 'OpenBot agent ' + ob[1], source: 'openbot' }
+      : s.telegram ? { who: 'telegram', name: 'Telegram listener', source: 'chats' } : { who: 'chats', name: 'Claude Code chats', source: 'chats' };
+    for (const [k, a] of Object.entries(s.dm || {})) { const [day, model] = k.split('|'); if (inWin.has(day) && a[0] + a[1] + a[2] + a[3]) items.push({ ...as, day, model, v: a.slice(0, 4), cost: null, session: s.project + '/' + s.id }); }
+    if (as.source === 'chats') for (const [day, [user, reply]] of Object.entries(s.msg || {})) if (inWin.has(day)) talk.push({ who: as.who, source: as.source, user, reply }); // OpenBot's transcripts do not carry its message counts
+  }
+  if (own) { // counted as OpenBot counts them: a session is one that used tokens or ran a turn; messages are its user and assistant rows
+    const names = new Map(own.agents.map(a => [a.agent_id, a.name]));
+    const as = r => ({ who: obKey(r.agent_id), name: names.get(r.agent_id) || 'OpenBot agent ' + obKey(r.agent_id).slice(8), source: 'openbot', day: dayOf(Date.parse(r.occurred_at)), model: r.model, session: [r.agent_id, r.provider, r.session_id].join('/') });
+    for (const r of own.records) {
+      const x = as(r); if (!inWin.has(x.day)) continue;
+      let t = {}; try { t = JSON.parse(r.tokens_json) || {}; } catch {}
+      if (r.cost == null && (!who || x.who === who)) unpriced++;
+      items.push({ ...x, v: [t.uncachedInput || 0, t.output || 0, t.cachedInput || 0, t.cacheCreation || 0], cost: r.cost ?? null });
+    }
+    for (const r of own.activity) {
+      const x = as(r); if (!inWin.has(x.day)) continue;
+      if (r.kind === 'turn') items.push({ ...x, v: [0, 0, 0, 0], cost: null });
+      else talk.push({ who: x.who, source: 'openbot', user: r.kind === 'user' ? 1 : 0, reply: r.kind === 'assistant' ? 1 : 0 });
+    }
+  }
+  const B = () => ({ in: 0, out: 0, cr: 0, cw: 0, tokens: 0, cost: 0, priced: 0, runs: 0, ids: new Set() });
+  const add = (b, x) => { const [i, o, cr, cw] = x.v; b.in += i; b.out += o; b.cr += cr; b.cw += cw; b.tokens += i + cw + o; if (x.cost != null) { b.cost += x.cost; b.priced++; } if (x.session) b.ids.add(x.session); else b.runs++; };
+  const done = ({ ids, priced, cost, ...b }) => ({ ...b, processed: b.tokens + b.cr, cost: priced ? cents(cost) : null, sessions: ids.size + b.runs });
+  const group = (list, keyOf, extra) => { const m = new Map(); for (const x of list) { const k = keyOf(x), g = m.get(k) || m.set(k, { key: k, ...extra(x), b: B() }).get(k); add(g.b, x); }
+    return [...m.values()].map(({ b, ...g }) => ({ ...g, ...done(b) })).sort((a, b) => (b.cost || 0) - (a.cost || 0) || b.tokens - a.tokens); };
+  const people = group(items, x => x.who, x => ({ name: x.name, source: x.source })).map(g => ({ key: g.key, name: g.name, source: g.source }));
+  const picked = who ? items.filter(x => x.who === who) : items, said = talk.filter(x => !who || x.who === who);
+  const total = B(); for (const x of picked) add(total, x);
+  const byDay = new Map(group(picked, x => x.day, () => ({})).map(g => [g.key, g]));
+  const chatty = said.some(x => x.source !== 'office'), answered = said.length > 0; // desk runs carry no message of Wesley's
+  return {
+    at: now, days: n, who, since: ledger.length ? Math.min(...ledger.map(r => r.at)) : null, people,
+    openbot: openbot ? { records: !!own, error: openbot.error || null, gone: gone.size, goneTokens, unpriced } : null,
+    totals: { ...done(total), userMessages: chatty ? said.reduce((s, x) => s + x.user, 0) : null, replies: answered ? said.reduce((s, x) => s + x.reply, 0) : null },
+    sources: group(picked, x => x.source, () => ({})),
+    daily: keys.map(d => ({ d, ...(byDay.get(d) || { ...done(B()) }) })),
+    models: group(picked, x => x.model, () => ({})),
+    agents: group(picked, x => x.who, x => ({ name: x.name, source: x.source })),
+  };
+}
+
+/* ---------- 4. the report ---------- */
 const T = () => ({ in: 0, out: 0, cr: 0, cw: 0, total: 0, cost: 0, runs: 0, costed: 0 }); // costed: runs whose cost is known (the ledger's; a transcript has none)
 const addT = (t, v, cost = null, runs = 0) => { t.in += v[0]; t.out += v[1]; t.cr += v[2]; t.cw += v[3]; t.total += v[0] + v[1] + v[2] + v[3]; t.cost = cents(t.cost + (cost || 0)); t.runs += runs; if (cost != null) t.costed += runs; return t; };
 const rowV = r => [r.in || 0, r.out || 0, r.cr || 0, r.cw || 0];
