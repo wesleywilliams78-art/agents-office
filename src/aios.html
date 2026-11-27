@@ -508,7 +508,12 @@
   .bl.hd { font-size: 10px; letter-spacing: .1em; color: var(--grey); border-top: 0; margin-top: 8px; }
   .bl .in { color: var(--ok); }
   .bl .bnote { color: var(--grey); font-size: 11px; }
-  /* Personal budget in the Finance visuals' language (8 Nov 2026): same tokens as .tkv, one strip of figures, coloured bars, a month chart */
+  /* Personal budget (8 Nov 2026): one strip of figures, coloured bars, a month chart. Folded to one line until opened (27 Nov 2026), the same bar as Usage */
+  #budgetSec .bfold > summary { display: flex; align-items: center; gap: 10px; list-style: none; cursor: pointer; border: 1px solid var(--line); border-radius: 18px; background: var(--card, var(--panel)); padding: 14px 24px; font-size: 14px; font-weight: 700; color: var(--ink); }
+  #budgetSec .bfold > summary::-webkit-details-marker { display: none; } #budgetSec .bfold[open] > summary { margin-bottom: 14px; }
+  #budgetSec .bfold > summary .c::before { content: '▸'; display: inline-block; width: 10px; color: var(--grey); font-weight: 400; } #budgetSec .bfold[open] > summary .c::before { content: '▾'; }
+  #budgetSec .bfold > summary .sum { margin-left: auto; font-size: 13px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 900px) { #budgetSec .bfold > summary { padding: 14px; } }
   body[data-cat="hierarchy"] #budgetSec { padding: 0 64px 56px; } @media (max-width: 760px) { body[data-cat="hierarchy"] #budgetSec { padding: 0 14px 56px; } }
   #budgetSec { --tk-1: #EC3013; --tk-2: #4C8DF6; --tk-3: #2FB5A0; --tk-4: #E0A526; --tk-5: #9B6BDF; --tk-6: #8A8F98; --tk-7: #E0679A; --tk-8: #8BC34A; margin-top: 8px; }
   #budgetSec .bkpis { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; padding: 14px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--card, var(--panel)); }
@@ -791,17 +796,6 @@
   .hxo-lbs { display: flex; gap: 10px; }
   .hxo-lbs div { background: var(--soft); border-radius: 12px; padding: 9px 14px; min-width: 84px; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); white-space: nowrap; }
   .hxo-lbs b { display: block; font: 300 26px/1 var(--serif); color: var(--ink); letter-spacing: 0; margin-bottom: 3px; } .hxo-lbs .you.n b { color: var(--red, #EC3013); }
-  /* Finance token visuals (8 Nov 2026): the colours are the six tokens below, one block to reskin; chats use --tk-chat */
-  .tkv { --tk-1: #EC3013; --tk-2: #4C8DF6; --tk-3: #2FB5A0; --tk-4: #E0A526; --tk-5: #9B6BDF; --tk-6: #8A8F98; --tk-7: #E0679A; --tk-8: #8BC34A; --tk-chat: var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
-  .tkv .c1 { background: var(--tk-1); } .tkv .c2 { background: var(--tk-2); } .tkv .c3 { background: var(--tk-3); } .tkv .c4 { background: var(--tk-4); } .tkv .c5 { background: var(--tk-5); } .tkv .c6 { background: var(--tk-6); } .tkv .c7 { background: var(--tk-7); } .tkv .c8 { background: var(--tk-8); } .tkv .cchat { background: var(--tk-chat); opacity: .55; }
-  .tkv .tkp { padding: 14px 18px; border-radius: 18px; }
-  /* Cost and value tables (21 Nov 2026): full width under the token charts, scroll sideways on a phone */
-  .tkv .cv { grid-column: 1 / -1; } .tkv .cvw { overflow-x: auto; }
-  .tkv .cv table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
-  .tkv .cv th { text-align: left; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); font-weight: 700; padding: 6px 8px; }
-  .tkv .cv td { padding: 7px 8px; border-top: 1px solid var(--line); } .tkv .cv td small { color: var(--faint); margin-left: 3px; } .tkv .cv td b { font-weight: 600; }
-  .tkv .cvf { display: inline-block; margin: 1px 4px 1px 0; padding: 2px 8px; border-radius: 99px; font-size: 10.5px; color: var(--grey); border: 1px solid var(--line); white-space: nowrap; }
-  .tkv .cvf.hot { color: var(--red, #C8553D); border-color: color-mix(in srgb, var(--red, #C8553D) 45%, transparent); } .tkv .cvf.warn { color: #C98A12; border-color: color-mix(in srgb, #E0A526 50%, transparent); }
   /* Search and go (21 Nov 2026): Ctrl+K */
   #kx[hidden] { display: none; } #kx { position: fixed; inset: 0; z-index: 400; }
   #kx .kx-dim { position: absolute; inset: 0; background: rgba(10,9,9,.45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
@@ -815,29 +809,12 @@
   #kx .kx-none { padding: 18px 14px; font-size: 13px; color: var(--grey); } #kx .kx-foot { padding: 8px 16px; border-top: 1px solid var(--line); font-size: 10.5px; color: var(--faint); letter-spacing: .04em; }
   @media (max-width: 480px) { #kx .kx-box { margin-top: 8vh; } #kx .kx-i { grid-template-columns: 70px minmax(0, 1fr); } }
   .hxd-cost { margin: -2px 0 8px; font-size: 12px; color: var(--grey); } .hxd-cost b { color: var(--ink); font-weight: 600; }
-  .tkv h3 { margin: 0 0 4px; font-size: 11px; letter-spacing: .08em; } .tkv .sub { font-size: 11.5px; color: var(--meta, var(--grey)); margin-bottom: 10px; } .tkv .sub b { color: var(--ink); } .tkv .none { font-size: 12px; color: var(--grey); }
-  .tkv .bars { display: flex; align-items: flex-end; gap: 14px; height: 150px; padding-top: 6px; } .tkv .tkb { flex: 1; min-width: 0; max-width: 90px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 3px; }
-  .tkv .tkb .stk { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column-reverse; justify-content: flex-start; gap: 1px; } .tkv .tkb .stk i { display: block; border-radius: 2px; flex: 0 0 auto; }
-  .tkv .tkb .v, .tkv .tkb .d { font-size: 10.5px; color: var(--grey); text-align: center; flex: 0 0 auto; font-variant-numeric: tabular-nums; }
-  .tkv .lg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 11px; color: var(--grey); } .tkv .lg span { display: inline-flex; align-items: center; gap: 6px; } .tkv .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-  .tkv .hr { display: grid; grid-template-columns: minmax(70px, 130px) minmax(0, 1fr) 54px; gap: 10px; align-items: center; margin: 6px 0; font-size: 12.5px; } .tkv .hr .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
-  .tkv .hr .tr { display: flex; height: 12px; gap: 1px; } .tkv .hr .tr i { display: block; height: 100%; border-radius: 2px; } .tkv .hr .v { text-align: right; color: var(--grey); font-variant-numeric: tabular-nums; }
-  .tkv .mt { margin: 8px 0 12px; } .tkv .mt .h { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; } .tkv .meter { display: block; height: 10px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 12%, transparent); overflow: hidden; } .tkv .meter i { display: block; height: 100%; background: var(--tk-3); } .tkv .meter i.hot { background: var(--tk-1); }
-  .tkv .fl { font-size: 12.5px; margin: 6px 0; line-height: 1.4; }
-  @media (max-width: 900px) { .tkv { grid-template-columns: minmax(0, 1fr); } .tkv .bars { gap: 6px; } .tkv .hr { grid-template-columns: 80px minmax(0, 1fr) 46px; } }
-  /* Finance tokens card (8 Nov 2026, Toki): this week, top desks, the gauge, the latest note; reuses /api/tokens and /api/usage */
-  .hxo-tk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: start; padding: 14px 20px; margin-bottom: 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--card, var(--panel)); }
-  .hxo-tk .k { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); margin-bottom: 4px; }
-  .hxo-tk b.big { display: block; font-size: 22px; font-weight: 600; color: var(--ink); } .hxo-tk .s { font-size: 11.5px; color: var(--grey); }
-  .hxo-tk .r { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--ink); } .hxo-tk .r span:last-child { color: var(--grey); }
-  .hxo-tk a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-size: 12.5px; }
-  @media (max-width: 900px) { .hxo-tk { grid-template-columns: 1fr 1fr; } }
-  /* Usage dashboard on the Finance page (27 Nov 2026), laid out like OpenBot's Usage screen. Source colours are the three tokens on .ud; the 8 Nov views fold under .udMore */
+  /* Usage dashboard on the Finance page (27 Nov 2026), laid out like OpenBot's Usage screen. Source colours are the three tokens on .ud */
   .ud { --ud-office: #D97757; --ud-chats: #8A8F98; --ud-openbot: #9B6BDF; border: 1px solid var(--line); border-radius: 18px; background: var(--card, var(--panel)); padding: 14px 24px 22px; margin-bottom: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
   .udHd { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); } .udHd h3 { margin: 0; font-size: 14px; font-weight: 700; }
   .udCtl { display: flex; gap: 8px; flex-wrap: wrap; } .udCtl select, .udCtl button { font: inherit; font-size: 12.5px; color: var(--ink); background: var(--card, var(--panel)); border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; cursor: pointer; max-width: 100%; } .udCtl select:hover, .udCtl button:hover { border-color: var(--grey); }
   .ud button { text-transform: none; letter-spacing: normal; } /* the page's buttons are capitals; this dashboard reads like its reference */
-  .udHd .udFold { display: flex; align-items: center; gap: 10px; width: 100%; font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; } .udFold .c { width: 10px; color: var(--grey); } .udFold .sum { margin-left: auto; font-size: 13px; font-weight: 600; text-align: right; }
+  .udHd .udFold { display: flex; align-items: center; gap: 10px; width: 100%; font: inherit; color: var(--ink); background: none; border: 0; border-radius: 6px; box-shadow: none; padding: 0; cursor: pointer; text-align: left; } .udFold .c { width: 10px; color: var(--grey); } .udFold .sum { margin-left: auto; font-size: 13px; font-weight: 600; text-align: right; }
   .ud.folded { padding-top: 14px; padding-bottom: 14px; } .ud.folded .udHd { padding-bottom: 0; border-bottom: 0; } .ud.folded h3 { flex: 1; }
   .udBody { max-width: 920px; margin: 0 auto; transition: opacity .15s; } .udBody.busy { opacity: .55; }
   .udTop { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 36px; padding-top: 24px; }
@@ -845,17 +822,16 @@
   .udSrc { margin-bottom: 14px; } .udSrc .h { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; } .udSrc .h b { margin-left: auto; font-weight: 600; } .udSrc .s { font-size: 11.5px; color: var(--grey); margin-top: 4px; }
   .udDot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; display: inline-block; } .udDot.office { background: var(--ud-office); } .udDot.chats { background: var(--ud-chats); } .udDot.openbot { background: var(--ud-openbot); }
   .udCh h4, .udH4 { margin: 0; font-size: 13px; font-weight: 700; } .udChH { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
-  .udLink { font: inherit; font-size: 12px; color: var(--grey); background: none; border: 0; padding: 0; cursor: pointer; } .udLink:hover { color: var(--ink); text-decoration: underline; }
+  .udLink { font: inherit; font-size: 12px; color: var(--grey); background: none; border: 0; border-radius: 4px; box-shadow: none; padding: 0; cursor: pointer; } .udLink:hover { color: var(--ink); text-decoration: underline; }
   .udPlot { position: relative; height: 200px; margin-left: 62px; } .udPlot .g { position: absolute; left: 0; right: 0; border-top: 1px solid var(--soft); } .udPlot .g span { position: absolute; right: calc(100% + 10px); top: -8px; font-size: 11px; color: var(--grey); white-space: nowrap; }
   .udBars, .udX { display: flex; gap: 3px; } .udBars { position: absolute; inset: 0; align-items: flex-end; } .udBars div { flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; } .udBars i { display: block; width: 100%; max-width: 22px; background: var(--ud-office); border-radius: 4px 4px 0 0; } .udBars div:hover { background: var(--soft); }
   .udX { margin: 8px 0 0 62px; height: 16px; } .udX span { flex: 1; min-width: 0; position: relative; font-size: 11px; color: var(--grey); } .udX span b { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 400; white-space: nowrap; }
   .udSec { margin-top: 34px; }
   .udTot { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px 18px; margin-top: 16px; } .udTot .k { font-size: 11.5px; color: var(--grey); line-height: 1.35; } .udTot .v { font-size: 15px; font-weight: 600; margin-top: 5px; } .udTot .n { font-size: 10.5px; color: var(--faint); margin-top: 3px; line-height: 1.35; }
-  .udBh { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; } .udTabs { display: inline-flex; background: var(--soft); border-radius: 10px; padding: 3px; } .udTabs button { font: inherit; font-size: 12px; color: var(--grey); background: none; border: 0; border-radius: 8px; padding: 5px 13px; cursor: pointer; } .udTabs button[aria-selected="true"] { background: var(--card, var(--panel)); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  .udBh { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; } .udTabs { display: inline-flex; background: var(--soft); border-radius: 10px; padding: 3px; } .udTabs button { font: inherit; font-size: 12px; color: var(--grey); background: none; border: 0; border-radius: 8px; box-shadow: none; padding: 5px 13px; cursor: pointer; } .udTabs button[aria-selected="true"] { background: var(--card, var(--panel)); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
   .udTw { overflow-x: auto; } .udTbl { width: 100%; border-collapse: collapse; font-size: 12.5px; } .udTbl th { text-align: right; font-size: 11.5px; font-weight: 500; color: var(--grey); padding: 9px 0 9px 16px; border-bottom: 1px solid var(--line); } .udTbl td { text-align: right; padding: 11px 0 11px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; } .udTbl th:first-child, .udTbl td:first-child { text-align: left; padding-left: 0; } .udTbl td:first-child { font-weight: 600; white-space: normal; } .udTbl td .udDot { margin-right: 9px; } .udTbl th:not(:first-child), .udTbl td:not(:first-child) { width: 17%; }
   .udNone { font-size: 12.5px; color: var(--grey); padding: 14px 0; border-top: 1px solid var(--line); line-height: 1.5; }
   .udFt { margin-top: 24px; font-size: 11.5px; color: var(--grey); } .udFt details { margin-top: 12px; } .udFt summary { cursor: pointer; } .udFt p { margin: 8px 0 0; max-width: 70ch; line-height: 1.5; }
-  .udMore { margin-bottom: 14px; } .udMore > summary { cursor: pointer; font-size: 12.5px; color: var(--grey); padding: 6px 4px 12px; }
   @media (max-width: 900px) { .ud { padding: 12px 14px 18px; } .udTop { grid-template-columns: minmax(0, 1fr); gap: 20px; } .udTot { grid-template-columns: repeat(2, minmax(0, 1fr)); } .udPlot, .udX { margin-left: 56px; } .udBars, .udX { gap: 1px; } .udTbl th, .udTbl td { padding-left: 8px; } }
   .hxo-dg { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; align-items: start; }
   .hxo-k2 { background: var(--card, var(--panel)); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; display: flex; flex-direction: column; gap: 9px; cursor: pointer; min-height: 132px; min-width: 0; transition: border-color .2s; }
@@ -1820,9 +1796,8 @@
 
   <section class="hxt hx-off" id="planSec" data-cat="hierarchy"><!-- Project plans (Gantt) under Delivery (9 Nov 2026): read-only, drawn from each project's Google master sheet; renderPlans shows it on the Delivery page only --></section>
 
-  <section class="hxt hx-off" id="finSec" data-cat="hierarchy"><!-- Finance (under the head, the desks and the workflow; Finance page only): the usage dashboard (27 Nov 2026, udRender), then the 8 Nov token card and visuals folded under it -->
+  <section class="hxt hx-off" id="finSec" data-cat="hierarchy"><!-- Finance (under the head, the desks and the workflow; Finance page only): the usage dashboard (27 Nov 2026, udRender) -->
     <div class="ud" id="ud"></div>
-    <details class="udMore"><summary>Plan gauge, Toki’s note, flags and cost per desk</summary><div id="finOld"></div></details>
   </section>
 
   <details class="ovHealth" id="ovHealth" data-cat="overview"><!-- the office's own numbers (seats, briefs, the 14-day trend, live columns, news) folded under the CEO view, 16 Nov 2026 -->
@@ -1848,8 +1823,9 @@
   </details>
 
   <section id="budgetSec" class="hx-off" data-cat="hierarchy"><!-- Personal budget sits on the Finance page under the tokens (8 Nov 2026), where the Personal Budget desk works -->
+    <details class="bfold" id="bFold">
+    <summary><span class="c" aria-hidden="true"></span>Personal budget<span class="sum" id="bSum"></span></summary>
     <div class="sh">
-      <h2>Personal budget</h2>
       <span class="note">Read from your Personal Budget Ledger in Google Sheets. Shown on this machine only.</span>
       <div class="tools"><button id="bSync" data-bsync>↻ REFRESH</button><button data-bopen>OPEN SHEET</button></div>
     </div>
@@ -1862,6 +1838,7 @@
     </div>
     <div class="panel bpanel"><div class="bledhead"><h3 id="bLedTitle">LEDGER</h3><button data-bled id="bLedBtn">SHOW</button></div><div id="bLedger"></div></div>
     <div class="bfoot" id="bFoot"></div>
+    </details>
   </section>
   </div>
 </div>
@@ -1944,8 +1921,6 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const ago = t => { if (!t) return ''; const s = (Date.now() - t) / 1000; return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : Math.round(s / 86400) + ' d ago'; };
 const when = t => new Date(t).toLocaleString([], { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const agentBy = id => S.agents.find(a => a.id === id);
-// Tokens tab (7 Nov 2026): a desk with a first name reads "Mara (Marketing Lead)"; the key is the desk's stored name, so one with no person stays as it is
-const deskLabel = k => { const p = S.agents.find(a => a.name === k)?.person; return p ? `${p} (${String(k).toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/Linkedin/g, 'LinkedIn')})` : k; };
 const api = (p, o = {}) => fetch('/api' + p, { headers: { 'content-type': 'application/json' }, ...o, body: o.body ? JSON.stringify(o.body) : undefined }).then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || r.statusText); return j; });
 // Sending while the office restarts (8 Nov 2026): a send that gets no reply at all (fetch throws a TypeError) keeps what was typed, says so through say(), checks /api/health every 2 s
 // for up to 2 minutes and sends again once it answers. Any reply, error codes included, is final and never retried, so nothing goes twice. Resolves false if the office stays down.
@@ -2558,10 +2533,8 @@ $('mUpGo').addEventListener('click', async () => {
 loadUploads();
 /* ---------- Tokens (3 Nov 2026): the server reads the chats' transcripts and the office's ledger (tokens.mjs); this draws them ---------- */
 S.tokBy = 'desk'; S.tokMetric = 'all'; S.tokAll = false; S.tokOld = false;
-const fmtTok = n => { n = n || 0; return n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e8 ? 0 : 1) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : String(Math.round(n)); };
 const usd = n => n == null ? '—' : '$' + (n >= 100 ? Math.round(n).toLocaleString() : n.toFixed(2));
 const hrs = h => h == null ? '—' : h < 1 ? Math.round(h * 60) + ' min' : h < 48 ? (h < 10 ? h.toFixed(1) : Math.round(h)) + ' h' : Math.round(h / 24) + ' days';
-const pc = x => Math.round((x || 0) * 100) + '%';
 const ocost = o => o.costed ? usd(o.cost) + (o.runs > o.costed ? ` + ${o.runs - o.costed} with no cost recorded` : '') : o.runs ? 'no cost recorded' : usd(0); // upload reads from before capture left a transcript, not a cost
 const modelShort = m => String(m || '').replace(/^claude-/, '').replace(/-\d{8}$/, '').replace(/-(\d+)-(\d+)$/, ' $1.$2').replace(/-(\d+)$/, ' $1').replace(/^\w/, c => c.toUpperCase());
 // the coach's words for each kind of action (tokens.mjs coach() picks the action; the copy button carries what to paste)
@@ -2804,6 +2777,7 @@ function renderBudget() {
   sec.classList.toggle('hx-off', !(b && b.configured && S.cat === 'hierarchy' && window.AIOS_HX_VIEW === 'fin')); // no budget set up, or not the Finance page: hidden
   if (!b || !b.configured) return;
   const busy = !!b.syncing || !!S.bBusy, snap = b.snapshot;
+  if (!snap || !snap.months?.length) $('bSum').textContent = busy ? 'Reading…' : b.error ? 'Could not read the sheet' : 'Nothing read yet';
   $('bSync').disabled = busy; $('bSync').textContent = busy ? 'READING THE SHEET…' : '↻ REFRESH';
   if (!snap || !snap.months?.length) {
     $('bMonth').innerHTML = ''; $('bCats').innerHTML = ''; $('bMonths').innerHTML = ''; $('bLedger').innerHTML = '';
@@ -2812,6 +2786,7 @@ function renderBudget() {
   }
   const months = snap.months, nowM = new Date().toISOString().slice(0, 7) + '-01';
   const cur = months.find(m => m.month === S.bMonth) || [...months].reverse().find(m => m.month <= nowM) || months[months.length - 1];
+  $('bSum').textContent = `${mLabel(cur.month)} · net ${gbp(cur.net)}${cur.status === 'Actual' ? '' : ` (${String(cur.status).toLowerCase()})`}`;
   $('bMonth').innerHTML = months.map(m => `<button data-v="${m.month}"${m.month === cur.month ? ' class="on"' : ''}>${mLabel(m.month).toUpperCase()}</button>`).join('');
   const kpi = (v, l, cls = '') => `<div class="kpi"><div class="v ${cls}">${v}</div><div class="l">${l}</div></div>`;
   $('bKpis').innerHTML = kpi(gbp(cur.income), 'income') + kpi(gbp(cur.outgoings), 'outgoings') + kpi(gbp(cur.net), 'net', cur.net >= 0 ? 'good' : 'bad') +
@@ -2832,6 +2807,7 @@ function renderBudget() {
     (ck.dropped?.length ? ` · <span class="bad">${ck.dropped.length} row${ck.dropped.length > 1 ? 's' : ''} skipped as unreadable: ${esc(ck.dropped.join(', '))}</span>` : '') +
     (b.error ? ` · <span class="bad">last refresh failed: ${esc(b.error)}</span>` : '');
 }
+{ const f = $('bFold'); try { f.open = localStorage.getItem('aiosBudgetOpen') === '1'; } catch {} f.addEventListener('toggle', () => { try { localStorage.setItem('aiosBudgetOpen', f.open ? '1' : '0'); } catch {} }); } // the browser remembers the fold
 async function syncBudgetNow() {
   S.bBusy = true; $('bMsg').className = 'msg'; $('bMsg').textContent = 'Reading the sheet through Google Drive… about a minute.'; renderBudget();
   try { await api('/budget/sync', { method: 'POST' }); $('bMsg').textContent = ''; }
@@ -5209,64 +5185,7 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
     if (e.target.closest('#hxDr [data-hxmore]')) { drMore = !drMore; drawer(); }
   });
   let soSeen = false;
-  /* Finance visuals (8 Nov 2026, Toki): drawn from /api/tokens (days, week7, deskKinds, jobs, roi, coach) and /api/usage; no second source.
-     Colours are tokens (--tk-1 … --tk-6 and --tk-chat, set on .tkv), so a reskin changes one block. Every bar carries its number as text and a tooltip, never colour alone. */
-  const tkCol = new Map(), tkCls = n => { if (n === 'Chats') return 'chat'; if (n === 'Other office runs' || n === 'No department') return 6; if (!tkCol.has(n)) tkCol.set(n, [1, 2, 3, 4, 5, 7, 8][tkCol.size % 7]); return tkCol.get(n); };
-  function finViz(t, u) {
-    const sw = n => `<i class="sw c${tkCls(n)}"></i>`, legend = names => `<div class="lg">${names.map(n => `<span>${sw(n)}${esc(n)}</span>`).join('')}</div>`;
-    // 1. the last seven days: chats and the office (by department) stacked
-    const days = t.days.slice(-7), w7 = t.week7 || [], seg = (v, n, max) => v > 0 ? `<i class="c${tkCls(n)}" style="height:max(2px, ${(v / max * 100).toFixed(2)}%)" title="${esc(n)} ${fmtTok(v)}"></i>` : '';
-    const stacks = days.map(d => { const w = w7.find(x => x.d === d.d) || { depts: {} }, parts = Object.entries(w.depts).sort((a, b) => b[1] - a[1]), known = parts.reduce((n, p) => n + p[1], 0);
-      const rest = Math.max(0, d.office.total - known); if (rest > 0) parts.push(['Other office runs', rest]); return { d, parts, total: d.chats.total + d.office.total }; });
-    const omax = Math.max(1, ...stacks.map(s => s.d.office.total)), cmax = Math.max(1, ...stacks.map(s => s.d.chats.total)), deptNames = [...new Set(stacks.flatMap(s => s.parts.map(p => p[0])))];
-    const wd = s => new Date(s.d.d + 'T12:00:00').toLocaleDateString([], { weekday: 'short' }), dlong = s => new Date(s.d.d + 'T12:00:00').toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
-    const obars = stacks.map(s => `<div class="tkb" title="${esc(dlong(s) + ': office ' + fmtTok(s.d.office.total) + s.parts.slice(0, 5).map(p => ' · ' + p[0] + ' ' + fmtTok(p[1])).join(''))}"><span class="v">${fmtTok(s.d.office.total)}</span><div class="stk">${s.parts.map(p => seg(p[1], p[0], omax)).join('')}</div><span class="d">${wd(s)}</span></div>`).join('');
-    const cbars = stacks.map(s => `<div class="tkb" title="${esc(dlong(s) + ': chats ' + fmtTok(s.d.chats.total) + ', ' + fmtTok(s.d.chats.out) + ' written')}"><span class="v">${fmtTok(s.d.chats.total)}</span><div class="stk">${seg(s.d.chats.total, 'Chats', cmax)}</div><span class="d">${wd(s)}</span></div>`).join('');
-    const c7 = days.reduce((n, d) => n + d.chats.total, 0), o7 = days.reduce((n, d) => n + d.office.total, 0);
-    const p1 = `<div class="panel tkp"><h3>THE OFFICE · LAST 7 DAYS</h3><div class="sub"><b>${fmtTok(o7)}</b> tokens, by department. Each chart has its own scale: chats are far bigger.</div><div class="bars">${obars}</div>${legend(deptNames)}</div>
-      <div class="panel tkp"><h3>CLAUDE CODE CHATS · LAST 7 DAYS</h3><div class="sub"><b>${fmtTok(c7)}</b> tokens · ${pc(c7 / (c7 + o7 || 1))} of everything this week, the office ${pc(o7 / (c7 + o7 || 1))}. The aim is for this to shrink.</div><div class="bars">${cbars}</div>${legend(['Chats'])}</div>`;
-    // 2. top desks, 30 days, split by the kind of job
-    const desks = (t.jobs.desk || []).filter(x => x.key).sort((a, b) => b.total - a.total).slice(0, 6), dk = t.deskKinds || {}, dtop = Math.max(1, ...desks.map(x => x.total));
-    const kindsSeen = new Set();
-    const rows = desks.map(x => { const ks = Object.entries(dk[x.key] || {}).sort((a, b) => b[1] - a[1]); ks.forEach(k => kindsSeen.add(k[0]));
-      return `<div class="hr"><span class="n" title="${esc(deskLabel(x.key))}">${esc(deskLabel(x.key))}</span><span class="tr">${ks.map(k => `<i class="c${tkCls(k[0])}" style="width:${(k[1] / dtop * 100).toFixed(2)}%" title="${esc(k[0])} ${fmtTok(k[1])}"></i>`).join('')}</span><span class="v">${fmtTok(x.total)}</span></div>`; }).join('');
-    const p2 = `<div class="panel tkp"><h3>TOP DESKS · 30 DAYS</h3><div class="sub">Tokens by desk, split by what the run was for.</div>${rows || '<div class="none">No desk runs captured yet.</div>'}${legend([...kindsSeen])}</div>`;
-    // 3. the seven days by kind of run, chats as their own row
-    const kinds = {}; for (const w of w7) for (const [k, v] of Object.entries(w.kinds)) kinds[k] = (kinds[k] || 0) + v;
-    const kr = [['Chats', c7], ...Object.entries(kinds)].filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 7), ktop = Math.max(1, ...kr.map(x => x[1]));
-    const p3 = `<div class="panel tkp"><h3>BY KIND OF RUN · 7 DAYS</h3><div class="sub">Where the week went: your chats, Grace (the Claude box), desk work, reviews.</div>${kr.map(([k, v]) => `<div class="hr"><span class="n">${esc(k)}</span><span class="tr"><i class="c${tkCls(k)}" style="width:${(v / ktop * 100).toFixed(2)}%"></i></span><span class="v">${fmtTok(v)}</span></div>`).join('')}</div>`;
-    // 4. the plan gauge
-    const m = (l, p) => `<div class="mt"><div class="h"><span>${l}</span><b>${p != null ? p + '%' : '—'}</b></div><span class="meter"><i style="width:${p != null ? Math.min(100, p) : 0}%"${p >= 80 ? ' class="hot"' : ''}></i></span></div>`;
-    const ok = u && u.ok && u.session, ow = u && u.ok && u.window;
-    const p4 = `<div class="panel tkp"><h3>PLAN GAUGE</h3>${ok ? m('This session', u.session.percent) + m('This week', u.week && u.week.percent) + `<div class="sub">${u.old ? 'An old reading: Claude’s gauge is busy.' : 'Claude’s own gauge.'}</div>` : `<div class="sub">No percentage right now${ow ? ` · the office itself used ${fmtTok(ow.tokens)} this session` : ''}.</div>`}</div>`;
-    // 5. what is flagged: the same flags Toki's digest carries
-    const R = t.roi || {}, F = R.modelFit || {}, rw = (R.rework || []).filter(g => g.tasks >= 4 && g.rate >= 0.3)[0], big = (t.chats || []).filter(c => c.last >= (t.at || Date.now()) - 864e5 && c.lastCtx >= 0.3 * t.window);
-    const flags = [];
-    if (F.lightRuns) flags.push(`<b>Model fit:</b> ${F.lightRuns} of ${F.opusRuns} Opus runs did Sonnet-sized work (${usd(F.lightCost)}).`);
-    if (rw) flags.push(`<b>Rework:</b> ${esc(deskLabel(rw.desk))} had ${rw.revised} of ${rw.tasks} tasks sent back (${pc(rw.rate)}).`);
-    if (big.length) flags.push(`<b>Big chats:</b> ${big.length} Claude Code chat${big.length === 1 ? '' : 's'} active today carrying over 300k of context.`);
-    const p5 = `<div class="panel tkp"><h3>FLAGGED</h3>${flags.length ? flags.map(f => `<div class="fl">${f}</div>`).join('') : '<div class="sub">Nothing flagged.</div>'}<div class="sub">Toki’s daily note turns these into yes/no changes.</div></div>`;
-    return `<div class="tkv">${p1}${p2}${p3}${p4}${p5}${valuePanels(t)}</div>`;
-  }
-  // Cost and value (21 Nov 2026): what each desk costs against what you approved, and what each kind of deliverable costs. Same /api/tokens
-  // (jobs.desk, roi.perDeliverable); dollars are at API prices, which the plan does not charge, so they compare desks rather than bill them.
-  function valuePanels(t) {
-    const D = ((t.jobs && t.jobs.desk) || []).filter(x => x.key && x.tasks > 0), since = t.since ? new Date(t.since).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
-    const per = D.filter(x => x.approved >= 3 && x.perApproved != null).map(x => x.perApproved).sort((a, b) => a - b), mid = per.length ? per[Math.floor(per.length / 2)] : null;
-    const flag = x => [mid && x.approved >= 3 && x.perApproved >= 2 * mid ? ['hot', `Costly per result (${(x.perApproved / mid).toFixed(1)}× the middle desk)`] : null,
-      x.tasks >= 4 && x.revised / x.tasks >= 0.3 ? ['hot', `Often sent back (${pc(x.revised / x.tasks)})`] : null,
-      x.cost >= 5 && x.opus / x.cost >= 0.5 ? ['warn', `Mostly Opus (${pc(x.opus / x.cost)} of its cost): try Sonnet`] : null].filter(Boolean);
-    const rows = D.sort((a, b) => b.cost - a.cost).map(x => { const f = flag(x);
-      return `<tr><td>${esc(deskLabel(x.key))}</td><td>${x.tasks}</td><td>${x.approved} <small>${pc(x.approved / x.tasks)}</small></td><td>${x.revised || '—'}</td><td>${usd(x.cost)}</td><td><b>${usd(x.perApproved)}</b></td><td>${x.opus ? usd(x.opus) : '—'}</td><td>${f.map(([c, s]) => `<span class="cvf ${c}">${esc(s)}</span>`).join('') || '<span class="cvf">Fine</span>'}</td></tr>`; }).join('');
-    const pd = ((t.roi && t.roi.perDeliverable) || []).filter(x => x.tasks);
-    const prow = pd.map(x => `<tr><td>${esc(x.kind)}</td><td>${x.tasks}</td><td>${x.approved} <small>${pc(x.approved / x.tasks)}</small></td><td>${usd(x.cost)}</td><td><b>${usd(x.perApproved)}</b></td><td>${x.cost ? pc(x.reviseCost / x.cost) : '—'}</td></tr>`).join('');
-    const nr = ((t.jobs && t.jobs.desk) || []).filter(x => x.key && !x.tasks && x.cost >= 1).map(x => `${esc(deskLabel(x.key))} ${usd(x.cost)}`).join(' · ');
-    return `<div class="panel tkp cv"><h3>COST AND VALUE BY DESK${since ? ' · SINCE ' + esc(since.toUpperCase()) : ''}</h3><div class="sub">Each desk’s spend against what you approved. <b>Per approved result</b> counts every run on those tasks, rework included. Dollars are at API prices: your plan does not charge them, so read them as a comparison between desks.${mid ? ` The middle desk costs <b>${usd(mid)}</b> per approved result.` : ''}</div>
-      <div class="cvw"><table><thead><tr><th>Desk</th><th>Tasks</th><th>Approved</th><th>Sent back</th><th>Cost</th><th>Per approved</th><th>On Opus</th><th>Read</th></tr></thead><tbody>${rows || '<tr><td colspan="8">No desk tasks costed yet.</td></tr>'}</tbody></table></div>${nr ? `<div class="sub" style="margin-top:8px">Runs with no task of their own (chats, the Claude box): ${nr}.</div>` : ''}</div>
-      <div class="panel tkp cv"><h3>COST PER DELIVERABLE</h3><div class="sub">What one approved piece of each kind costs, and how much of that went on rework.</div>
-      <div class="cvw"><table><thead><tr><th>Kind</th><th>Tasks</th><th>Approved</th><th>Cost</th><th>Per approved</th><th>On rework</th></tr></thead><tbody>${prow || '<tr><td colspan="6">No deliverables costed yet.</td></tr>'}</tbody></table></div></div>`;
-  }
-  let finTok = null, finUse = null, finAt = 0, finHtml = ''; // the Finance card's readings (8 Nov 2026, Toki): /api/tokens is heavy, so at most every 90 s; /api/usage beside it
+  let finTok = null, finAt = 0, finBusy = false; // /api/tokens, for a desk drawer's cost line: heavy, so at most every 90 s
   window.finRefresh = () => { finAt = 0; ud.at = 0; renderHierarchy(); };
   /* Usage dashboard (27 Nov 2026), the layout of OpenBot's Usage screen, drawn from /api/tokens?view=usage (tokens.mjs usageView). A figure the
      office does not record shows as a dash with the reason: chats have no cost, desk runs no message of yours, nothing a skill. OpenBot's agents
@@ -5353,22 +5272,11 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
     else if (tab) { ud.tab = tab.dataset.udtab; udRender(); }
     else if (e.target.closest('[data-uddaily]')) { ud.tab = 'day'; udRender(); el('udBreak')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
-  function finLoad() { // shared by the Finance card and a desk's drawer (its cost line): at most every 90 s
-    if (Date.now() - finAt > 90000 && !finCard.busy) {
-      finCard.busy = true;
-      Promise.all([api('/tokens').catch(() => null), fetch('/api/usage').then(r => r.json()).catch(() => null)]).then(([t, u]) => { finTok = t; finUse = u; finAt = Date.now(); finCard.busy = false;  if (view === 'fin' || drFor) renderHierarchy(); });
+  function finLoad() { // a desk's drawer (its cost line)
+    if (Date.now() - finAt > 90000 && !finBusy) {
+      finBusy = true;
+      api('/tokens').catch(() => null).then(t => { finTok = t; finAt = Date.now(); finBusy = false; if (drFor) renderHierarchy(); });
     }
-  }
-  function finCard() {
-    finLoad();
-    const t = finTok; if (!t || !t.headline) return '<div class="hxo-tk"><div><div class="k">Tokens</div><span class="s">Reading this week…</span></div></div>';
-    const w = t.headline.d7 || {}, top = ((t.jobs && t.jobs.desk) || []).filter(x => x.key).sort((a, b) => b.total - a.total).slice(0, 3);
-    const note = S.tasks.filter(x => x.agent === 'toki').sort((a, b) => (b.doneAt || b.addedAt || 0) - (a.doneAt || a.addedAt || 0))[0];
-    const u = finUse && finUse.ok && finUse.session ? finUse : null, ow = finUse && finUse.ok && finUse.window, pc = v => v != null ? v + '%' : '—';
-    return `<div class="hxo-tk"><div><div class="k">Tokens this week</div><b class="big">${fmtTok(w.total)}</b><span class="s">Office ${fmtTok(w.office && w.office.total)} · Claude Code chats ${fmtTok(w.chats && w.chats.total)}</span></div>
-      <div><div class="k">Top desks · 30 days</div>${top.length ? top.map(x => `<div class="r"><span>${esc(x.key)}</span><span>${fmtTok(x.total)}</span></div>`).join('') : '<span class="s">None yet</span>'}</div>
-      <div><div class="k">Plan gauge</div>${u ? `<b class="big">${pc(u.session && u.session.percent)}</b><span class="s">session · week ${pc(u.week && u.week.percent)}${u.old ? ' (old reading)' : ''}</span>` : ow ? `<b class="big">—</b><span class="s">no reading now · office used ${fmtTok(ow.tokens)} this session</span>` : '<span class="s">Not available</span>'}</div>
-      <div><div class="k">Toki’s latest note</div>${note ? `<b>${esc(note.title)}</b><div class="s">${esc(ago(note.doneAt || note.addedAt))} · the full note is in For You</div>` : '<span class="s">No note yet · first at 06:30</span>'}</div></div>`;
   }
   window.renderHierarchy = function renderHierarchy() {
     if (!el('hx')) return; pollChief();
@@ -5395,7 +5303,7 @@ loadPlans(); setInterval(() => { if (!document.hidden && !Object.values(S.gtBusy
     const grid = ds.filter(x => !fold.includes(x)).map(x => deskCard(x.a, x.k, fyD)).join('') + (fold.length ? `<button type="button" class="hxo-fold" data-hxidle>${fold.length} idle desk${fold.length > 1 ? 's' : ''} · show</button>` : '');
     const crumb = `<div class="hxo-crumb"><button type="button" data-hxoffice><img src="/people/chief.png" alt="">Office · Nora</button><span class="sep">›</span><span class="here">${ld && ld.portrait ? `<img src="${esc(ld.portrait)}" alt="">` : ''}${esc(name)}${ld && ld.person ? ' · ' + esc(ld.person) : ''}</span><span class="esc">${sel ? 'Esc closes the desk' : 'Esc goes back to the office'}</span></div>`;
     oxHtml = ''; el('hx').innerHTML = crumb + `${band}<div class="hxo-dg">${grid}</div>`;
-    if (view === 'fin') { udLoad(); udRender(); const fh = finCard() + (finTok && finTok.headline ? finViz(finTok, finUse) : ''); if (fh !== finHtml) { finHtml = fh; el('finOld').innerHTML = fh; } }
+    if (view === 'fin') { udLoad(); udRender(); }
     fyPanel(fyD, `${esc(name)} only · ${fyAll.length} across the office`);
     flowSoon(); // clears the office map's flows
     renderTrail([b]);

@@ -373,9 +373,10 @@ Motion Studio, token use and SAVE A COPY answer the phone only for the Tailscale
   OpenBot agents' names, tokens, cost and message counts are read from OpenBot's database on this
   computer, read-only (no message text, nothing written). Its layout is OpenBot's own, so if an update
   breaks the read, the card says so and shows OpenBot's Claude transcripts instead. Your messages are
-  not counted for office desks, and usage per skill is not shown. Folded below it: the plan gauge,
-  Toki's latest note, flags (Opus runs Sonnet could do, rework, heavy chats), cost per desk and per
-  deliverable, and last-7-days charts. Chats are read from the transcripts under `~/.claude/projects`
+  not counted for office desks, and usage per skill is not shown. It is the only token view (the
+  older gauge, flag and cost panels went on 27 Nov 2026; the plan gauge stays in the top bar, and a
+  desk drawer keeps its cost line). Toki's digest counts the same way. The personal budget below it
+  folds to one line too (month and net). Chats are read from the transcripts under `~/.claude/projects`
   (only what they added since the last read); every Claude run the office starts is written to
   `data/tokens.jsonl` and summed on its task (`task.usage`). The Claude Code box's runs are counted
   once, from that file. Office runs from before 3 Nov 2026 were never saved. This computer only.
